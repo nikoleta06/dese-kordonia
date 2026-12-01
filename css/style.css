@@ -5810,6 +5810,17 @@ footer .accent {
   .author-box { flex-direction: column; align-items: center; text-align: center; }
 }
 
+/* ===== Newsletter στο τέλος άρθρων και εργαλείων (src/_includes/newsletter-cta.njk) ===== */
+.nl-cta { max-width: 580px; margin: 2.4rem auto 0; display: flex; gap: 1rem; align-items: flex-start; background-color: var(--surface-2); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 12px; padding: 1.1rem 1.2rem; }
+.nl-cta > svg { flex: 0 0 auto; width: 28px; height: 28px; color: var(--accent); margin-top: 0.1rem; }
+.nl-cta > div { flex: 1; min-width: 0; }
+.nl-cta-title { margin: 0 0 0.35rem; font-family: "Roboto Condensed", sans-serif; font-size: 1.15rem; color: var(--text); letter-spacing: 0.3px; }
+.nl-cta p { color: var(--text-dim); font-size: 0.9rem; line-height: 1.55; margin: 0 0 0.85rem; }
+.nl-cta .btn { padding: 0.65rem 1.4rem; font-size: 0.92rem; }
+@media (max-width: 480px) {
+  .nl-cta { flex-direction: column; align-items: center; text-align: center; }
+}
+
 /* ===== FAQ (Συχνές ερωτήσεις στο τέλος άρθρων) ===== */
 .faq { margin-top: 2.4rem; }
 .faq-item { background-color: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.2rem; margin: 0.8rem 0; }

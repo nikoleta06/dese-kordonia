@@ -60,7 +60,13 @@
   <header data-pagefind-ignore="all">
     <div class="nav-inner">
       <a class="brand" href="{{ nav.home.file | navHref(lang) }}">
-        <img src="images/logo.png?v=2" alt="{% if lang == 'en' %}Δέσε Κορδόνια logo{% else %}Λογότυπο Δέσε Κορδόνια{% endif %}" class="logo">
+        {#- Μικρό αντίγραφο του images/logo.png (500px, 144KB) στο διπλό μέγεθος που φαίνεται
+            (44px ύψος, css .brand .logo), ώστε να μένει καθαρό στις οθόνες retina. Το logo.png
+            μένει για RSS, schema και κάρτες κοινοποίησης. #}
+        <picture>
+          <source type="image/webp" srcset="images/logo-header.webp?v=1">
+          <img src="images/logo-header.png?v=1" alt="{% if lang == 'en' %}Δέσε Κορδόνια logo{% else %}Λογότυπο Δέσε Κορδόνια{% endif %}" class="logo" width="95" height="88">
+        </picture>
         {#- lang="el": τα ελληνικά κεφαλαία χάνουν τους τόνους μόνο σε ελληνικό
             κείμενο — χωρίς αυτό οι αγγλικές σελίδες έγραφαν «ΔΈΣΕ.ΚΟΡΔΌΝΙΑ» #}
         <span class="brand-name" lang="el">Δέσε<span class="dot">.</span>Κορδόνια</span>
@@ -98,7 +104,11 @@
   {% block content %}{% endblock %}
 
   <footer data-pagefind-ignore="all">
-    <img src="images/logo-footer.png?v=2" alt="Δέσε Κορδόνια" class="footer-logo">
+    {#- Όπως στο header: αντίγραφο του images/logo-footer.png στο διπλό των 54px που φαίνεται #}
+    <picture>
+      <source type="image/webp" srcset="images/logo-footer-sm.webp?v=1">
+      <img src="images/logo-footer-sm.png?v=1" alt="Δέσε Κορδόνια" class="footer-logo" width="154" height="108" loading="lazy" decoding="async">
+    </picture>
     <div class="footer-contact">
       <a class="footer-mail" href="mailto:hello@desekordonia.com">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>

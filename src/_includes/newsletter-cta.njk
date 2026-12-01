@@ -1,0 +1,21 @@
+{#- Πρόσκληση για το newsletter στο τέλος των άρθρων (post.njk) και των εργαλείων.
+    Ίδια ροή με την κάρτα της αρχικής (home.njk): ο σύνδεσμος πάει στη σελίδα login, όπου
+    γράφεις το email σου και παίρνεις σύνδεσμο εγγραφής, χωρίς κωδικό.
+    Πριν το include: {% set nlContext = "tool" %} για τα εργαλεία· αλλιώς κείμενο για άρθρο.
+    Όποιος είναι ήδη γραμμένος δεν το βλέπει: το js/main.js το κρύβει μετά το /api/auth/me.
+    Πάτημα στο κουμπί = event «newsletter-cta» στο GoatCounter (δες SETUP-ANALYTICS.md). -#}
+{%- set en = lang == 'en' %}
+      <aside class="nl-cta" data-nl-cta data-pagefind-ignore="all" aria-labelledby="nlCtaTitle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <div>
+          <h2 class="nl-cta-title" id="nlCtaTitle">{% if en %}New articles in your inbox{% else %}Τα νέα άρθρα στο email σου{% endif %}</h2>
+          <p>
+            {%- if nlContext == "tool" -%}
+              {% if en %}Science-based running articles and new tools, a few times a month. Unsubscribe with one click.{% else %}Άρθρα για το τρέξιμο με βάση την επιστήμη και νέα εργαλεία, λίγες φορές τον μήνα. Απεγγραφή με ένα κλικ.{% endif %}
+            {%- else -%}
+              {% if en %}Liked this article? Get the next ones by email, a few times a month. Unsubscribe with one click.{% else %}Σου άρεσε το άρθρο; Πάρε τα επόμενα στο email σου, λίγες φορές τον μήνα. Απεγγραφή με ένα κλικ.{% endif %}
+            {%- endif -%}
+          </p>
+          <a class="btn" href="login{% if en %}-en{% endif %}.html" data-nl-cta-link>{% if en %}Subscribe to the newsletter{% else %}Γράψου στο newsletter{% endif %}</a>
+        </div>
+      </aside>
