@@ -79,6 +79,7 @@ description: "Επαλήθευση του συνδέσμου σύνδεσης."
             credentials: 'include'
           });
           if (r.ok) {
+            if (window.dkTrack) window.dkTrack('signin-email');
             // Πρόταση για Face ID ή κωδικό, ώστε την επόμενη φορά να μη χρειάζεται email
             $('status').textContent = 'Συνδέθηκες!';
             if (DKPasskey.supported()) {

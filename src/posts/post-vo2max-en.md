@@ -14,9 +14,6 @@ readMinutes: 4
 
 Top marathon runners have a VO₂max above 80. An average adult sits somewhere between 30 and 45. So what does that number actually measure, and how much does it matter if you just want to run a bit better?
 
-<!-- YOUR OWN LINE: What VO₂max your own watch shows and how it has changed since you
-     started. E.g. "My watch showed ___ in my first month and shows ___ today." -->
-
 ### What is VO₂max
 
 VO₂max is the **maximum amount of oxygen** your body can use in one minute of intense exercise. In simple terms, it shows how big the "engine" of your endurance is. The higher your VO₂max, the greater your body's ability to deliver and use oxygen during exercise, so you can run harder for longer.

@@ -58,4 +58,4 @@ We're not all Kipyegon. But the logic is the same. A break doesn't erase what yo
 
 If you're in a break like that right now, start small. Don't compare yourself with who you were before. And give your body the chance to surprise you. It surprised me.
 
-{% note %}If you're coming back from an injury, get the OK from your doctor or physiotherapist first.{% endnote %}
+{% note %}If you're coming back from an injury, get the OK from your doctor or physiotherapist first. For the most common running injuries see [this article](post-trafmatismoi-dromeon-en.html).{% endnote %}

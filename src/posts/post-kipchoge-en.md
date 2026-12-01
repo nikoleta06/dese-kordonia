@@ -31,9 +31,6 @@ The idea behind the phrase is simple. Once good habits become routine, you don't
 
 Anyone who has watched Kipchoge race has noticed him smiling in the toughest parts. He has explained that he does it to relax and forget the pain. A 2018 study found something similar, runners who smiled ran slightly more economically than those who frowned.
 
-<!-- YOUR OWN LINE: Have you tried it? One sentence on whether smiling helped you through
-     a hard stretch. -->
-
 ### Always part of the group
 
 Even though he's the biggest name at the camp, he always trains with the group, alongside runners much slower than him, and stays down to earth despite his success. They run together and push each other. If you run with a club or with friends, you know how much easier a hard interval feels when you're not alone.

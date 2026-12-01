@@ -81,6 +81,19 @@ module.exports = function (eleventyConfig) {
     return html.replace("</head>", () => "<style>\n" + [...rules.values()].join("\n") + "\n</style>\n</head>");
   }
 
+  // Τα σχόλια <!-- … --> φεύγουν από τις σελίδες που ανεβαίνουν: είναι σημειώσεις για εμάς
+  // (π.χ. ετικέτες μέσα στα γραφήματα) και δεν χρειάζεται να τις
+  // βλέπει όποιος ανοίξει τον κώδικα της σελίδας ή η Google. Στα αρχεία .md και .njk μένουν.
+  // Τα <script> και <style> δεν αγγίζονται (το περιεχόμενό τους μετρά στο hash του CSP).
+  eleventyConfig.addTransform("stripComments", function (content) {
+    const out = this.page.outputPath;
+    if (typeof out !== "string" || !out.endsWith(".html")) return content;
+    return content
+      .split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>)/)
+      .map((part, i) => (i % 2 ? part : part.replace(/<!--[\s\S]*?-->/g, "")))
+      .join("");
+  });
+
   eleventyConfig.addTransform("cspHashes", function (content) {
     const out = this.page.outputPath;
     if (typeof out !== "string" || !out.endsWith(".html") || !content.includes("<head>")) return content;

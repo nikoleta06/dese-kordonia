@@ -64,7 +64,4 @@ Every runner will at some point lose a race, get injured, have bad days, doubt t
 
 Beyond the medals, Jakob wants to get better every year. Continuous, small improvement is his driving force, and it's something any of us can adopt.
 
-<!-- YOUR OWN LINE: Which of the 7 speaks to you most, and why? Two or three sentences,
-     e.g. if you used to "test" yourself every week or got injured from doing too much. -->
-
 The next time you hesitate to go for a run, remember the carrot. You don't need to pull it out of the soil. Just tie your laces and let it grow.

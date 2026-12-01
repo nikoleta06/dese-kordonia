@@ -170,6 +170,7 @@ description: "Sign in to Δέσε Κορδόνια with your email (no password 
             body: JSON.stringify({ email: email, language: 'en' })
           });
           if (r.ok) {
+            if (window.dkTrack) window.dkTrack('signin-link-sent');
             showPop(btn, "We've sent you a link — open your email and tap it (valid for 15 minutes).", false);
             $('spamNote').hidden = false;
             btn.textContent = '✓ Link sent';

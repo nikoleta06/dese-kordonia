@@ -123,11 +123,15 @@ description: "Το προφίλ σου στο Δέσε Κορδόνια."
       const $ = (id) => document.getElementById(id);
       const API = (location.hostname === 'localhost') ? 'http://localhost:4000' : 'https://api.desekordonia.com';
 
+      // Για το event «newsletter-on»: μόνο όταν κάποιος ενεργοποιεί το newsletter, όχι σε κάθε αποθήκευση
+      let wasSubscribed = false;
+
       function fill(user) {
         $('email').value = user.email;
         $('name').value = user.name || '';
         $('bio').value = user.bio || '';
         $('newsletter').checked = !!user.newsletter_subscribed;
+        wasSubscribed = !!user.newsletter_subscribed;
         $(user.language === 'en' ? 'langEn' : 'langEl').checked = true;
         $('status').classList.add('calc-hidden');
         $('intro').classList.remove('calc-hidden');
@@ -167,6 +171,8 @@ description: "Το προφίλ σου στο Δέσε Κορδόνια."
           });
           const result = $('result');
           result.classList.remove('calc-hidden');
+          if (r.ok && $('newsletter').checked && !wasSubscribed && window.dkTrack) window.dkTrack('newsletter-on');
+          if (r.ok) wasSubscribed = $('newsletter').checked;
           result.textContent = r.ok ? 'Αποθηκεύτηκε!' : 'Κάτι πήγε στραβά.';
         } catch (e) {
           const result = $('result');

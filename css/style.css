@@ -2629,6 +2629,11 @@ a:focus-visible .pa-halo,
   border-top: 1px solid var(--border);
 }
 
+/* Σελίδα αγώνα: ίδιο πλάτος με τις κάρτες της (.rp-card) */
+.race-page .share-row {
+  max-width: 760px;
+}
+
 .share-label {
   color: var(--text-dim);
   font-family: "Roboto Condensed", sans-serif;

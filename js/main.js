@@ -61,7 +61,9 @@ document.addEventListener('DOMContentLoaded', function () {
     'post-allagi-papoutsion': 'tips',
     'post-trexsimo-xeimona': 'tips',
     'post-epistrofi-meta-atyxima': 'stories',
-    'post-stelios-kyriakides': 'champions'
+    'post-stelios-kyriakides': 'champions',
+    'post-endynamosi-dromeis': 'tips',
+    'post-trafmatismoi-dromeon': 'tips'
   };
 
   /* --- Εικονίδια & ονόματα κατηγοριών (για τη σελίδα Αποθηκευμένα) --- */
@@ -169,6 +171,12 @@ document.addEventListener('DOMContentLoaded', function () {
       .catch(() => {});
   })();
 
+  /* --- Κλικ σε στοιχεία με data-track="<όνομα>": ένα event με αυτό το όνομα (π.χ. «Επίσημη σελίδα» αγώνα) --- */
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest && e.target.closest('[data-track]');
+    if (el) window.dkTrack(el.dataset.track);
+  });
+
   /* --- Newsletter στο τέλος άρθρων και εργαλείων: πόσοι πατούν το κουμπί --- */
   document.querySelectorAll('[data-nl-cta-link]').forEach((a) => {
     a.addEventListener('click', () => window.dkTrack('newsletter-cta'));
@@ -267,10 +275,13 @@ document.addEventListener('DOMContentLoaded', function () {
     header.insertBefore(bar, header.firstChild);
   })();
 
-  /* --- Share buttons on articles --- */
+  /* --- Κουμπιά κοινοποίησης σε άρθρα και σελίδες αγώνων ---
+     Κάθε πάτημα στέλνει event share-article ή share-race (μία φορά ανά σελίδα, δες dkTrack).
+     «Περισσότερα»: η κοινοποίηση του κινητού (Instagram, Messenger, Viber…), μόνο όπου υπάρχει. */
   (function () {
-    const article = document.querySelector('.article');
+    const article = document.querySelector('.article') || document.querySelector('.race-page');
     if (!article) return;
+    const kind = article.classList.contains('race-page') ? 'share-race' : 'share-article';
     const en = document.documentElement.lang === 'en';
     const cleanUrl = location.href.split('?')[0].split('#')[0];
     const u = encodeURIComponent(cleanUrl);
@@ -279,6 +290,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const X = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.5 8.6L23 22h-6.8l-5.3-7-6 7H2l8-9.2L1.5 2h6.9l4.8 6.4L18.9 2zm-2.4 18h1.9L7.6 4H5.6l10.9 16z"/></svg>';
     const WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.7.8-2.7-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.1-.3.2-.5.1-.7-.3-1.4-.7-2-1.5-.4-.6.4-.6 1.1-1.9.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1 1.9-.6 3.1.5 1.5 1.6 2.8 3.6 3.7 2 .9 2 .6 2.4.6.5 0 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1z"/></svg>';
     const LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>';
+    const MORE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg>';
     const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 
     const row = document.createElement('div');
@@ -288,12 +300,22 @@ document.addEventListener('DOMContentLoaded', function () {
       '<a class="share-btn" target="_blank" rel="noopener" aria-label="Facebook" href="https://www.facebook.com/sharer/sharer.php?u=' + u + '">' + FB + '</a>' +
       '<a class="share-btn" target="_blank" rel="noopener" aria-label="X" href="https://twitter.com/intent/tweet?url=' + u + '&text=' + t + '">' + X + '</a>' +
       '<a class="share-btn" target="_blank" rel="noopener" aria-label="WhatsApp" href="https://wa.me/?text=' + t + '%20' + u + '">' + WA + '</a>' +
-      '<button class="share-btn share-copy" type="button" aria-label="' + (en ? 'Copy link' : 'Αντιγραφή συνδέσμου') + '">' + LINK + '</button>';
+      '<button class="share-btn share-copy" type="button" aria-label="' + (en ? 'Copy link' : 'Αντιγραφή συνδέσμου') + '">' + LINK + '</button>' +
+      (navigator.share ? '<button class="share-btn share-native" type="button" aria-label="' + (en ? 'More ways to share' : 'Περισσότεροι τρόποι κοινοποίησης') + '">' + MORE + '</button>' : '');
+    row.querySelectorAll('.share-btn').forEach((b) => b.setAttribute('data-track', kind));
 
     /* Πριν το «Διάβασε επίσης» (στατικό πλέον) ώστε η σειρά να μείνει:
        κείμενο → like/save → κοινοποίηση → σχετικά άρθρα → πίσω στο blog */
-    const anchor = article.querySelector('.related') || article.querySelector('.back-link');
+    const anchor = article.querySelector('.related') || article.querySelector('.back-link') ||
+                   article.querySelector('.rp-prep') || article.querySelector('.plan-note');
     if (anchor) article.insertBefore(row, anchor); else article.appendChild(row);
+
+    const nativeBtn = row.querySelector('.share-native');
+    if (nativeBtn) {
+      nativeBtn.addEventListener('click', () => {
+        navigator.share({ title: document.title, url: cleanUrl }).catch(() => {});
+      });
+    }
 
     const copyBtn = row.querySelector('.share-copy');
     copyBtn.addEventListener('click', async () => {
@@ -521,6 +543,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     likeBtn.addEventListener('click', function () {
       liked = !liked;
+      if (liked) window.dkTrack('article-like');
       likedMap[slug] = liked;
       dkWrite('dk_liked', likedMap);
       count = Math.max(0, count + (liked ? 1 : -1));
@@ -549,6 +572,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const titleEl = article.querySelector('.section-title');
         const title = (titleEl ? titleEl.textContent : document.title.split('|')[0]).trim();
         list.unshift({ slug: slug, file: DK_FILE, title: title, cat: cat, lang: lang, savedAt: Date.now() });
+        window.dkTrack('article-save');
       }
       dkWrite('dk_saved', list);
       renderSave();

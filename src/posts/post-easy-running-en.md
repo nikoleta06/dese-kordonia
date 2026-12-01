@@ -88,9 +88,6 @@ The mistake many amateurs make is to run constantly at a moderate intensity, nei
 
 {% note %}💡 **Practical rule.** If you can talk in full sentences during your easy run without gasping, you're doing it right. If you struggle to say two words, you're running too fast for an "easy" day.{% endnote %}
 
-<!-- YOUR OWN LINE: How slow your own easy runs are, and whether it bothered you at first.
-     E.g. "At first I felt embarrassed when people passed me in the park." -->
-
 ### Why the elites look "slow"
 
 It may surprise you, but a marathoner who can run under 2 hours and 5 minutes will often do their easy runs at a pace that looks very slow relative to their ability.

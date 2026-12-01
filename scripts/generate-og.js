@@ -9,16 +9,21 @@
    git — παράγονται από την αρχή σε κάθε deploy.
 
    Τα δεδομένα (τίτλος, κατηγορία) έρχονται από το src/_data/postsData.js, οπότε
-   ένα νέο άρθρο αποκτά κάρτα χωρίς καμία επιπλέον ενέργεια. */
+   ένα νέο άρθρο αποκτά κάρτα χωρίς καμία επιπλέον ενέργεια.
+
+   Το ίδιο και οι αγώνες (src/_data/races.js): μία κάρτα ανά αγώνα και γλώσσα,
+   images/og/agonas-<id>.png και agonas-<id>-en.png, με το είδος του αγώνα, το όνομα,
+   τις αποστάσεις και τον μήνα. Ο μήνας και όχι η ημερομηνία, για να μην παλιώνει. */
 
 const fs = require("fs");
 const path = require("path");
 const satori = require("satori").default || require("satori");
 const { Resvg } = require("@resvg/resvg-js");
 const postsData = require("../src/_data/postsData.js");
+const races = require("../src/_data/races.js");
 
 /* Αύξησε το όταν αλλάξει ο σχεδιασμός της κάρτας, ώστε να ξαναφτιαχτούν όλες. */
-const TEMPLATE_VERSION = 3;
+const TEMPLATE_VERSION = 4;
 
 const ROOT = path.join(__dirname, "..");
 const OUT_DIR = path.join(ROOT, "_site", "images", "og");
@@ -63,7 +68,7 @@ function titleSize(title) {
   return 52;
 }
 
-function card({ title, category }) {
+function card({ title, category, meta }) {
   return el("div", {
     display: "flex", flexDirection: "column", width: "1200px", height: "630px",
     backgroundColor: C.bg, color: C.text, fontFamily: "Roboto Condensed", position: "relative",
@@ -101,6 +106,10 @@ function card({ title, category }) {
           display: "flex", fontSize: `${titleSize(title)}px`, fontWeight: 700,
           lineHeight: 1.17, letterSpacing: "-0.4px", color: "#ffffff",
         }, title),
+        /* Αγώνες: αποστάσεις και μήνας κάτω από το όνομα */
+        ...(meta ? [el("div", {
+          display: "flex", fontFamily: "Inter", fontSize: "30px", color: C.dim, marginTop: "22px",
+        }, meta)] : []),
       ]),
       /* Υποσέλιδο */
       el("div", { display: "flex", alignItems: "center" }, [
@@ -130,6 +139,22 @@ function allCards() {
       });
     }
   }
+  /* Αγώνες: «ΑΓΩΝΑΣ ΔΡΟΜΟΥ · ΓΕΡΜΑΝΙΑ», το όνομα, «42,2 χλμ · Άσφαλτος · Σεπτέμβριος» */
+  const kind = {
+    road: { el: "Αγώνας δρόμου", en: "Road race" },
+    mountain: { el: "Ορεινός αγώνας", en: "Mountain race" },
+    ultra: { el: "Υπερμαραθώνιος", en: "Ultra" },
+  };
+  for (const r of races.list) {
+    for (const lang of ["el", "en"]) {
+      list.push({
+        file: "agonas-" + r.id + (lang === "en" ? "-en" : "") + ".png",
+        title: r.name[lang],
+        category: kind[r.type][lang] + (r.country ? " · " + r.country[lang] : ""),
+        meta: r.specs[lang] + " · " + races.monthNames[lang][r.month - 1],
+      });
+    }
+  }
   return list;
 }
 
@@ -143,7 +168,7 @@ async function main() {
   let made = 0, kept = 0, bytes = 0;
 
   for (const c of allCards()) {
-    const key = JSON.stringify([TEMPLATE_VERSION, c.title, c.category]);
+    const key = JSON.stringify([TEMPLATE_VERSION, c.title, c.category, c.meta || ""]);
     next[c.file] = key;
     const target = path.join(OUT_DIR, c.file);
     if (manifest[c.file] === key && fs.existsSync(target)) { kept++; continue; }
