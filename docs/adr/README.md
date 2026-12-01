@@ -16,6 +16,8 @@
 | [0008](0008-csp-xoris-unsafe-inline-sta-styles.md) | CSP χωρίς 'unsafe-inline' και στα styles | Αποδεκτή | 29/10/2026 |
 | [0009](0009-proodos-sto-programma-5k.md) | Πρόοδος στο πρόγραμμα 5K, αποθηκευμένη στον browser | Αποδεκτή | 31/10/2026 |
 | [0010](0010-anazitisi-merous-me-openstreetmap.md) | Αναζήτηση μέρους με Open-Meteo και OpenStreetMap μαζί, και όχι μόνο πόλεις | Αποδεκτή | 01/11/2026 |
+| [0011](0011-grigora-kerdi-apo-ton-elegxo.md) | Ημερομηνίες αγώνων μόνο από επίσημες πηγές, μικρά λογότυπα, τίτλος χωρίς εφέ, newsletter σε άρθρα και εργαλεία | Αποδεκτή | 01/12/2026 |
+| [0012](0012-titloi-schema-syndesmoi-ergaleia.md) | Σύντομοι τίτλοι, schema από το build, σύνδεσμοι προς τα εργαλεία, κείμενο με ερωτήσεις στα εργαλεία | Αποδεκτή | 01/12/2026 |
 
 ## Πρότυπο για νέο ADR
 
