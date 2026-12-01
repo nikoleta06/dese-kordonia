@@ -6,6 +6,7 @@ summary: "6 simple, practical tips for beginner runners to start right."
 cardTitle: "6 tips to start running from scratch"
 cardText: "The hardest part of running is simply getting started. 6 things I wish I knew when I began."
 cat: tips
+relatedTool: programma-5k
 published: "2026-06-17"
 updated: "2026-07-16"
 readMinutes: 5

@@ -190,6 +190,9 @@ module.exports = function (eleventyConfig) {
     return d ? d.toISOString().replace(".000Z", "Z") : "";
   });
   eleventyConfig.addFilter("raceUpcoming", (race) => raceUtils.isUpcoming(race));
+  // Η χρονιά της επόμενης διοργάνωσης για τον <title> («Μαραθώνιος Βερολίνου 2027»), μόνο όταν
+  // η ημερομηνία είναι γνωστή και δεν έχει περάσει· αλλιώς κενό, για να μη γράψουμε λάθος χρονιά.
+  eleventyConfig.addFilter("raceYear", (race) => (race.date && raceUtils.isUpcoming(race) ? race.date.slice(0, 4) : ""));
   eleventyConfig.addFilter("raceIcs", (race, lang) => raceUtils.raceIcs(race, lang));
   eleventyConfig.addFilter("raceCalendarLinks", (race, lang) => raceUtils.calendarLinks(race, lang));
 
@@ -244,6 +247,28 @@ module.exports = function (eleventyConfig) {
     const same = posts.filter((p) => p.slug !== cur.slug && p.cat === cur.cat);
     const others = posts.filter((p) => p.slug !== cur.slug && p.cat !== cur.cat);
     return same.concat(others).slice(0, 3);
+  });
+
+  // FAQPage (schema.org) σε κάθε σελίδα με «Συχνές ερωτήσεις» (άρθρα και εργαλεία): από κάθε
+  // <div class="faq-item"> παίρνει την ερώτηση (<h3> ή <h4>) και την απάντηση (<p>), και βάζει το JSON-LD
+  // πριν το </head>. Έτσι οι ερωτήσεις γράφονται μία φορά, στο HTML, και το schema δεν ξεσυγχρονίζεται.
+  // Τα JSON-LD δεν εκτελούνται, άρα δεν χρειάζονται hash στο CSP.
+  const stripTags = (html) =>
+    html.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+  eleventyConfig.addTransform("faqJsonLd", function (content) {
+    const out = this.page.outputPath;
+    if (typeof out !== "string" || !out.endsWith(".html") || !content.includes('class="faq-item"')) return content;
+    if (content.includes('"FAQPage"')) return content;
+    const items = [...content.matchAll(/<div class="faq-item">\s*<h([34])>([\s\S]*?)<\/h\1>([\s\S]*?)<\/div>/g)]
+      .map((m) => ({ q: stripTags(m[2]), a: stripTags(m[3]) }))
+      .filter((x) => x.q && x.a);
+    if (!items.length) return content;
+    const json = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: items.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })),
+    });
+    return content.replace("</head>", () => '<script type="application/ld+json">' + json + "</script>\n</head>");
   });
 
   // Το γραφικό ενός άρθρου στις κάρτες: {% postArt p %} (δες scripts/post-art.js)

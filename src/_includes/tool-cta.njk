@@ -1,0 +1,41 @@
+{#- Σύνδεσμος από ένα άρθρο στο εργαλείο που ταιριάζει με το θέμα του (post.njk). Το εργαλείο το
+    διαλέγεις με «relatedTool: <όνομα σελίδας>» στο front matter του άρθρου (και στις δύο γλώσσες),
+    π.χ. relatedTool: zones-palmon. Χωρίς relatedTool δεν εμφανίζεται τίποτα. -#}
+{%- set tools = {
+  "calculator": {
+    el: ["Υπολογιστής ρυθμού", "Βάλε απόσταση και χρόνο και δες τον ρυθμό σου ανά χιλιόμετρο και χρόνους για 5Κ έως μαραθώνιο."],
+    en: ["Pace calculator", "Enter a distance and time to see your pace per kilometre and times from 5K to the marathon."]
+  },
+  "zones-palmon": {
+    el: ["Ζώνες παλμών", "Βάλε την ηλικία σου και δες τις 5 ζώνες σου, με το εύρος παλμών της καθεμίας."],
+    en: ["Heart-rate zones", "Enter your age to see your 5 training zones and the heart-rate range of each."]
+  },
+  "provlepsi-agona": {
+    el: ["Πρόβλεψη χρόνου αγώνα", "Από μια πρόσφατη επίδοσή σου, ο εκτιμώμενος χρόνος σου για 5Κ, 10Κ, ημιμαραθώνιο και μαραθώνιο."],
+    en: ["Race time predictor", "From a recent result, your estimated time for 5K, 10K, half marathon and marathon."]
+  },
+  "kairos-rythmos": {
+    el: ["Ρυθμός και καιρός", "Πόσο να κόψεις τον ρυθμό με τη ζέστη και την υγρασία της πρόγνωσης, και ποια ώρα είναι η πιο δροσερή."],
+    en: ["Weather pace", "How much to slow down in the forecast heat and humidity, and the coolest hour to run."]
+  },
+  "programma-5k": {
+    el: ["Πρόγραμμα 5Κ", "Από τον καναπέ στα 5 χιλιόμετρα σε 8 εβδομάδες, με τσεκάρισμα σε κάθε προπόνηση."],
+    en: ["5K plan", "From the couch to 5 kilometres in 8 weeks, ticking off every session."]
+  },
+  "agones": {
+    el: ["Αγώνες σε Ελλάδα και Ευρώπη", "Ημερολόγιο και χάρτης με αγώνες, για να βρεις τον επόμενο στόχο σου."],
+    en: ["Races in Greece and Europe", "A calendar and map of races, to find your next goal."]
+  }
+} %}
+{%- set tc = tools[relatedTool] %}
+{%- if tc %}
+{%- set L = "en" if lang == "en" else "el" %}
+      <aside class="tool-cta" data-pagefind-ignore="all">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        <div>
+          <p class="tool-cta-eyebrow">{% if L == "en" %}Try the tool{% else %}Δοκίμασε το εργαλείο{% endif %}</p>
+          <a class="tool-cta-link" href="{{ relatedTool | navHref(lang) }}">{{ tc[L][0] }} →</a>
+          <p>{{ tc[L][1] }}</p>
+        </div>
+      </aside>
+{%- endif %}

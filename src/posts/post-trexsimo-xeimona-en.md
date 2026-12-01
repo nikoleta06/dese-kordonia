@@ -1,5 +1,5 @@
 ---
-title: "Winter running, what to wear and how to keep going | Δέσε Κορδόνια"
+title: "Winter running, what to wear and how to keep going"
 description: "A practical guide to running in winter, what to wear by temperature, warming up, rain, darkness, hydration and how to stay consistent until spring."
 heading: "Winter running, what to wear and how to keep going"
 summary: "What to wear by temperature, how to run safely in rain and darkness, and how to stay consistent all winter."

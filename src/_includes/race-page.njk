@@ -185,6 +185,34 @@
       {%- endif %}
     </section>
 
+    {#- Προετοιμασία: άρθρα και εργαλεία ανάλογα με τον τύπο του αγώνα (οι τίτλοι από το postsData) #}
+    {%- set prep = {
+      road: { posts: ["post-easy-running", "post-lactate-threshold", "post-cardiac-drift"], tools: ["provlepsi-agona", "kairos-rythmos"] },
+      mountain: { posts: ["post-zones-palmon", "post-easy-running", "post-cardiac-drift"], tools: ["zones-palmon", "kairos-rythmos"] },
+      ultra: { posts: ["post-easy-running", "post-diatrofi-trexsimo", "post-cardiac-drift"], tools: ["zones-palmon", "kairos-rythmos"] }
+    }[race.type] %}
+    {%- set toolNames = {
+      "provlepsi-agona": "Race time predictor" if en else "Πρόβλεψη χρόνου αγώνα",
+      "kairos-rythmos": "Weather pace" if en else "Ρυθμός και καιρός",
+      "zones-palmon": "Heart-rate zones" if en else "Ζώνες παλμών"
+    } %}
+    {%- if prep %}
+    <section class="rp-card rp-prep" aria-labelledby="rpPrepH">
+      <h2 class="rp-h" id="rpPrepH">{% if en %}Get ready for race day{% else %}Προετοιμασία για τον αγώνα{% endif %}</h2>
+      <ul class="rp-prep-list">
+        {%- for slug in prep.posts %}
+        {%- set p = postsData.posts | postBySlug(slug) %}
+        {%- if p %}
+        <li><a href="{{ slug | navHref(lang) }}">{{ p[L] }}</a></li>
+        {%- endif %}
+        {%- endfor %}
+      </ul>
+      <p class="rp-tool">{% if en %}Tools{% else %}Εργαλεία{% endif %} ·
+        {%- for tl in prep.tools %} <a href="{{ tl | navHref(lang) }}">{{ toolNames[tl] }}</a>{% if not loop.last %} ·{% endif %}{% endfor %}
+      </p>
+    </section>
+    {%- endif %}
+
     <p class="plan-note" style="margin-top:1.5rem;">{{ t.note }}</p>
   </main>
 {% endblock %}

@@ -1,11 +1,12 @@
 ---
-title: "The 5 Heart-Rate Zones, what each one is and when to use it | Δέσε Κορδόνια"
+title: "The 5 heart-rate zones and when to use each | Δέσε Κορδόνια"
 description: "What heart-rate zones are, how they're calculated, and what each of the 5 zones is actually useful for, explained simply, with infographics."
 heading: "The 5 Heart-Rate Zones, explained simply"
 summary: "What each of the 5 heart-rate zones is and when to use it in your training."
 cardTitle: "The 5 Heart-Rate Zones, explained simply"
 cardText: "What each of the 5 heart-rate zones is and when to use it in your training."
 cat: science
+relatedTool: zones-palmon
 published: "2026-07-03"
 updated: "2026-07-18"
 readMinutes: 6

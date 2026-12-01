@@ -7,6 +7,7 @@ cardTitle: "7 μαθήματα από τον Jakob Ingebrigtsen"
 cardText: "«Δεν μπορείς να τραβήξεις το καρότο από το έδαφος για να δεις αν μεγαλώνει.» 7 μαθήματα για συνέπεια και υπομονή."
 artIcon: sprout
 cat: champions
+relatedTool: agones
 published: "2026-06-18"
 updated: "2026-06-18"
 readMinutes: 5

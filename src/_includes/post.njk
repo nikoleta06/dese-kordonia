@@ -32,7 +32,7 @@
     "@type": "BlogPosting",
     "headline": {{ shareTitle | dump | safe }},
     "description": {{ summary | dump | safe }},
-    "image": "{{ SITE }}/images/{{ cat.img }}.jpg",
+    "image": ["{{ SITE }}/images/og/{{ page.fileSlug }}.png", "{{ SITE }}/images/{{ cat.img }}.jpg"],
     "datePublished": "{{ published }}",
     "dateModified": "{{ updated or published }}",
     "inLanguage": "{{ lang }}",
@@ -71,6 +71,8 @@
       {% postArt postsData.posts | postBySlug(slug) %}
 
 {{ content | safe }}
+
+      {% include "tool-cta.njk" %}
 
       {% include "newsletter-cta.njk" %}
 

@@ -3,6 +3,7 @@ permalink: "calculator-en.html"
 lang: "en"
 title: "Running Pace Calculator | Δέσε Κορδόνια"
 description: "Free running pace calculator, enter your distance and time to see your pace per kilometre and estimated times for 5K, 10K, half marathon and marathon."
+tool: true
 activeNav: "calculator"
 ---
 
@@ -72,6 +73,48 @@ activeNav: "calculator"
         <p class="image-credit" style="margin-top:1rem;">* Estimates are based on your steady pace and are indicative.</p>
       </div>
     </div>
+
+    <section class="wp-about tool-guide">
+      <h2 class="wp-h">How pace is calculated</h2>
+      <p>Pace is the time you need for one kilometre. You get it by dividing your total time by the distance. For example, 5 kilometres in 30 minutes gives a pace of 6:00 per kilometre.</p>
+      <p>Runners think in pace rather than speed, because it tells you straight away how long each kilometre will take. To get speed, divide 60 by your pace in minutes. A 6:00 pace means 10 km/h.</p>
+      <p>The times for the other distances assume you hold the same pace. In practice pace drops a little as the distance grows. For a more realistic estimate try the <a href="provlepsi-agona-en.html">race time predictor</a>.</p>
+    </section>
+    <div class="table-wrap">
+      <table class="pace-table">
+        <caption>Pace chart, finishing times at a steady pace</caption>
+        <thead><tr><th>Pace /km</th><th>km/h</th><th>5K</th><th>10K</th><th>Half</th><th>Marathon</th></tr></thead>
+        <tbody>
+        <tr><td>4:00</td><td>15.0</td><td>20:00</td><td>40:00</td><td>1:24:23</td><td>2:48:47</td></tr>
+        <tr><td>4:30</td><td>13.3</td><td>22:30</td><td>45:00</td><td>1:34:56</td><td>3:09:53</td></tr>
+        <tr><td>5:00</td><td>12.0</td><td>25:00</td><td>50:00</td><td>1:45:29</td><td>3:30:58</td></tr>
+        <tr><td>5:30</td><td>10.9</td><td>27:30</td><td>55:00</td><td>1:56:02</td><td>3:52:04</td></tr>
+        <tr><td>6:00</td><td>10.0</td><td>30:00</td><td>1:00:00</td><td>2:06:35</td><td>4:13:10</td></tr>
+        <tr><td>6:30</td><td>9.2</td><td>32:30</td><td>1:05:00</td><td>2:17:08</td><td>4:34:16</td></tr>
+        <tr><td>7:00</td><td>8.6</td><td>35:00</td><td>1:10:00</td><td>2:27:41</td><td>4:55:22</td></tr>
+        <tr><td>7:30</td><td>8.0</td><td>37:30</td><td>1:15:00</td><td>2:38:14</td><td>5:16:28</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <section class="faq">
+      <h2 class="wp-h">Pace FAQ</h2>
+      <div class="faq-item">
+        <h3>What is the difference between pace and speed?</h3>
+        <p>Pace is minutes per kilometre, speed is kilometres per hour. The lower the pace, the faster you run. A 5:00 per kilometre pace is 12 km/h.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What pace should my easy runs be?</h3>
+        <p>Clearly slower than race pace, slow enough that you can talk in full sentences. Most of your runs should be easy, as we explain in the article on <a href="post-easy-running-en.html">easy running</a>.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why does the pace on my watch jump around?</h3>
+        <p>GPS loses accuracy between tall buildings, under trees and on bends, so the instant pace changes all the time. The average pace per kilometre is more reliable.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How much should I slow down in the heat?</h3>
+        <p>In heat and humidity your body works harder for the same pace, so you need to run slower. The <a href="kairos-rythmos-en.html">weather pace</a> tool tells you how much, based on the forecast.</p>
+      </div>
+    </section>
 
       {%- set nlContext = "tool" %}
       {% include "newsletter-cta.njk" %}

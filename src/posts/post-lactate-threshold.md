@@ -1,5 +1,5 @@
 ---
-title: "Τι είναι το lactate threshold και γιατί είναι το κλειδί της αντοχής | Δέσε Κορδόνια"
+title: "Lactate threshold, το κλειδί της αντοχής στο τρέξιμο"
 description: "Τι είναι το lactate threshold (κατώφλι γαλακτικού), γιατί καθορίζει πόσο γρήγορα μπορείς να τρέχεις για ώρα, και πώς το βελτιώνεις με tempo προπονήσεις."
 heading: "Τι είναι το lactate threshold και γιατί είναι το κλειδί της αντοχής"
 summary: "Το κατώφλι γαλακτικού εξηγημένο απλά, και πώς το βελτιώνεις."
@@ -7,6 +7,7 @@ cardTitle: "Τι είναι το lactate threshold"
 cardText: "Το «κατώφλι γαλακτικού» εξηγημένο απλά, και γιατί καθορίζει πόσο γρήγορα τρέχεις πριν κουραστείς."
 artIcon: flask
 cat: science
+relatedTool: provlepsi-agona
 published: "2026-06-19"
 updated: "2026-07-16"
 readMinutes: 5

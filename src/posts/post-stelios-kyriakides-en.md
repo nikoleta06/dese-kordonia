@@ -1,11 +1,12 @@
 ---
-title: "Stelios Kyriakides: “I am here to run for 7 million famine-ravaged Greeks” | Δέσε Κορδόνια"
+title: "Stelios Kyriakides, the Greek who won Boston in 1946"
 description: "The story of Stelios Kyriakides, who won the 1946 Boston Marathon to help Greece, and what he teaches us about why we run."
 heading: "Stelios Kyriakides: “I am here to run for 7 million famine-ravaged Greeks”"
 summary: "In 1946 Stelios Kyriakides won the Boston Marathon to help Greece. What he teaches us about why we run."
 cardTitle: "Stelios Kyriakides, for seven million hungry people"
 cardText: "Doctors urged him not to run. He won the Boston Marathon anyway, for Greece."
 cat: champions
+relatedTool: agones
 published: "2026-11-02"
 updated: "2026-11-04"
 readMinutes: 4

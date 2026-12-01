@@ -1,11 +1,12 @@
 ---
-title: "Running economy, why two runners with the same VO₂max don't run equally fast | Δέσε Κορδόνια"
-description: "What running economy is, why it explains differences that VO₂max can't, what affects it and how it improves with years of running, strength training and shoes, according to the research."
+title: "Running economy, what it is and how to improve it"
+description: "What running economy is, why it explains what VO₂max can't, and how it improves with years of running, strength training and shoes."
 heading: "Running economy, why two runners with the same VO₂max don't run equally fast"
 summary: "Running economy is a runner's \"fuel consumption\". What the research says about the third piece of endurance, next to VO₂max and lactate threshold."
 cardTitle: "Running economy, a runner's \"fuel consumption\""
 cardText: "Why two runners with the same VO₂max don't run equally fast, and what improves running economy."
 cat: science
+relatedTool: calculator
 published: "2026-11-24"
 updated: "2026-11-24"
 readMinutes: 6

@@ -7,6 +7,7 @@ cardTitle: "6 συμβουλές για να ξεκινήσεις τρέξιμο
 cardText: "Το πιο δύσκολο κομμάτι στο τρέξιμο είναι να ξεκινήσεις. 6 πράγματα που θα ήθελα να ήξερα όταν ξεκίνησα."
 artIcon: flag
 cat: tips
+relatedTool: programma-5k
 wellness: true
 published: "2026-06-17"
 updated: "2026-07-16"

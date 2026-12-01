@@ -8,8 +8,10 @@ lang: "el"
 activeNav: "agones"
 eleventyComputed:
   permalink: "agonas-{{ race.id }}.html"
-  title: "{{ race.name.el }}, ημερομηνία, καιρός και ρυθμός | Δέσε Κορδόνια"
-  description: "{{ race.name.el }} ({{ race.specs.el }}), πότε γίνεται, αντίστροφη μέτρηση, πρόσθεση στο ημερολόγιο, καιρός στην εκκίνηση και ρυθμός για τον χρόνο-στόχο σου."
+  title: "{%- set seo = (race.seoName or race.name).el %}{%- set yr = race | raceYear %}{%- set t = seo + (' ' + yr if yr else '') + ', ημερομηνία και ρυθμός' %}{{ t }}{% if t.length <= 49 %} | Δέσε Κορδόνια{% endif %}"
+  description: "{{ (race.seoName or race.name).el }}, {{ race.specs.el }}. Πότε γίνεται, αντίστροφη μέτρηση, καιρός στην εκκίνηση και ρυθμός για τον χρόνο-στόχο σου."
 ---
+{#- Τίτλος: το seoName (αν υπάρχει) και η χρονιά της επόμενης διοργάνωσης· το « | Δέσε Κορδόνια»
+    μόνο αν χωράει στους ~65 χαρακτήρες που δείχνει η Google. -#}
 {#- Μία σελίδα ανά αγώνα του src/_data/races.js· το περιεχόμενο είναι στο _includes/race-page.njk -#}
 {% extends "race-page.njk" %}
