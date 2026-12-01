@@ -1,0 +1,35 @@
+{#- Structured data της αρχικής (index.njk και index-en.njk): το site (WebSite) με την αναζήτησή
+    του (search.html?q=…) και ποιος το φτιάχνει (Organization, με λογότυπο και email). Βοηθά τη
+    Google να δείχνει σωστά το όνομα του site στα αποτελέσματα. -#}
+{%- set en = lang == 'en' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://desekordonia.com/#website",
+        "name": "Δέσε Κορδόνια",
+        "alternateName": "Dese Kordonia",
+        "url": "https://desekordonia.com/{% if en %}index-en.html{% endif %}",
+        "description": {% if en %}"A running site with science-based articles, free tools (pace, heart-rate zones, race predictor, weather pace), a 5K plan and a race calendar for Greece and Europe."{% else %}"Site για το τρέξιμο με άρθρα βασισμένα στην επιστήμη, δωρεάν εργαλεία (ρυθμός, ζώνες παλμών, πρόβλεψη αγώνα, ρυθμός και καιρός), πρόγραμμα 5Κ και ημερολόγιο αγώνων σε Ελλάδα και Ευρώπη."{% endif %},
+        "inLanguage": "{{ lang }}",
+        "publisher": { "@id": "https://desekordonia.com/#organization" },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": { "@type": "EntryPoint", "urlTemplate": "https://desekordonia.com/search{% if en %}-en{% endif %}.html?q={search_term_string}" },
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://desekordonia.com/#organization",
+        "name": "Δέσε Κορδόνια",
+        "url": "https://desekordonia.com/",
+        "logo": { "@type": "ImageObject", "url": "https://desekordonia.com/images/logo.png", "width": 500, "height": 464 },
+        "email": "hello@desekordonia.com",
+        "founder": { "@type": "Person", "name": "Νικολέτα", "url": "https://desekordonia.com/about{% if en %}-en{% endif %}.html" }
+      }
+    ]
+  }
+  </script>

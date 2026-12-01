@@ -6,6 +6,7 @@ summary: "7 lessons on consistency, patience and trusting the process."
 cardTitle: "7 lessons from Jakob Ingebrigtsen"
 cardText: "\"You can't pull the carrot out of the ground to see if it's growing.\" 7 lessons on consistency and patience."
 cat: champions
+relatedTool: agones
 published: "2026-06-18"
 updated: "2026-06-18"
 readMinutes: 5

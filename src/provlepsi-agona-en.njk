@@ -1,8 +1,9 @@
 ---
 permalink: "provlepsi-agona-en.html"
 lang: "en"
-title: "Race Time Predictor, 5K, 10K, Half Marathon, Marathon | Δέσε Κορδόνια"
+title: "Race time predictor for 5K, 10K, half and full marathon"
 description: "Free race time predictor, enter a recent race result and see your estimated time for 5K, 10K, half marathon and marathon, based on Riegel's formula."
+tool: true
 activeNav: "provlepsi-agona"
 ---
 
@@ -89,6 +90,31 @@ activeNav: "provlepsi-agona"
         <li>Riegel, P. S. (1981). <cite>Athletic records and human endurance.</cite> American Scientist, 69(3), 285–290. <a href="https://pubmed.ncbi.nlm.nih.gov/7235349/" target="_blank" rel="noopener">PubMed →</a></li>
       </ol>
     </div>
+
+    <section class="wp-about tool-guide">
+      <h2 class="wp-h">How the prediction works</h2>
+      <p>Riegel's formula (1981) says that your time over a new distance is the time you ran, multiplied by the ratio of the two distances raised to the power of 1.06. The 1.06 instead of 1 reflects that pace drops a little as the distance grows.</p>
+      <p>For example, if you ran a 10K in 50 minutes, the predicted half marathon is about 1:50:00. The prediction holds if you have also done the matching training. For a marathon without enough mileage, the real time is usually slower.</p>
+    </section>
+    <section class="faq">
+      <h2 class="wp-h">Race predictor FAQ</h2>
+      <div class="faq-item">
+        <h3>Which result should I enter?</h3>
+        <p>A recent one, from the last two months, where you ran as fast as you could on a flat course. The closer the distance is to the one you care about, the more reliable the prediction.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How reliable is the marathon prediction?</h3>
+        <p>From a 10K or half marathon it is a good starting point, but for the marathon your weekly mileage and long runs matter a lot. If you haven't done them, expect a slower time.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does it account for weather and hills?</h3>
+        <p>No, the prediction is for a flat course in good conditions. For the heat see <a href="kairos-rythmos-en.html">weather pace</a>, and for pace per kilometre the <a href="calculator-en.html">pace calculator</a>.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I improve my time?</h3>
+        <p>With consistent training, mostly easy kilometres and a few quality sessions, such as tempo runs for <a href="post-lactate-threshold-en.html">lactate threshold</a> and intervals for <a href="post-vo2max-en.html">VO₂max</a>.</p>
+      </div>
+    </section>
 
       {%- set nlContext = "tool" %}
       {% include "newsletter-cta.njk" %}

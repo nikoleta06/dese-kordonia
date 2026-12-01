@@ -9,6 +9,10 @@
   {% block head_extra0 %}{% endblock %}
   <title>{{ title | safe }}</title>
   <meta name="description" content="{{ description | safe }}">
+  {#- Γλώσσα για τις κάρτες κοινοποίησης (Facebook, LinkedIn κ.ά.) και η άλλη γλώσσα του site #}
+  <meta property="og:locale" content="{% if lang == 'en' %}en_US{% else %}el_GR{% endif %}">
+  <meta property="og:locale:alternate" content="{% if lang == 'en' %}el_GR{% else %}en_US{% endif %}">
+  <meta property="og:site_name" content="Δέσε Κορδόνια">
 
   {% block head_extra %}{% endblock %}
 
@@ -50,6 +54,25 @@
       { "@type": "ListItem", "position": 2, "name": {{ crumbName | dump | safe }}, "item": "https://desekordonia.com/{{ permalink }}" }
       {%- endif %}
     ]
+  }
+  </script>
+  {%- endif %}
+  {#- Εργαλεία («tool: true» στο front matter): WebApplication, δωρεάν, στον browser #}
+  {%- if tool %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": {{ crumbName | dump | safe }},
+    "description": {{ description | dump | safe }},
+    "url": "https://desekordonia.com/{{ permalink }}",
+    "inLanguage": "{{ lang }}",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "publisher": { "@type": "Organization", "name": "Δέσε Κορδόνια", "url": "https://desekordonia.com/" }
   }
   </script>
   {%- endif %}

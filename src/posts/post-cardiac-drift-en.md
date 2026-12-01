@@ -1,11 +1,12 @@
 ---
-title: "Cardiac drift, why your heart rate climbs while your pace stays the same | Δέσε Κορδόνια"
-description: "What cardiac drift (cardiovascular drift) is, why your heart rate slowly climbs while you run at exactly the same pace, how heat and dehydration make it bigger, and what it means for heart-rate zone training."
+title: "Cardiac drift, why your heart rate climbs at the same pace"
+description: "Why your heart rate climbs while you run at the same pace, how heat and dehydration make it bigger, and what it means for heart-rate zone training."
 heading: "Cardiac drift, why your heart rate climbs while your pace stays the same"
 summary: "Why your heart rate rises in the second half of a long run while your pace stays flat, and what it means for your heart-rate zones."
 cardTitle: "Cardiac drift, why your heart rate climbs"
 cardText: "Why your heart rate rises in the second half of a long run while your pace stays flat, and what it means for your zones."
 cat: science
+relatedTool: kairos-rythmos
 published: "2026-07-21"
 updated: "2026-07-21"
 readMinutes: 6

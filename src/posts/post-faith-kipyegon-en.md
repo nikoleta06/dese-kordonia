@@ -1,11 +1,12 @@
 ---
-title: "Faith Kipyegon, consistency and the return to the top | Δέσε Κορδόνια"
+title: "Faith Kipyegon, consistency and the return to the top"
 description: "Faith Kipyegon teaches us what real consistency looks like, a comeback after motherhood, patience, and years of steady work to reach, and stay at, the top."
 heading: "Faith Kipyegon, consistency and the return to the top"
 summary: "Lessons in consistency and patience from a runner built gradually, not in a single year."
 cardTitle: "Faith Kipyegon, consistency and the return to the top"
 cardText: "She came back stronger after motherhood. Lessons in patience and years of steady improvement."
 cat: champions
+relatedTool: agones
 published: "2026-07-07"
 updated: "2026-10-28"
 readMinutes: 3

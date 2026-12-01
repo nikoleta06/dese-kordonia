@@ -6,6 +6,7 @@ summary: "After an accident and months away from running, I was sure I had lost 
 cardTitle: "The fitness I thought I had lost"
 cardText: "After an accident and months away from running, I was sure I had lost everything. The first kilometre showed me the fear was bigger than the loss."
 cat: stories
+relatedTool: programma-5k
 published: "2026-10-28"
 updated: "2026-10-28"
 readMinutes: 4

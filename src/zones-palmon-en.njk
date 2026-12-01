@@ -2,7 +2,8 @@
 permalink: "zones-palmon-en.html"
 lang: "en"
 title: "Heart-Rate Zones Calculator | Δέσε Κορδόνια"
-description: "Free heart-rate training zones calculator for running, enter your age (and optionally resting heart rate) to see your 5 training zones with the heart-rate range of each."
+description: "Free heart-rate zones calculator for running. Enter your age, and optionally your resting heart rate, to see your 5 training zones."
+tool: true
 activeNav: "zones-palmon"
 ---
 
@@ -72,6 +73,36 @@ activeNav: "zones-palmon"
         <p class="image-credit" style="margin-top:1rem;">* Indicative calculation. Not a substitute for medical advice. If you have a health condition, consult a doctor.</p>
       </div>
     </div>
+
+    <section class="wp-about tool-guide">
+      <h2 class="wp-h">How the zones are calculated</h2>
+      <p>First we estimate your maximum heart rate with the formula of Tanaka, Monahan and Seals (2001), 208 minus 0.7 times your age. For a 30-year-old that gives 187 beats per minute. The formula is an average, so your own maximum may be several beats away.</p>
+      <p>Without a resting heart rate, each zone is a percentage of your maximum (50–60%, 60–70% and so on). If you also enter your resting heart rate, the tool uses the Karvonen method. It takes the difference between maximum and resting (heart-rate reserve), applies the percentage to it and adds your resting heart rate back. This way the zones match your fitness better.</p>
+      <p>What each of the 5 zones does is explained in detail in the article on <a href="post-zones-palmon-en.html">heart-rate zones</a>.</p>
+    </section>
+    <section class="faq">
+      <h2 class="wp-h">Heart-rate zones FAQ</h2>
+      <div class="faq-item">
+        <h3>Which zone should most of my runs be in?</h3>
+        <p>Zone 2, the aerobic base. Most coaches suggest about 80% of your time at easy intensity and the rest in harder sessions. More in the article on <a href="post-easy-running-en.html">easy running</a>.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I measure my resting heart rate?</h3>
+        <p>In the morning, right after you wake up and before you get out of bed, count your heart rate for one minute. Do it for a few days and take the average. Many watches also measure it during sleep.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why does my heart rate rise while my pace stays the same?</h3>
+        <p>It's called cardiac drift and it's normal, especially in the heat and on long runs. We explain it in the article on <a href="post-cardiac-drift-en.html">cardiac drift</a>.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How accurate is a wrist watch?</h3>
+        <p>The optical sensor on the wrist does well on steady runs, but it is slow to follow quick changes, such as in intervals. A chest strap is more accurate.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I find my real maximum heart rate?</h3>
+        <p>With a lab exercise test or a very hard field test after a good warm-up. If you have a health condition or don't exercise often, ask a doctor first.</p>
+      </div>
+    </section>
 
       {%- set nlContext = "tool" %}
       {% include "newsletter-cta.njk" %}

@@ -15,6 +15,9 @@
 // εκείνης της ώρας και το .ics έχει ώρα· χωρίς αυτήν όλα είναι ανά μέρα. tz (προαιρετικό): η
 // ζώνη ώρας, π.χ. "Europe/Rome"· χωρίς αυτήν, ώρα Ελλάδας (χρειάζεται μόνο μαζί με start).
 // Όταν αλλάζει η ημερομηνία, ξαναελέγχεις και την ώρα (ή τη σβήνεις).
+//
+// seoName (προαιρετικό): συντομότερο όνομα για τον <title> της σελίδας του αγώνα, όταν το
+// name είναι μεγάλο και η Google θα το έκοβε (ο τίτλος θέλει έως ~60 χαρακτήρες).
 
 module.exports = {
   typeLabels: {
@@ -161,6 +164,7 @@ module.exports = {
       type: "road", region: "gr", month: 4, date: "2026-04-26",
       lat: "40.626", lng: "22.948",
       name: { el: "Μαραθώνιος Θεσσαλονίκης «Μέγας Αλέξανδρος»", en: "Thessaloniki Marathon \"Alexander the Great\"" },
+      seoName: { el: "Μαραθώνιος Θεσσαλονίκης", en: "Thessaloniki Marathon" },
       specs: { el: "42,2 χλμ · Άσφαλτος", en: "42.2 km · Road" },
       desc: {
         el: "Μαραθώνιος στη συμπρωτεύουσα, αφιερωμένος στον Μέγα Αλέξανδρο, από την Πέλλα στην παραλία της Θεσσαλονίκης.",
@@ -173,6 +177,7 @@ module.exports = {
       type: "road", region: "gr", month: 10, date: "2026-10-17",
       lat: "40.6326", lng: "22.9409",
       name: { el: "Διεθνής Νυχτερινός Ημιμαραθώνιος Θεσσαλονίκης", en: "Thessaloniki International Night Half Marathon" },
+      seoName: { el: "Νυχτερινός Ημιμαραθώνιος Θεσσαλονίκης", en: "Thessaloniki Night Half Marathon" },
       specs: { el: "21,1 / 10 / 5 χλμ · Άσφαλτος", en: "21.1 / 10 / 5 km · Road" },
       desc: {
         el: "Νυχτερινή γιορτή δρόμου με εκκίνηση από την πλατεία Αριστοτέλους, ένας από τους πιο πολυπληθείς αγώνες της χώρας.",
@@ -185,6 +190,7 @@ module.exports = {
       type: "road", region: "gr", month: 9, date: "2027-09-18", dateEnd: "2027-09-19",
       lat: "39.667", lng: "20.85",
       name: { el: "Γύρος Λίμνης Ιωαννίνων (Ioannina Lake Run)", en: "Ioannina Lake Run" },
+      seoName: { el: "Γύρος Λίμνης Ιωαννίνων", en: "Ioannina Lake Run" },
       specs: { el: "30 / 10 / 5 χλμ · Άσφαλτος", en: "30 / 10 / 5 km · Road" },
       desc: {
         el: "Δημοφιλής αγώνας γύρω από τη λίμνη Παμβώτιδα, με υπέροχη θέα.",
@@ -197,6 +203,7 @@ module.exports = {
       type: "road", region: "gr", month: 4, date: "2027-04-18",
       lat: "36.43", lng: "28.22",
       name: { el: "Διεθνής Μαραθώνιος Ρόδου", en: "Rhodes International Marathon" },
+      seoName: { el: "Μαραθώνιος Ρόδου", en: "Rhodes Marathon" },
       specs: { el: "42,2 χλμ & μικρότερες · Άσφαλτος", en: "42.2 km & shorter · Road" },
       desc: {
         el: "Μαραθώνιος με φόντο τη μεσαιωνική πόλη της Ρόδου και τη θάλασσα.",
@@ -209,6 +216,7 @@ module.exports = {
       type: "road", region: "gr", month: 5, date: "2027-05-14", dateEnd: "2027-05-16",
       lat: "36.92", lng: "21.70",
       name: { el: "Messinia Challenge (πρώην Navarino Challenge)", en: "Messinia Challenge (formerly Navarino Challenge)" },
+      seoName: { el: "Messinia Challenge", en: "Messinia Challenge" },
       specs: { el: "21,1 / 10 / 5 χλμ · Άσφαλτος / Παραλία", en: "21.1 / 10 / 5 km · Road / Beach" },
       desc: {
         el: "Αθλητικό event ευεξίας στη Μεσσηνία (Costa Navarino & Πύλος), με δράσεις για όλη την οικογένεια.",
@@ -269,6 +277,7 @@ module.exports = {
       type: "ultra", region: "gr", month: 4, date: "2027-04-16", dateEnd: "2027-04-18",
       lat: "38.482", lng: "22.501",
       name: { el: "Δόλιχος Δρόμος «Δελφοί–Ολυμπία»", en: "Dolichos Delphi–Olympia Ultra Race" },
+      seoName: { el: "Δόλιχος Δελφοί–Ολυμπία", en: "Dolichos Delphi–Olympia" },
       specs: { el: "255 χλμ · Υπερμαραθώνιος", en: "255 km · Ultramarathon" },
       desc: {
         el: "Υπεραπόσταση 255 χλμ που ενώνει τους Δελφούς με την Αρχαία Ολυμπία μέσα σε 48 ώρες, διασχίζοντας τη Στερεά Ελλάδα και την Πελοπόννησο.",
@@ -305,6 +314,7 @@ module.exports = {
       type: "mountain", region: "gr", month: 7, date: "2026-07-12",
       lat: "40.094", lng: "22.251",
       name: { el: "Faethon Skyrace «Απόστολος Τσουρέκας»", en: "Faethon Skyrace" },
+      seoName: { el: "Faethon Skyrace", en: "Faethon Skyrace" },
       specs: { el: "14–23 χλμ · Ορεινός (έως +1.800μ)", en: "14–23 km · Mountain (up to +1,800m)" },
       desc: {
         el: "Ορεινός αγώνας (Skyrunning) με εκκίνηση από τον Κοκκινοπηλό Ελασσόνας, στις δυτικές πλαγιές του Ολύμπου, με υψηλότερο σημείο διαδρομής στα 2.520μ, μέλος του Πανελλήνιου Πρωταθλήματος ITRA.",

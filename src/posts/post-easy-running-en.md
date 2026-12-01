@@ -1,11 +1,12 @@
 ---
-title: "Why elite runners run slow, and why you maybe should too | Δέσε Κορδόνια"
+title: "Easy running, why elite runners run slow | Δέσε Κορδόνια"
 description: "The science behind easy runs, why top runners run slow most days, what polarized 80/20 training is, and how the aerobic base is built."
 heading: "Why elite runners run slow, and why you maybe should too"
 summary: "The science behind easy runs and polarized 80/20 training."
 cardTitle: "Why elite runners run slow"
 cardText: "The science behind easy runs, polarized 80/20 training and the aerobic base."
 cat: science
+relatedTool: zones-palmon
 published: "2026-06-18"
 updated: "2026-07-16"
 readMinutes: 5

@@ -6,6 +6,7 @@ summary: "Lessons in resilience from one of the most versatile runners of all ti
 cardTitle: "What Sifan Hassan teaches us about resilience"
 cardText: "She fell in the heat, got back up and won. Lessons in resilience from a unique runner."
 cat: champions
+relatedTool: agones
 published: "2026-06-19"
 updated: "2026-06-19"
 readMinutes: 4

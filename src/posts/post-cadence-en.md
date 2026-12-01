@@ -1,11 +1,12 @@
 ---
-title: "Running cadence, what it really means and why 180 steps isn't a rule | Δέσε Κορδόνια"
-description: "What running cadence (steps per minute) and stride length really are, how Garmin, Coros, Polar and Apple Watch measure them, where the 'magic 180' came from and when it's worth changing your step rate."
+title: "Running cadence, why 180 steps per minute isn't a rule"
+description: "What running cadence is, how watches measure it, where the 'magic 180' came from and when it's worth changing your step rate."
 heading: "Running cadence, what it really means and why 180 steps isn't a rule"
 summary: "What cadence and stride length are, where the 'magic 180' came from, and how shorter, quicker steps reduce the load on your knees and hips."
 cardTitle: "Cadence, why 180 steps isn't a rule"
 cardText: "What steps per minute and stride length really are, where the \"magic 180\" came from and why one number doesn't fit everyone."
 cat: science
+relatedTool: calculator
 published: "2026-07-14"
 updated: "2026-07-18"
 readMinutes: 7
