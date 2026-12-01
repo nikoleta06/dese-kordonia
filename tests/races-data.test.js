@@ -50,3 +50,19 @@ test('η ώρα εκκίνησης (start) είναι ΩΩ:ΛΛ, μόνο με �
     if (r.region === 'eu' && r.start) assert.ok(r.tz, `${r.id}: αγώνας εκτός Ελλάδας με start χρειάζεται tz`);
   }
 });
+
+// Υπενθύμιση, όχι αποτυχία: αγώνες που η τελευταία γνωστή διοργάνωση πέρασε (ή δεν έχουν
+// ημερομηνία). Χωρίς μελλοντική ημερομηνία η σελίδα του αγώνα δείχνει μόνο τον μήνα και δεν
+// έχει SportsEvent schema, άρα δεν βγαίνει ως εκδήλωση στη Google. Κοίτα το επίσημο site τους
+// και, αν ανακοινώθηκε η επόμενη διοργάνωση, άλλαξε το date στο src/_data/races.js.
+// Στο GitHub Actions εμφανίζεται και ως κίτρινη προειδοποίηση (::warning::) στο build.
+test('υπενθύμιση: αγώνες χωρίς επόμενη ημερομηνία', (t) => {
+  const today = new Date().toISOString().slice(0, 10);
+  const stale = races.list
+    .filter((r) => !r.date || (r.dateEnd || r.date) < today)
+    .map((r) => `${r.id} (${r.date || 'χωρίς ημερομηνία'})`);
+  if (!stale.length) return;
+  const msg = `${stale.length} αγώνες χωρίς επόμενη ημερομηνία: ${stale.join(', ')}`;
+  t.diagnostic(msg);
+  if (process.env.GITHUB_ACTIONS) console.log(`::warning file=src/_data/races.js::${msg}`);
+});

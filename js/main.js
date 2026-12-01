@@ -156,9 +156,23 @@ document.addEventListener('DOMContentLoaded', function () {
 
     paint(false);
     fetch(DK_API_URL + '/api/auth/me', { credentials: 'include' })
-      .then((r) => paint(r.ok))
+      .then((r) => {
+        paint(r.ok);
+        return r.ok ? r.json() : null;
+      })
+      .then((user) => {
+        // Όποιος είναι ήδη γραμμένος στο newsletter δεν βλέπει την πρόσκληση (newsletter-cta.njk)
+        if (user && user.newsletter_subscribed) {
+          document.querySelectorAll('[data-nl-cta]').forEach((el) => { el.hidden = true; });
+        }
+      })
       .catch(() => {});
   })();
+
+  /* --- Newsletter στο τέλος άρθρων και εργαλείων: πόσοι πατούν το κουμπί --- */
+  document.querySelectorAll('[data-nl-cta-link]').forEach((a) => {
+    a.addEventListener('click', () => window.dkTrack('newsletter-cta'));
+  });
 
   /* --- Σύνδεσμος «Απόρρητο» στο footer --- */
   (function () {
@@ -178,7 +192,14 @@ document.addEventListener('DOMContentLoaded', function () {
     '.quote', '.post-card', '.calc', '.contact-card', '.article > img',
     '.article > picture', '.timeline-item', '.fact-card'
   ];
-  const targets = document.querySelectorAll(revealSelectors.join(','));
+  // Χωρίς εφέ ο τίτλος (h1) και ό,τι φαίνεται ήδη χωρίς scroll: αυτά ο browser τα έχει ήδη
+  // ζωγραφίσει όταν τρέχει το main.js (defer), οπότε το εφέ θα τα έκρυβε και θα τα ξανάδειχνε
+  // σε 1,6 δευτερόλεπτα, και θα καθυστερούσε το LCP (ο τίτλος είναι συνήθως το μεγαλύτερο
+  // στοιχείο στην πρώτη οθόνη). Το εφέ μένει για όσα εμφανίζονται με το scroll.
+  const foldY = window.innerHeight;
+  const targets = [...document.querySelectorAll(revealSelectors.join(','))].filter(
+    (el) => el.tagName !== 'H1' && el.getBoundingClientRect().top >= foldY
+  );
 
   if ('IntersectionObserver' in window && targets.length) {
     const isHome = document.body.dataset.page === 'home';

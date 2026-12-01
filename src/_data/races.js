@@ -8,7 +8,7 @@
 // περάσει, η αρχική και η σελίδα αγώνων δείχνουν τη μέρα και αντίστροφη μέτρηση· αν πέρασε,
 // ο αγώνας πάει στον ίδιο μήνα του επόμενου έτους και δείχνει μόνο τον μήνα (δες js/race-dates.js).
 // Μπαίνει μόνο ημερομηνία από το επίσημο site ή από πηγές που συμφωνούν μεταξύ τους· όταν
-// ανακοινωθεί η επόμενη διοργάνωση, αλλάζεις εδώ την ημερομηνία. Έλεγχος: 29/10/2026.
+// ανακοινωθεί η επόμενη διοργάνωση, αλλάζεις εδώ την ημερομηνία. Έλεγχος: 01/12/2026.
 //
 // start (προαιρετικό, "ΩΩ:ΛΛ"): η ώρα εκκίνησης της κύριας απόστασης, τοπική ώρα, μόνο από το
 // επίσημο site. Με αυτήν η σελίδα του αγώνα μετρά αντίστροφα μέχρι το λεπτό, δείχνει τον καιρό
@@ -98,7 +98,7 @@ module.exports = {
     },
     {
       id: "spartathlon",
-      type: "ultra", region: "gr", month: 9, date: "2026-09-26", dateEnd: "2026-09-27",
+      type: "ultra", region: "gr", month: 9, date: "2027-09-25", dateEnd: "2027-09-26",
       lat: "37.075", lng: "22.43",
       name: { el: "Σπάρταθλον", en: "Spartathlon" },
       specs: { el: "246 χλμ · Υπερμαραθώνιος", en: "246 km · Ultramarathon" },
@@ -110,7 +110,7 @@ module.exports = {
     },
     {
       id: "rodopi-ultra-trail",
-      type: "ultra", region: "gr", month: 10, date: "2026-10-16",
+      type: "ultra", region: "gr", month: 10, date: "2027-10-15", dateEnd: "2027-10-17",
       lat: "41.30", lng: "24.65",
       name: { el: "Rodopi Ultra Trail (ROUT)", en: "Rodopi Ultra Trail (ROUT)" },
       specs: { el: "182 χλμ (100 μίλια) · Ορεινός υπερμαραθώνιος", en: "182 km (100 miles) · Mountain ultra" },
@@ -206,7 +206,7 @@ module.exports = {
     },
     {
       id: "messinia-challenge",
-      type: "road", region: "gr", month: 5, date: "2026-05-08", dateEnd: "2026-05-10",
+      type: "road", region: "gr", month: 5, date: "2027-05-14", dateEnd: "2027-05-16",
       lat: "36.92", lng: "21.70",
       name: { el: "Messinia Challenge (πρώην Navarino Challenge)", en: "Messinia Challenge (formerly Navarino Challenge)" },
       specs: { el: "21,1 / 10 / 5 χλμ · Άσφαλτος / Παραλία", en: "21.1 / 10 / 5 km · Road / Beach" },
@@ -242,7 +242,7 @@ module.exports = {
     },
     {
       id: "byzantine-race-megara",
-      type: "road", region: "gr", month: 1, date: "2026-01-18",
+      type: "road", region: "gr", month: 1, date: "2027-01-24",
       lat: "38.000", lng: "23.340",
       name: { el: "Βυζαντινός Αγώνας Δρόμου", en: "Byzantine Race" },
       specs: { el: "49,6 χλμ · Άσφαλτος", en: "49.6 km · Road" },
@@ -266,7 +266,7 @@ module.exports = {
     },
     {
       id: "dolichos-delphi-olympia",
-      type: "ultra", region: "gr", month: 4, date: "2026-04-17", dateEnd: "2026-04-19",
+      type: "ultra", region: "gr", month: 4, date: "2027-04-16", dateEnd: "2027-04-18",
       lat: "38.482", lng: "22.501",
       name: { el: "Δόλιχος Δρόμος «Δελφοί–Ολυμπία»", en: "Dolichos Delphi–Olympia Ultra Race" },
       specs: { el: "255 χλμ · Υπερμαραθώνιος", en: "255 km · Ultramarathon" },

@@ -47,6 +47,7 @@ const GC = 'https://desekordonia.goatcounter.com/count';   // το δικό σο
 | `tool-5k-plan-finished` | Πρόγραμμα 5K, ολοκληρώθηκε όλο το πρόγραμμα |
 | `race-pace` | Σελίδα αγώνα, βγήκε ρυθμός για χρόνο-στόχο |
 | `race-calendar` | Σελίδα αγώνα, πάτησε «Πρόσθεσε στο ημερολόγιο» |
+| `newsletter-cta` | Άρθρο ή εργαλείο, πάτησε «Γράψου στο newsletter» στο πλαίσιο του τέλους |
 
 Στο dashboard του GoatCounter τα events εμφανίζονται μαζί με τις σελίδες, με σημάδι ότι είναι
 event. Από `localhost` και με adblocker δεν στέλνεται τίποτα. Για νέο εργαλείο, πρόσθεσε
