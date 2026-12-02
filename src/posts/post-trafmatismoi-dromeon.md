@@ -9,7 +9,7 @@ artIcon: bandage
 cat: tips
 wellness: true
 published: "2026-12-01"
-updated: "2026-12-01"
+updated: "2026-12-02"
 readMinutes: 6
 ---
 
@@ -52,7 +52,7 @@ readMinutes: 6
 
 ### Τι βοηθά να τους αποφύγεις
 
-**Ενδυνάμωση.** Είναι το πιο δυνατό εργαλείο που έχουμε. Σε μια μεγάλη ανάλυση με αθλητές διάφορων αθλημάτων, τα προγράμματα ενδυνάμωσης έριξαν τους τραυματισμούς σε λιγότερο από το ένα τρίτο, και τους τραυματισμούς από καταπόνηση σχεδόν στο μισό. Το διάταμα δεν έδειξε όφελος. Πώς να ξεκινήσεις το εξηγούμε στο άρθρο για την [ενδυνάμωση για δρομείς](post-endynamosi-dromeis.html).
+**Ενδυνάμωση, με ρεαλιστικές προσδοκίες.** Σε μελέτες από διάφορα αθλήματα, τα προγράμματα ενδυνάμωσης συνδέθηκαν με λιγότερους τραυματισμούς, ενώ οι διατάσεις δεν έδειξαν όφελος. Στους δρομείς αντοχής η εικόνα είναι λιγότερο ξεκάθαρη. Μια ανασκόπηση του 2024 με 1.904 δρομείς δεν βρήκε σαφή μείωση των τραυματισμών συνολικά, αν και όταν οι ασκήσεις γίνονταν με επίβλεψη ο κίνδυνος ήταν μικρότερος. Η ενδυνάμωση σε δυναμώνει για το τρέξιμο, απλώς δεν είναι εγγύηση ότι δεν θα τραυματιστείς. Πώς να ξεκινήσεις το εξηγούμε στο άρθρο για την [ενδυνάμωση για δρομείς](post-endynamosi-dromeis.html).
 
 **Ακούς τον πόνο νωρίς.** Ένας πόνος που μεγαλώνει όσο τρέχεις, που σε κάνει να αλλάζεις το βήμα σου ή που είναι εκεί και την επόμενη μέρα, είναι σήμα να κόψεις. Λίγες μέρες ξεκούρασης τώρα είναι καλύτερες από εβδομάδες αργότερα.
 
@@ -83,8 +83,8 @@ readMinutes: 6
     <p>Είναι λογικός οδηγός, αλλά σε μια μελέτη με αρχάριους δεν μείωσε τους τραυματισμούς σε σχέση με ένα πιο γρήγορο πρόγραμμα. Μετράει περισσότερο να ανεβαίνεις σταδιακά, να έχεις μέρες ξεκούρασης και να ακούς τα σημάδια του σώματος.</p>
   </div>
   <div class="faq-item">
-    <h4>Το διάταμα προλαβαίνει τους τραυματισμούς;</h4>
-    <p>Στη μεγάλη ανάλυση για την πρόληψη, το διάταμα δεν έδειξε όφελος. Η ενδυνάμωση έδειξε το μεγαλύτερο. Αν σου αρέσει το διάταμα, συνέχισε, αλλά μην το βασίζεις μόνο σε αυτό.</p>
+    <h4>Οι διατάσεις προλαβαίνουν τους τραυματισμούς;</h4>
+    <p>Σε μια μεγάλη ανάλυση από διάφορα αθλήματα, οι διατάσεις δεν έδειξαν όφελος για την πρόληψη. Τα προγράμματα ενδυνάμωσης συνδέθηκαν με λιγότερους τραυματισμούς, αλλά στους δρομείς τα στοιχεία είναι λιγότερο ξεκάθαρα. Αν σου αρέσουν οι διατάσεις, συνέχισε, απλώς μην τις θεωρείς ασπίδα.</p>
   </div>
   <div class="faq-item">
     <h4>Μπορώ να γυμνάζομαι όσο είμαι τραυματισμένος;</h4>
@@ -98,5 +98,6 @@ readMinutes: 6
 3. Nielsen, R. O., Buist, I., Sørensen, H., et al. (2012). <cite>Training errors and running related injuries: a systematic review.</cite> International Journal of Sports Physical Therapy, 7(1), 58–75. <a href="https://pubmed.ncbi.nlm.nih.gov/22389869/" target="_blank" rel="noopener">PubMed →</a>
 4. Buist, I., Bredeweg, S. W., van Mechelen, W., et al. (2008). <cite>No effect of a graded training program on the number of running-related injuries in novice runners: a randomized controlled trial.</cite> American Journal of Sports Medicine, 36(1), 33–39. <a href="https://pubmed.ncbi.nlm.nih.gov/17940147/" target="_blank" rel="noopener">PubMed →</a>
 5. Lauersen, J. B., Bertelsen, D. M., & Andersen, L. B. (2014). <cite>The effectiveness of exercise interventions to prevent sports injuries: a systematic review and meta-analysis of randomised controlled trials.</cite> British Journal of Sports Medicine, 48(11), 871–877. <a href="https://pubmed.ncbi.nlm.nih.gov/24100287/" target="_blank" rel="noopener">PubMed →</a>
-6. NHS. <cite>Shin splints. Plantar fasciitis. Knee pain.</cite> <a href="https://www.nhs.uk/conditions/shin-splints/" target="_blank" rel="noopener">Κνήμη →</a> · <a href="https://www.nhs.uk/conditions/plantar-fasciitis/" target="_blank" rel="noopener">Πέλμα →</a> · <a href="https://www.nhs.uk/symptoms/knee-pain/" target="_blank" rel="noopener">Γόνατο →</a>
+6. Wu, H., Brooke-Wavell, K., Fong, D. T. P., Paquette, M. R., & Blagrove, R. C. (2024). <cite>Do exercise-based prevention programs reduce injury in endurance runners? A systematic review and meta-analysis.</cite> Sports Medicine, 54(5), 1249–1267. <a href="https://pubmed.ncbi.nlm.nih.gov/38261240/" target="_blank" rel="noopener">PubMed →</a>
+7. NHS. <cite>Shin splints. Plantar fasciitis. Knee pain.</cite> <a href="https://www.nhs.uk/conditions/shin-splints/" target="_blank" rel="noopener">Κνήμη →</a> · <a href="https://www.nhs.uk/conditions/plantar-fasciitis/" target="_blank" rel="noopener">Πέλμα →</a> · <a href="https://www.nhs.uk/symptoms/knee-pain/" target="_blank" rel="noopener">Γόνατο →</a>
 {% endsources %}

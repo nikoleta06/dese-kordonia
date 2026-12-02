@@ -7,7 +7,7 @@ cardTitle: "The most common running injuries"
 cardText: "Shin, Achilles, heel and knee. How to recognise them and what really helps you avoid them."
 cat: tips
 published: "2026-12-01"
-updated: "2026-12-01"
+updated: "2026-12-02"
 readMinutes: 6
 ---
 
@@ -50,7 +50,7 @@ Here the research is more modest than you might expect.
 
 ### What helps you avoid them
 
-**Strength training.** It's the strongest tool we have. In a large analysis of athletes from different sports, strength training programmes cut injuries to less than a third, and overuse injuries almost in half. Stretching showed no benefit. How to start is explained in the article on [strength training for runners](post-endynamosi-dromeis-en.html).
+**Strength training, with realistic expectations.** In studies across different sports, strength training programmes were linked to fewer injuries, while stretching showed no benefit. In endurance runners the picture is less clear. A 2024 review with 1,904 runners found no clear reduction in injuries overall, although the risk was lower when the exercises were supervised. Strength training makes you a stronger runner, it just isn't a guarantee against injury. How to start is explained in the article on [strength training for runners](post-endynamosi-dromeis-en.html).
 
 **Listen to pain early.** Pain that grows as you run, that makes you change your stride or that is still there the next day is a signal to cut back. A few days of rest now are better than weeks later.
 
@@ -82,7 +82,7 @@ A physiotherapist who knows running is often your best ally. They find the cause
   </div>
   <div class="faq-item">
     <h4>Does stretching prevent injuries?</h4>
-    <p>In the large analysis on prevention, stretching showed no benefit. Strength training showed the biggest. If you like stretching, keep going, but don't rely on it alone.</p>
+    <p>In a large analysis across different sports, stretching showed no benefit for prevention. Strength training programmes were linked to fewer injuries, but in runners the evidence is less clear. If you like stretching, keep going, just don't treat it as a shield.</p>
   </div>
   <div class="faq-item">
     <h4>Can I exercise while injured?</h4>
@@ -96,5 +96,6 @@ A physiotherapist who knows running is often your best ally. They find the cause
 3. Nielsen, R. O., Buist, I., Sørensen, H., et al. (2012). <cite>Training errors and running related injuries: a systematic review.</cite> International Journal of Sports Physical Therapy, 7(1), 58–75. <a href="https://pubmed.ncbi.nlm.nih.gov/22389869/" target="_blank" rel="noopener">PubMed →</a>
 4. Buist, I., Bredeweg, S. W., van Mechelen, W., et al. (2008). <cite>No effect of a graded training program on the number of running-related injuries in novice runners: a randomized controlled trial.</cite> American Journal of Sports Medicine, 36(1), 33–39. <a href="https://pubmed.ncbi.nlm.nih.gov/17940147/" target="_blank" rel="noopener">PubMed →</a>
 5. Lauersen, J. B., Bertelsen, D. M., & Andersen, L. B. (2014). <cite>The effectiveness of exercise interventions to prevent sports injuries: a systematic review and meta-analysis of randomised controlled trials.</cite> British Journal of Sports Medicine, 48(11), 871–877. <a href="https://pubmed.ncbi.nlm.nih.gov/24100287/" target="_blank" rel="noopener">PubMed →</a>
-6. NHS. <cite>Shin splints. Plantar fasciitis. Knee pain.</cite> <a href="https://www.nhs.uk/conditions/shin-splints/" target="_blank" rel="noopener">Shin →</a> · <a href="https://www.nhs.uk/conditions/plantar-fasciitis/" target="_blank" rel="noopener">Foot →</a> · <a href="https://www.nhs.uk/symptoms/knee-pain/" target="_blank" rel="noopener">Knee →</a>
+6. Wu, H., Brooke-Wavell, K., Fong, D. T. P., Paquette, M. R., & Blagrove, R. C. (2024). <cite>Do exercise-based prevention programs reduce injury in endurance runners? A systematic review and meta-analysis.</cite> Sports Medicine, 54(5), 1249–1267. <a href="https://pubmed.ncbi.nlm.nih.gov/38261240/" target="_blank" rel="noopener">PubMed →</a>
+7. NHS. <cite>Shin splints. Plantar fasciitis. Knee pain.</cite> <a href="https://www.nhs.uk/conditions/shin-splints/" target="_blank" rel="noopener">Shin →</a> · <a href="https://www.nhs.uk/conditions/plantar-fasciitis/" target="_blank" rel="noopener">Foot →</a> · <a href="https://www.nhs.uk/symptoms/knee-pain/" target="_blank" rel="noopener">Knee →</a>
 {% endsources %}
