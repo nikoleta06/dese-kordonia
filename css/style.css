@@ -5806,7 +5806,7 @@ footer .accent {
 .author-box img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; display: block; }
 .author-info { flex: 1; min-width: 0; }
 .author-name { display: block; font-family: "Roboto Condensed", sans-serif; color: var(--text); letter-spacing: 0.3px; margin-bottom: 0.25rem; }
-.author-name span { color: var(--text-dim); font-family: "Inter", sans-serif; font-size: 0.8rem; font-weight: 400; margin-left: 0.45rem; }
+.author-name span { color: var(--text-dim); font-family: "Inter", sans-serif; font-size: 0.8rem; font-weight: 400; margin-left: 0.2rem; }
 .author-info p { color: var(--text-dim); font-size: 0.88rem; line-height: 1.55; margin: 0 0 0.5rem; }
 .author-link { color: var(--accent); font-size: 0.88rem; text-decoration: none; }
 .author-link:hover { text-decoration: underline; }

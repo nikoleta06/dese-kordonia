@@ -7,7 +7,7 @@ cardTitle: "Strength training for runners"
 cardText: "Why a little strength work each week helps you run better, and a ready-made first 20-minute session."
 cat: tips
 published: "2026-12-01"
-updated: "2026-12-02"
+updated: "2026-12-05"
 readMinutes: 7
 ---
 
@@ -15,23 +15,21 @@ Most of us runners just want to run. Strength training feels like something that
 
 ### What you gain
 
-**More economical running.** A systematic review of 24 studies in middle- and long-distance runners found that in most studies strength training improved [running economy](post-running-economy-en.html), compared with runners who only ran. The improvements reported ranged from 2 to 8%, though not in every study. Running economy means the same pace costs you less energy.
-
-**Better performance.** In the same review, performance in time trials from 1.5 to 10 kilometres tended to improve, as did sprint speed.
+**More economical running.** In 14 of the 20 studies that measured [running economy](post-running-economy-en.html), runners who added strength training needed less energy at the same pace, at least at one of the speeds tested. Performance in time trials from 1.5 to 10 kilometres also tended to improve.
 
 **The method matters.** A newer meta-analysis (2024) compared different kinds of strength training.
 
 - **Heavy loads** (from 80% of the most you can lift once) and **combined methods** improved economy.
-- **Jumps** (plyometrics) improved it at slower speeds, up to 12 km/h.
-- **Moderate loads** and **isometric exercises** (holding a position without moving) showed no improvement compared with runners who only ran.
+- In tests up to 12 km/h, **jumps** (plyometrics) showed a benefit.
+- For **moderate loads** and **isometric exercises** (holding a position without moving) there was no clear benefit for economy.
 
-So doing "something" isn't enough. As you progress, it needs to get more demanding.
+In the meta-analysis, the benefit for economy varied with the method and the test speed. If you're just starting, bodyweight exercises are a simple way to learn the movements and build strength gradually.
 
 {% note %}💡 **Good for your health too.** The World Health Organization recommends muscle-strengthening activities for **all major muscle groups** on at least 2 days a week for all adults, on top of aerobic exercise. The programme in this article focuses on the legs and core. To cover the full recommendation, add exercises for your back, chest and arms, such as push-ups and band rows.{% endnote %}
 
 ### What we know about injuries
 
-In studies across different sports, strength training programmes were linked to fewer injuries, while stretching showed no benefit. In endurance runners the picture is less clear. A 2024 review with 1,904 runners found no clear reduction in injuries overall with the exercise programmes it examined. Most of its studies were of low quality. In an additional analysis, when the exercises were supervised the risk was lower, perhaps because runners did them more consistently.
+In studies across different sports, strength training programmes were linked to fewer injuries, while stretching showed no benefit. In endurance runners the picture is less clear. A 2024 review with 1,904 runners found no clear reduction in injuries overall with the exercise programmes it examined. Most of its studies were of low quality. In a separate analysis of the supervised studies, runners who followed the programmes had a lower risk of injury. The researchers suggested as a possible explanation that they did the exercises more consistently.
 
 So it remains open how much strength training helps prevent running injuries specifically. For the most common injuries see the article on [running injuries](post-trafmatismoi-dromeon-en.html).
 
@@ -49,7 +47,7 @@ You don't need a gym to start. Most exercises use your body weight, and later du
       <tr><td>Squats</td><td>Quads and glutes, which push you forward and absorb every landing</td></tr>
       <tr><td>Lunges</td><td>Each leg on its own, as in running, and your balance</td></tr>
       <tr><td>Step-ups</td><td>Strength for hills, one leg at a time</td></tr>
-      <tr><td>Calf raises</td><td>Strengthen the calves and load the Achilles tendon, which take a big load with every step</td></tr>
+      <tr><td>Calf raises</td><td>Strengthen the calves and load the Achilles tendon</td></tr>
       <tr><td>Single-leg deadlift</td><td>Hamstrings, glutes and a stable pelvis</td></tr>
       <tr><td>Plank</td><td>Your core, so your body stays steady when you get tired</td></tr>
     </tbody>
@@ -81,7 +79,7 @@ Good form first, then weight. When the reps get easy, add a third set or hold du
 
 The review in runners concludes that **2 to 3 strength sessions a week**, with different kinds of exercise, are likely to help. You don't have to start there. Do **one** session a week at first, and add a **second** when it fits without making the next run feel heavy.
 
-- **Don't do it before a hard session.** The best day is after an easy run or on a day without running.
+- **To start, try it after an easy run or on a day without running.** If your legs still feel heavy at the next hard session, move the session or do fewer sets.
 - **Before a race** cut the amount, but don't stop completely for weeks.
 
 <div class="table-wrap">
@@ -102,7 +100,7 @@ The review in runners concludes that **2 to 3 strength sessions a week**, with d
   </table>
 </div>
 
-If you're just starting out with the [5K plan](programma-5k-en.html), stick to one strength session a week, on a day without running.
+If you're just starting out with the [5K plan](programma-5k-en.html), start with one strength session a week, on a day without running.
 
 {% note %}⚠️ **Pain is not fatigue.** Some soreness over the next days is normal. Sharp pain in a joint or tendon is not. If you have an injury or a health condition, ask a doctor or physiotherapist first.{% endnote %}
 
@@ -110,7 +108,7 @@ If you're just starting out with the [5K plan](programma-5k-en.html), stick to o
   <h3>Strength training FAQ</h3>
   <div class="faq-item">
     <h4>Do I need a gym?</h4>
-    <p>Not to start. The first session in this article can be done at home with a step. When it gets easy, a pair of dumbbells or a resistance band is enough to keep going. For heavy loads, which showed the biggest benefit for economy in the studies, you'll need a gym at some point.</p>
+    <p>Not to start. The first session in this article can be done at home with a step. When it gets easy, a pair of dumbbells or a resistance band helps you keep going. If you later want to work with heavy loads, a gym makes it easier.</p>
   </div>
   <div class="faq-item">
     <h4>Will I gain muscle and lose speed?</h4>
