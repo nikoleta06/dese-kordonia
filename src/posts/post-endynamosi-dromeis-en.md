@@ -15,7 +15,7 @@ Most of us runners just want to run. Strength training feels like something that
 
 ### What you gain
 
-**More economical running.** In 14 of the 20 studies that measured [running economy](post-running-economy-en.html), runners who added strength training needed less energy at the same pace, at least at one of the speeds tested. Performance in time trials from 1.5 to 10 kilometres also tended to improve.
+**More economical running.** In the review by Blagrove and colleagues (2018), 14 of the 20 studies that measured [running economy](post-running-economy-en.html) found an improvement at at least one of the speeds tested. In other words, runners who added strength training needed less energy at the same pace. Performance in time trials from 1.5 to 10 kilometres also tended to improve.
 
 **The method matters.** A newer meta-analysis (2024) compared different kinds of strength training.
 
@@ -80,7 +80,7 @@ Good form first, then weight. When the reps get easy, add a third set or hold du
 The review in runners concludes that **2 to 3 strength sessions a week**, with different kinds of exercise, are likely to help. You don't have to start there. Do **one** session a week at first, and add a **second** when it fits without making the next run feel heavy.
 
 - **To start, try it after an easy run or on a day without running.** If your legs still feel heavy at the next hard session, move the session or do fewer sets.
-- **Before a race** cut the amount, but don't stop completely for weeks.
+- **Before a race.** If you already do strength training, you can reduce the sets as the race gets closer, to limit fatigue.
 
 <div class="table-wrap">
   <table class="plan-table">
