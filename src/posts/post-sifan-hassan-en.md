@@ -16,9 +16,6 @@ Tokyo, 2 August 2021. A 1500m heat at the Olympic Games. On the final lap, a run
 
 Then she starts running. Over the last 200 metres she passes her rivals one by one and finishes **first**. That same evening she runs the 5000m final and wins gold.
 
-<!-- YOUR OWN LINE: If you watched the race live or the video, add one sentence here about
-     how it felt. E.g. "I've watched the video of that fall over and over..." -->
-
 By the end of those Games she had three medals, gold in the 5000m and 10,000m, bronze in the 1500m. Three different distances, in one week.
 
 ### From Ethiopia to the Netherlands
@@ -38,8 +35,5 @@ At the Paris Olympics she did something that seems almost impossible, she ran th
 ### What I take from her story
 
 We all fall at some point. In a bad workout, an injury, a stretch when nothing goes the way we wanted. Sifan shows us what you do right after, you get up and keep going, even if the pack is far ahead.
-
-<!-- YOUR OWN LINE: A "fall" of your own in running (injury, bad race, a break) and how you
-     found your rhythm again. Two or three sentences are enough. -->
 
 Do you remember a time you "fell" in your running? What made you get back up?

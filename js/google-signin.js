@@ -76,6 +76,7 @@
         body: JSON.stringify({ credential: credential, language: opts.language })
       });
       if (r.ok) {
+        if (window.dkTrack) window.dkTrack('signin-google');
         location.href = opts.language === 'en' ? 'account-en.html' : 'account.html';
         return;
       }

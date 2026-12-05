@@ -41,9 +41,6 @@ The talent showed early. But plenty of kids win medals at 16 and then disappear.
 
 Kipyegon just needed a little time to find her rhythm again.
 
-<!-- YOUR OWN LINE: If you've taken a break from running yourself (work, injury, family),
-     what was coming back like? One or two sentences. -->
-
 ### Stronger than before
 
 <ul class="career-timeline">

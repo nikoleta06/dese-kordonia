@@ -97,9 +97,6 @@ Here's how the zones show up in a real training week
   <figcaption class="ig-caption">Same week, three different zones, every session with its own purpose.</figcaption>
 </figure>
 
-<!-- YOUR OWN LINE: A real week of your own: which days you run and in which zone.
-     E.g. "On Monday I do ___ in Zone 2, on Wednesday ___." -->
-
 ### How much time in each zone
 
 Ever finished an "easy" run feeling completely wrecked? You probably spent that time in Zone 3 or 4 when the goal was Zone 2, without noticing, you "stole" intensity from a day that was supposed to be relaxed.

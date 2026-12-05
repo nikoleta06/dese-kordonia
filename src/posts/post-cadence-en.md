@@ -54,17 +54,11 @@ You finish an easy run, open your watch app and see "Cadence 164". A little late
 
 The short answer is no, or at least not necessarily. To see why, it's worth looking at what this number actually measures and where the "magic" 180 came from.
 
-<!-- YOUR OWN LINE: Your own cadence. E.g. "My watch usually shows around ___ on easy runs,
-     and for a long time I wondered whether that was a problem." -->
-
 ### What is cadence?
 
 Cadence (or **step rate**) is simply how many steps you take in one minute, counting **both feet**. You'll often see it as "spm" (steps per minute).
 
 You don't even need a watch to measure it. On your next easy run, count how many times your **right foot lands in 30 seconds** and multiply by 4. If you counted 21, your cadence is 168.
-
-<!-- YOUR OWN LINE: Try the test yourself and write what you found. E.g. "When I tried
-     it, I counted ___, so ___ steps per minute." -->
 
 For a frame of reference, recreational runners' cadence can vary quite a lot. It usually rises as speed increases, which is why a single number only makes sense when you look at it together with the running pace and the characteristics of that specific runner.
 

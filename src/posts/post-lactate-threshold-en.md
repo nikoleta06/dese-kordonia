@@ -59,9 +59,6 @@ headStyle: |
 
 There's a pace a trained runner can hold for about an hour. Go a little faster and within minutes your legs get heavy and your breathing runs away from you. The line between the two has a name, **lactate threshold**, or simply threshold.
 
-<!-- YOUR OWN LINE: Your first tempo run. How it felt, or how hard it was to find the right
-     pace. -->
-
 ### First, what is lactate?
 
 When you run, your muscles produce energy. At low intensity, the body manages easily. But as the intensity rises, **lactate** is produced as a by-product. At low paces, the body keeps "clearing" it. There comes a point, though, where lactate starts to accumulate faster than it can be removed.

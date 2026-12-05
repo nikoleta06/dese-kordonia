@@ -78,6 +78,7 @@ description: "Verifying your sign-in link."
             credentials: 'include'
           });
           if (r.ok) {
+            if (window.dkTrack) window.dkTrack('signin-email');
             // Offer Face ID or a password so next time no email is needed
             $('status').textContent = 'You\'re signed in!';
             if (DKPasskey.supported()) {

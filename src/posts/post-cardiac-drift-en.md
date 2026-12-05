@@ -181,10 +181,6 @@ The cleanest way to compare yourself with yourself is to look at a **consistent 
 
 If you want something more specific, platforms like TrainingPeaks and Intervals.icu calculate the "decoupling" between pace and heart rate, which you'll see as **aerobic decoupling** or **Pa:Hr**. It's a useful trend indicator, not a lab measurement.
 
-<!-- YOUR OWN LINE or IMAGE: A heart-rate chart of your own from a long, hot run (a
-     screenshot from your watch or app), or one sentence with your numbers. E.g. "Last July,
-     on a 15K at ___, my heart rate climbed from ___ to ___." -->
-
 And a dose of realism for the summer months, if in July you're running with 10 beats more at the same pace than you were in March, you haven't lost your fitness. You're simply running in harder conditions.
 
 ### How to limit it
