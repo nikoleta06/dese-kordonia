@@ -38,7 +38,7 @@ So it remains open how much strength training helps prevent running injuries spe
 You don't need a gym to start. Most exercises use your body weight, and later dumbbells or a resistance band. The target is the legs, glutes and core, which work in every stride. You don't need to do them all, pick from them.
 
 <div class="table-wrap">
-  <table class="plan-table">
+  <table class="plan-table plan-cols">
     <caption>🏋️ Key exercises for runners</caption>
     <thead>
       <tr><th>Exercise</th><th>What it strengthens and why</th></tr>
@@ -59,10 +59,10 @@ You don't need a gym to start. Most exercises use your body weight, and later du
 Four exercises from the table, with your body weight. Warm up first for 5 minutes with a brisk walk or easy jog, and rest 60 to 90 seconds between sets.
 
 <div class="table-wrap">
-  <table class="plan-table">
+  <table class="plan-table plan-cols">
     <caption>⏱️ First strength session</caption>
     <thead>
-      <tr><th>Exercise</th><th>Sets and reps</th></tr>
+      <tr><th>Exercise</th><th>Sets, reps or time</th></tr>
     </thead>
     <tbody>
       <tr><td>Squats</td><td>2 sets of 10 to 12</td></tr>
@@ -83,7 +83,7 @@ The review in runners concludes that **2 to 3 strength sessions a week**, with d
 - **Before a race.** If you already do strength training, you can reduce the sets as the race gets closer, to limit fatigue.
 
 <div class="table-wrap">
-  <table class="plan-table">
+  <table class="plan-table plan-cols">
     <caption>📅 Example week with 3 runs</caption>
     <thead>
       <tr><th>Day</th><th>Session</th></tr>

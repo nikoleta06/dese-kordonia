@@ -5961,3 +5961,21 @@ footer .accent {
 @media (prefers-reduced-motion: reduce) {
   .google-pop { animation: none; }
 }
+
+/* ===== Πίνακας με στήλες και στο κινητό (.plan-table.plan-cols) =====
+   Στο κινητό ο .plan-table γίνεται κάρτες και κρύβει τις κεφαλίδες (για το πρόγραμμα 5K).
+   Οι μικροί πίνακες δύο στηλών των άρθρων (π.χ. ενδυνάμωση, τραυματισμοί) χωρούν όμως ως
+   πίνακας, οπότε με το plan-cols μένουν πίνακας, με τις κεφαλίδες στην πρώτη γραμμή και
+   τον τίτλο (caption) πάνω από τον πίνακα. */
+@media (max-width: 600px) {
+  .plan-table.plan-cols { display: table; }
+  .plan-table.plan-cols caption { display: table-caption; }
+  .plan-table.plan-cols thead { display: table-header-group; }
+  .plan-table.plan-cols tbody { display: table-row-group; }
+  .plan-table.plan-cols tr { display: table-row; }
+  .plan-table.plan-cols th,
+  .plan-table.plan-cols td { display: table-cell; padding: 0.7rem 0.75rem; }
+  .plan-table.plan-cols td:first-child,
+  .plan-table.plan-cols td:last-child { border-bottom: 1px solid var(--border); padding: 0.7rem 0.75rem; }
+  .plan-table.plan-cols td:first-child { white-space: normal; font-size: 0.98rem; }
+}

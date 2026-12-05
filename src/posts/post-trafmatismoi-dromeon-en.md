@@ -22,7 +22,7 @@ The good news is that most running injuries don't come from an accident. They bu
 A systematic review of eight studies with 3,500 runners found that the most common injuries are shin pain (medial tibial stress syndrome), Achilles tendinopathy and plantar fasciitis. In ultramarathon runners, pain around the kneecap, known as "runner's knee", is also common.
 
 <div class="table-wrap">
-  <table class="plan-table">
+  <table class="plan-table plan-cols">
     <caption>🩹 How to recognise the most common ones</caption>
     <thead>
       <tr><th>Injury</th><th>Where it hurts and when</th></tr>
