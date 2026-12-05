@@ -31,7 +31,7 @@ In the meta-analysis, the benefit for economy varied with the method and the tes
 
 In studies across different sports, strength training programmes were linked to fewer injuries, while stretching showed no benefit. In endurance runners the picture is less clear. A 2024 review with 1,904 runners found no clear reduction in injuries overall with the exercise programmes it examined. Most of its studies were of low quality. In a separate analysis of the supervised studies, runners who followed the programmes had a lower risk of injury. The researchers suggested as a possible explanation that they did the exercises more consistently.
 
-So it remains open how much strength training helps prevent running injuries specifically. For the most common injuries see the article on [running injuries](post-trafmatismoi-dromeon-en.html).
+So it remains open how much strength training helps prevent running injuries specifically.
 
 ### Which exercises are worth it
 
