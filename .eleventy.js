@@ -237,6 +237,9 @@ module.exports = function (eleventyConfig) {
   const md = require("markdown-it")({ html: true });
   const isEn = (page) => page.fileSlug.endsWith("-en");
   eleventyConfig.addPairedShortcode("note", (inner) => `<div class="note">${md.renderInline(inner.trim())}</div>`);
+  // {% cite 5 %} ή {% cite 5, 6 %} → [5, 6] δίπλα σε ένα εύρημα, με σύνδεσμο στην πηγή του
+  eleventyConfig.addShortcode("cite", (...nums) =>
+    `<sup class="cite">[${nums.map((n) => `<a href="#src-${n}">${n}</a>`).join(", ")}]</sup>`);
   eleventyConfig.addPairedShortcode("sources", function (inner, kind) {
     const en = isEn(this.page);
     const icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
@@ -245,7 +248,9 @@ module.exports = function (eleventyConfig) {
       ? (en ? "The main sources behind this article" : "Οι κύριες πηγές πίσω από αυτό το άρθρο")
       : (en ? "The main scientific references behind this article" : "Οι κύριες επιστημονικές αναφορές πίσω από αυτό το άρθρο");
     // Μία γραμμή χωρίς κενές γραμμές: αλλιώς το Markdown γύρω του θα έκοβε το HTML
-    const list = md.render(inner.trim()).replace(/\n+/g, "");
+    // Κάθε πηγή παίρνει id="src-N", για να δείχνει εκεί το {% cite N %} του κειμένου
+    let n = 0;
+    const list = md.render(inner.trim()).replace(/\n+/g, "").replace(/<li>/g, () => `<li id="src-${++n}">`);
     return `<div class="sources"><h4>${icon}${en ? "Sources" : "Πηγές"}</h4><p>${intro}</p>${list}</div>`;
   });
 
@@ -286,6 +291,16 @@ module.exports = function (eleventyConfig) {
 
   // Το γραφικό ενός άρθρου στις κάρτες: {% postArt p %} (δες scripts/post-art.js)
   eleventyConfig.addShortcode("postArt", require("./scripts/post-art.js").postArt);
+
+  // {% icon "pin" %} → ένα εικονίδιο του site μέσα στο κείμενο (αντί για emoji), από το ICONS του post-art.js.
+  // {% icon "dot", "#2ecc71" %} → γεμάτη κουκκίδα σε ένα χρώμα (π.χ. το χρώμα μιας ζώνης).
+  const { ICONS } = require("./scripts/post-art.js");
+  eleventyConfig.addShortcode("icon", (name, color) => {
+    const open = (cls) => `<svg class="ico ico-${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"`;
+    if (name === "dot") return `${open("dot")}><circle cx="12" cy="12" r="7" fill="${color}"/></svg>`;
+    if (!ICONS[name]) throw new Error(`Άγνωστο εικονίδιο «${name}» στο {% icon %}`);
+    return `${open(name)} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
+  });
 
   // Ημερομηνία στις κάρτες του blog: «28 Οκτ 2026» / «28 Oct 2026»
   const SHORT_MONTHS = {
