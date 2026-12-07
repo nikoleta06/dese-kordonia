@@ -28,7 +28,7 @@ headStyle: |
 ---
 
 <div class="tldr">
-  <h4>📌 At a glance</h4>
+  <h4>{% icon "pin" %}At a glance</h4>
   <ul>
     <li>Daily trainers, <strong>500–800 km</strong></li>
     <li>Racing shoes, <strong>300–500 km</strong></li>
@@ -47,7 +47,7 @@ The best-known guide is mileage. Most running shoes last around **500 to 800 kil
 
 <div class="table-wrap">
   <table class="plan-table">
-    <caption>👟 Rough lifespan by shoe type</caption>
+    <caption>{% icon "footprints" %}Rough lifespan by shoe type</caption>
     <thead>
       <tr><th>Shoe type</th><th>Lifespan</th></tr>
     </thead>
@@ -99,21 +99,21 @@ Even if you run very little, materials age over time (they oxidise), so a 4–5 
 Beyond numbers, your body and the shoe itself give you signals. Watch for these
 
 <ul style="list-style:none; padding:0; margin:1rem 0;">
-  <li style="margin-bottom:1rem; color:var(--text-dim);"><strong style="color:var(--text);">🔻 The midsole feels "dead".</strong><br>The ride feels harder, with less bounce. Press the sole with your thumb, if it's solid and doesn't give, the cushioning is gone.</li>
-  <li style="margin-bottom:1rem; color:var(--text-dim);"><strong style="color:var(--text);">🔻 Worn or uneven outsole.</strong><br>Smooth patches underneath, or one side much more chewed up than the other.</li>
-  <li style="margin-bottom:1rem; color:var(--text-dim);"><strong style="color:var(--text);">🔻 New aches for no reason.</strong><br>Fresh soreness in feet, shins, knees, hips or back, often the first warning sign.</li>
-  <li style="margin-bottom:1rem; color:var(--text-dim);"><strong style="color:var(--text);">🔻 Blisters or rubbing in new spots.</strong><br>If you start chafing where you never did, the shoe has lost its support.</li>
-  <li style="margin-bottom:1rem; color:var(--text-dim);"><strong style="color:var(--text);">🔻 Creasing &amp; leaning.</strong><br>Deep wrinkles in the sole, or the shoe won't stand straight on a flat surface.</li>
+  <li style="margin-bottom:1rem; color:var(--text-dim);"><strong style="color:var(--text);">{% icon "alert-circle" %}The midsole feels "dead".</strong><br>The ride feels harder, with less bounce. Press the sole with your thumb, if it's solid and doesn't give, the cushioning is gone.</li>
+  <li style="margin-bottom:1rem; color:var(--text-dim);"><strong style="color:var(--text);">{% icon "alert-circle" %}Worn or uneven outsole.</strong><br>Smooth patches underneath, or one side much more chewed up than the other.</li>
+  <li style="margin-bottom:1rem; color:var(--text-dim);"><strong style="color:var(--text);">{% icon "alert-circle" %}New aches for no reason.</strong><br>Fresh soreness in feet, shins, knees, hips or back, often the first warning sign.</li>
+  <li style="margin-bottom:1rem; color:var(--text-dim);"><strong style="color:var(--text);">{% icon "alert-circle" %}Blisters or rubbing in new spots.</strong><br>If you start chafing where you never did, the shoe has lost its support.</li>
+  <li style="margin-bottom:1rem; color:var(--text-dim);"><strong style="color:var(--text);">{% icon "alert-circle" %}Creasing &amp; leaning.</strong><br>Deep wrinkles in the sole, or the shoe won't stand straight on a flat surface.</li>
 </ul>
 
-{% note %}💡 **Don't judge by the upper!** The fabric upper can look brand new while the midsole underneath is finished. The wear that matters is the wear you can't see.{% endnote %}
+{% note %}{% icon "bulb" %}**Don't judge by the upper!** The fabric upper can look brand new while the midsole underneath is finished. The wear that matters is the wear you can't see.{% endnote %}
 
 ### Tip, rotate between two pairs
 
 One of the best tricks is **rotation**, running in two pairs alternately instead of one. A 2015 study of runners found that those who rotated shoes had **up to 39% lower injury risk**. Why? Each shoe loads your muscles and tendons a little differently, so it doesn't always hammer the same spots. Plus the midsole gets time to recover between runs, and the shoes last longer.
 
 <div class="note">
-  💡 <strong>Why it works</strong>
+  {% icon "bulb" %}<strong>Why it works</strong>
   <ul style="margin:0.6rem 0 0; padding-left:1.1rem;">
     <li>Different foam (midsole material)</li>
     <li>Different drop (heel-to-toe)</li>
@@ -125,10 +125,10 @@ One of the best tricks is **rotation**, running in two pairs alternately instead
 ### How to track it easily
 
 <ul style="list-style:none; padding:0; margin:1rem 0;">
-  <li style="margin-bottom:0.8rem; color:var(--text-dim);"><strong style="color:var(--text);">✅ Note the date</strong> you started them, with a marker inside the tongue.</li>
-  <li style="margin-bottom:0.8rem; color:var(--text-dim);"><strong style="color:var(--text);">✅ Log the kilometres</strong> in an app (e.g. Strava, which has a "shoes" tab).</li>
-  <li style="margin-bottom:0.8rem; color:var(--text-dim);"><strong style="color:var(--text);">✅ Keep them for running only</strong>, don't wear them for everyday walking, they wear faster.</li>
-  <li style="margin-bottom:0.8rem; color:var(--text-dim);"><strong style="color:var(--text);">✅ Don't bin them right away,</strong> once "retired" from running, they're still great for walks.</li>
+  <li style="margin-bottom:0.8rem; color:var(--text-dim);"><strong style="color:var(--text);">{% icon "check" %}Note the date</strong> you started them, with a marker inside the tongue.</li>
+  <li style="margin-bottom:0.8rem; color:var(--text-dim);"><strong style="color:var(--text);">{% icon "check" %}Log the kilometres</strong> in an app (e.g. Strava, which has a "shoes" tab).</li>
+  <li style="margin-bottom:0.8rem; color:var(--text-dim);"><strong style="color:var(--text);">{% icon "check" %}Keep them for running only</strong>, don't wear them for everyday walking, they wear faster.</li>
+  <li style="margin-bottom:0.8rem; color:var(--text-dim);"><strong style="color:var(--text);">{% icon "check" %}Don't bin them right away,</strong> once "retired" from running, they're still great for walks.</li>
 </ul>
 
 {% note %}**If it hurts,** pain that doesn't ease after a few days of rest needs a doctor or physiotherapist, not new shoes. What I write here comes from my own experience and reliable sources.{% endnote %}

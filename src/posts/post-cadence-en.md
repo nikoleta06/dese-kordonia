@@ -91,7 +91,7 @@ Cadence is only half of the equation. The other half is the **length of each ste
 
 This has a consequence that explains almost the entire cadence debate, two runners can run at **exactly the same pace** with completely different cadence, one with quick, shorter steps and the other with slower, longer ones. Neither of them is doing it "wrong".
 
-{% note %}💬 **Don't get confused,** the length of each step does not mean leg length, many people mix them up. Your height plays a role, but it doesn't on its own decide the distance you cover with each step.{% endnote %}
+{% note %}{% icon "message" %}**Don't get confused,** the length of each step does not mean leg length, many people mix them up. Your height plays a role, but it doesn't on its own decide the distance you cover with each step.{% endnote %}
 
 ### Where did the "magic 180" come from?
 
@@ -99,7 +99,7 @@ The legendary coach **Jack Daniels** watched runners at the 1984 Olympic Games a
 
 Those elites were running at **race speeds**, far faster than your easy runs. Cadence depends on speed, height, leg length and each runner's technique, and, to a lesser degree, on experience and running economy. A tall runner at an easy pace may be perfectly fine at 165, while a shorter one naturally sits at 178.
 
-{% note %}📌 **Did you know?** Daniels' own book doesn't say "run at 180". It says that very slow, long strides usually mean wasted bouncing and a harsh landing, and that most beginners gain something by slightly quickening their steps.{% endnote %}
+{% note %}{% icon "pin" %}**Did you know?** Daniels' own book doesn't say "run at 180". It says that very slow, long strides usually mean wasted bouncing and a harsh landing, and that most beginners gain something by slightly quickening their steps.{% endnote %}
 
 ### Why it matters, when your step acts like a brake
 
@@ -162,7 +162,7 @@ The faster you run, the higher your cadence naturally climbs. That's why it make
 
 And a dose of honesty, as always, small increases in cadence can reduce some of the loads at the knee and hip when speed is kept the same. The most recent systematic review found fairly strong evidence for specific **biomechanical changes**, but no definitive proof that changing cadence prevents **injuries** in general or always improves **performance**. The most encouraging data concern runners with kneecap pain. It's a promising tool, not a magic wand.
 
-{% note %}💡 **Practical rule.** If at a given easy pace you notice a relatively low cadence together with pronounced overstriding (you're "landing" in front of your body with a straight knee), try an increase of about 5% for a few weeks. But if you run pain-free and your cadence already feels natural for your pace, there's no reason to change it just to hit a specific number.{% endnote %}
+{% note %}{% icon "bulb" %}**Practical rule.** If at a given easy pace you notice a relatively low cadence together with pronounced overstriding (you're "landing" in front of your body with a straight knee), try an increase of about 5% for a few weeks. But if you run pain-free and your cadence already feels natural for your pace, there's no reason to change it just to hit a specific number.{% endnote %}
 
 <section class="faq">
   <h3>Frequently asked questions about cadence</h3>

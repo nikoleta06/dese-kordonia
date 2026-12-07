@@ -89,7 +89,7 @@ When you run, your muscles produce energy. At low intensity, the body manages ea
 
 That exact point is the **lactate threshold**, the maximum intensity you can sustain for a long time without "drowning" in lactate. Just below it, you can run for a long time. Just above it, fatigue comes quickly.
 
-{% note %}💡 **In practice.** The threshold is roughly the pace you could hold in a 1-hour race. A "comfortably hard" pace.{% endnote %}
+{% note %}{% icon "bulb" %}**In practice.** The threshold is roughly the pace you could hold in a 1-hour race. A "comfortably hard" pace.{% endnote %}
 
 <figure class="ig">
   <p class="ig-title">The "Talk Test", read your intensity from your speech</p>
@@ -147,7 +147,7 @@ The higher your threshold, the **faster** you can run before tiring. Two runners
 
 The reason athletes like [Jakob Ingebrigtsen](post-ingebrigtsen-en.html) and [Eliud Kipchoge](post-kipchoge-en.html) can run so fast for so long isn't only their large VO₂ max. It's also their ability to sustain high speed without fatigue building up quickly. In simple terms, they've pushed their threshold very high.
 
-{% note %}📌 **Did you know?** An amateur runner is at their threshold at roughly [80–90% of their maximum heart rate](post-zones-palmon-en.html), while elite athletes can sustain very high intensity for a much longer time.{% endnote %}
+{% note %}{% icon "pin" %}**Did you know?** An amateur runner is at their threshold at roughly [80–90% of their maximum heart rate](post-zones-palmon-en.html), while elite athletes can sustain very high intensity for a much longer time.{% endnote %}
 
 ### How do you improve it?
 

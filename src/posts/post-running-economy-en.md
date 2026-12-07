@@ -44,7 +44,7 @@ Running economy shows how much it costs you to hold a given pace. In the lab it 
 
 Think of a car's fuel consumption. Two cars with the same tank and the same engine won't get equally far if one burns 5 litres per 100 km and the other 7. In running, this "consumption" is often expressed as millilitres of oxygen per kilo of body weight for every kilometre.
 
-{% note %}💬 **So you don't get confused,** with running economy a lower number is better. It means the same pace costs you less.{% endnote %}
+{% note %}{% icon "message" %}**So you don't get confused,** with running economy a lower number is better. It means the same pace costs you less.{% endnote %}
 
 ### The three pieces of endurance
 
@@ -110,7 +110,7 @@ This ties in with what we saw in [cadence](post-cadence-en.html). If you run wit
 
 **3. Shoes.** In 2018 a team at the University of Colorado compared a test shoe, not yet on sale, against two established racing shoes. It had a plate and a very resilient midsole. This test shoe reduced energy cost by about **4%** compared with the two racing models, and the reduction showed up in all 18 runners in the study. The study was done with fast runners, though, at speeds from 14 to 18 km per hour, so we don't know whether the same percentage holds at slower paces.
 
-{% note %}📌 **Did you know?** Joyner and Coyle note that we know less for certain about economy than about VO₂max and lactate threshold. It's the piece of endurance with the most open questions.{% endnote %}
+{% note %}{% icon "pin" %}**Did you know?** Joyner and Coyle note that we know less for certain about economy than about VO₂max and lactate threshold. It's the piece of endurance with the most open questions.{% endnote %}
 
 ### Can you measure it?
 

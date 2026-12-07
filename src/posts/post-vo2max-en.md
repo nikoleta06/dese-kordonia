@@ -37,11 +37,11 @@ VO₂max is the **maximum amount of oxygen** your body can use in one minute of 
 
 Mainly three things, how much blood your **heart** sends with each beat, how efficiently your **blood** carries oxygen, and how well your **muscles** use it. Genetics play a role too, but the good news is that VO₂max **improves with training**. It declines gradually with age, but consistent aerobic training slows that decline considerably.
 
-{% note %}💡 **For scale.** An average adult has a VO₂max of about 30–45, a fit amateur 50+, while top endurance athletes reach over 80 (ml/kg/min). Don't compare yourself to the elite, watch your own progress.{% endnote %}
+{% note %}{% icon "bulb" %}**For scale.** An average adult has a VO₂max of about 30–45, a fit amateur 50+, while top endurance athletes reach over 80 (ml/kg/min). Don't compare yourself to the elite, watch your own progress.{% endnote %}
 
 <div class="table-wrap">
   <table class="plan-table">
-    <caption>📊 Indicative VO₂max values (ml/kg/min, ~20–40 yrs)</caption>
+    <caption>{% icon "chart" %}Indicative VO₂max values (ml/kg/min, ~20–40 yrs)</caption>
     <thead>
       <tr><th>Level</th><th>Women</th><th>Men</th></tr>
     </thead>
@@ -82,8 +82,8 @@ But be careful, it isn't built with hard days alone. You also need the [aerobic 
 </figure>
 
 <div class="note ig-myth">
-  <span class="ig-myth-l">❌ <strong>Myth.</strong> If my VO₂max is low, I can't become a good runner.</span>
-  <span class="ig-myth-l">✅ <strong>Truth.</strong> VO₂max is only one factor. Your lactate threshold, running economy and proper training matter just as much.</span>
+  <span class="ig-myth-l">{% icon "x" %}<strong>Myth.</strong> If my VO₂max is low, I can't become a good runner.</span>
+  <span class="ig-myth-l">{% icon "check" %}<strong>Truth.</strong> VO₂max is only one factor. Your lactate threshold, running economy and proper training matter just as much.</span>
 </div>
 
 <figure class="ig">

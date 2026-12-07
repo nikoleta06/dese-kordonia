@@ -169,7 +169,7 @@ The most interesting part isn't the heart rate. It's that last number, when the 
 
 And here is the practical conclusion that matters for you, if the ceiling comes down while your pace stays the same, then the same run has become a **larger percentage of your current capacity**. Your heart rate isn't lying to you, it's showing you that the same speed now costs you more. A run that started out genuinely easy can gradually become more demanding and pull you out of the relative intensity you originally chose, without you ever pressing the accelerator.
 
-{% note %}📌 **Did you know?** Dehydration isn't the only culprit. Montain and Coyle (1992) showed that the greater the fluid loss, the greater the rise in heart rate, so drinking does help. But in a study of 45 minutes of exercise at 35°C, fluid intake **did not eliminate** the drift, you reduce it, you don't cancel it.{% endnote %}
+{% note %}{% icon "pin" %}**Did you know?** Dehydration isn't the only culprit. Montain and Coyle (1992) showed that the greater the fluid loss, the greater the rise in heart rate, so drinking does help. But in a study of 45 minutes of exercise at 35°C, fluid intake **did not eliminate** the drift, you reduce it, you don't cancel it.{% endnote %}
 
 ### What it means for your training
 
@@ -195,7 +195,7 @@ And a dose of realism for the summer months, if in July you're running with 10 b
   <figcaption class="ig-caption">None of the three makes the drift disappear, <strong>they make it smaller</strong>.</figcaption>
 </figure>
 
-{% note %}💡 **Practical rule,** a gradual rise in heart rate on a long run in the heat is expected. A sudden spike together with dizziness, chills, nausea or stopping sweating **is not**, that's when you stop, cool down and drink.{% endnote %}
+{% note %}{% icon "bulb" %}**Practical rule,** a gradual rise in heart rate on a long run in the heat is expected. A sudden spike together with dizziness, chills, nausea or stopping sweating **is not**, that's when you stop, cool down and drink.{% endnote %}
 
 <div class="recap">
   <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>3 things to remember</h4>

@@ -25,6 +25,6 @@ From that day, running became part of my daily life. If someone had told me on t
 
 Beyond the physical change, running taught me something deeper, to **discipline myself** and, with every breath, to keep looking forward. I don't know if it's the endorphins, the routine or simply the fresh air, but I do know that on the days I run, my migraines are clearly fewer.
 
-{% note %}⚠️ **Note.** This is my personal experience and not medical advice. Every body is different, if you have migraines or another health condition, talk to your doctor before starting a new exercise programme.{% endnote %}
+{% note %}{% icon "alert" %}**Note.** This is my personal experience and not medical advice. Every body is different, if you have migraines or another health condition, talk to your doctor before starting a new exercise programme.{% endnote %}
 
-If you're reading these lines and hesitating to start, remember that I started by chance, with no goal. Sometimes, all it takes is to tie your laces and head out. 🏃‍♀️
+If you're reading these lines and hesitating to start, remember that I started by chance, with no goal. Sometimes, all it takes is to tie your laces and head out. {% icon "footprints" %}

@@ -33,7 +33,7 @@ Heart-rate zones split your training into **5 intensity levels**, based on a per
 
 <div class="table-wrap">
   <table class="plan-table">
-    <caption>📊 The 5 zones, how it feels &amp; what it's for</caption>
+    <caption>{% icon "chart" %}The 5 zones, how it feels &amp; what it's for</caption>
     <thead>
       <tr><th>Zone</th><th>% Max Heart Rate</th><th>How it feels</th><th>When to use it</th></tr>
     </thead>
@@ -47,10 +47,10 @@ Heart-rate zones split your training into **5 intensity levels**, based on a per
   </table>
 </div>
 
-{% note %}💡 **For a more accurate result.** If you know your resting heart rate (measured in the morning, before getting out of bed), use the **Karvonen** method instead of a plain percentage of your max heart rate, it accounts for your own fitness level. Zones can vary slightly depending on your watch or the calculation method it uses.{% endnote %}
+{% note %}{% icon "bulb" %}**For a more accurate result.** If you know your resting heart rate (measured in the morning, before getting out of bed), use the **Karvonen** method instead of a plain percentage of your max heart rate, it accounts for your own fitness level. Zones can vary slightly depending on your watch or the calculation method it uses.{% endnote %}
 
 <div class="note" style="border-left-color:#4aa3ff;">
-  💙 <strong>Want your own zones?</strong><br>
+  {% icon "heart" %}<strong>Want your own zones?</strong><br>
   Use our free <a href="zones-palmon-en.html" style="color:var(--accent);">Heart-Rate Zones Calculator</a>.
 </div>
 
@@ -62,34 +62,34 @@ Here's how the zones show up in a real training week
   <div class="ig-vs" style="grid-template-columns:repeat(3, 1fr);">
     <div class="ig-card" style="text-align:left;">
       <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.7rem;">
-        <span aria-hidden="true">🟢</span>
+        <span aria-hidden="true">{% icon "dot", "#2ecc71" %}</span>
         <strong style="font-family:'Roboto Condensed',sans-serif;">Easy Run</strong>
       </div>
       <div style="display:flex; flex-direction:column; gap:0.35rem; color:var(--text-dim); font-size:0.88rem;">
-        <span>⏱ 35 min</span>
-        <span>❤️ ~135 bpm</span>
+        <span>{% icon "timer" %}35 min</span>
+        <span>{% icon "heart" %}~135 bpm</span>
         <span style="color:#2ecc71; font-weight:600;">Zone 2</span>
       </div>
     </div>
     <div class="ig-card" style="text-align:left;">
       <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.7rem;">
-        <span aria-hidden="true">🟠</span>
+        <span aria-hidden="true">{% icon "dot", "#ff9800" %}</span>
         <strong style="font-family:'Roboto Condensed',sans-serif;">Tempo</strong>
       </div>
       <div style="display:flex; flex-direction:column; gap:0.35rem; color:var(--text-dim); font-size:0.88rem;">
-        <span>⏱ 20 min</span>
-        <span>❤️ ~168 bpm</span>
+        <span>{% icon "timer" %}20 min</span>
+        <span>{% icon "heart" %}~168 bpm</span>
         <span style="color:#ff9800; font-weight:600;">Zone 4</span>
       </div>
     </div>
     <div class="ig-card" style="text-align:left;">
       <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.7rem;">
-        <span aria-hidden="true">🔴</span>
+        <span aria-hidden="true">{% icon "dot", "#e24b4a" %}</span>
         <strong style="font-family:'Roboto Condensed',sans-serif;">Intervals</strong>
       </div>
       <div style="display:flex; flex-direction:column; gap:0.35rem; color:var(--text-dim); font-size:0.88rem;">
-        <span>⏱ 5 × 800m</span>
-        <span>❤️ 178+ bpm</span>
+        <span>{% icon "timer" %}5 × 800m</span>
+        <span>{% icon "heart" %}178+ bpm</span>
         <span style="color:#e24b4a; font-weight:600;">Zone 5</span>
       </div>
     </div>
@@ -103,7 +103,7 @@ Ever finished an "easy" run feeling completely wrecked? You probably spent that 
 
 You don't need to split your time equally across the 5 zones. Most runners, even elite ones, spend most of their training at **low intensity**, keeping a small, targeted amount of time for the hard stuff. It's the same idea behind polarized 80/20 training.
 
-👉 **Read also,** [Why elite runners run slow on easy days](post-easy-running-en.html).
+{% icon "arrow-right" %}**Read also,** [Why elite runners run slow on easy days](post-easy-running-en.html).
 
 <figure class="ig">
   <div class="ig-pyramid">
@@ -115,8 +115,8 @@ You don't need to split your time equally across the 5 zones. Most runners, even
 </figure>
 
 <div class="note ig-myth">
-  <span class="ig-myth-l">❌ <strong>Myth.</strong> The harder I run every time, the faster I'll improve.</span>
-  <span class="ig-myth-l">✅ <strong>Truth.</strong> Without enough time in low zones you don't build endurance, and hard sessions lose quality due to accumulated fatigue.</span>
+  <span class="ig-myth-l">{% icon "x" %}<strong>Myth.</strong> The harder I run every time, the faster I'll improve.</span>
+  <span class="ig-myth-l">{% icon "check" %}<strong>Truth.</strong> Without enough time in low zones you don't build endurance, and hard sessions lose quality due to accumulated fatigue.</span>
 </div>
 
 Heart-rate zones aren't there to hold you back. They're there to show you when to slow down and when it's actually worth pushing. When every session has the right purpose, progress comes more steadily, with fewer injuries.
