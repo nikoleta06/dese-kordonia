@@ -13,7 +13,7 @@ label: "Practical tips"
 ---
 
 <div class="tldr">
-  <h4>📌 At a glance</h4>
+  <h4>{% icon "pin" %}At a glance</h4>
   <ul>
     <li>Dress at first as if it were <strong>about 10 degrees warmer</strong>, then adjust from there.</li>
     <li><strong>Layers</strong>, not one thick garment. And never cotton.</li>
@@ -41,7 +41,7 @@ The table below is a **rough guide**. Every body is different, if you get cold e
 
 <div class="table-wrap">
   <table class="plan-table">
-    <caption>🧥 What to wear for an easy run</caption>
+    <caption>{% icon "shirt" %}What to wear for an easy run</caption>
     <thead>
       <tr><th>Temperature</th><th>Top</th><th>Bottom &amp; accessories</th></tr>
     </thead>

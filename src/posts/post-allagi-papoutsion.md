@@ -29,7 +29,7 @@ headStyle: |
 ---
 
 <div class="tldr">
-  <h4>📌 Με μία ματιά</h4>
+  <h4>{% icon "pin" %}Με μία ματιά</h4>
   <ul>
     <li>Καθημερινά παπούτσια (daily trainers), <strong>500–800 χλμ</strong></li>
     <li>Αγωνιστικά (racing), <strong>300–500 χλμ</strong></li>
@@ -48,7 +48,7 @@ headStyle: |
 
 <div class="table-wrap">
   <table class="plan-table">
-    <caption>👟 Ενδεικτική διάρκεια ανά τύπο παπουτσιού</caption>
+    <caption>{% icon "footprints" %}Ενδεικτική διάρκεια ανά τύπο παπουτσιού</caption>
     <thead>
       <tr><th>Τύπος παπουτσιού</th><th>Διάρκεια</th></tr>
     </thead>
@@ -100,21 +100,21 @@ headStyle: |
 Πέρα από αριθμούς, το σώμα και το ίδιο το παπούτσι σου δίνουν σημάδια. Πρόσεξε αυτά
 
 <ul style="list-style:none; padding:0; margin:1rem 0;">
-  <li style="margin-bottom:1rem; color:var(--text-dim);"><strong style="color:var(--text);">🔻 Η μεσαία σόλα «πέθανε».</strong><br>Νιώθεις το πάτημα πιο σκληρό, με λιγότερη επαναφορά. Πίεσε τη σόλα με τον αντίχειρα, αν είναι συμπαγής και δεν «υποχωρεί», έχει χάσει την απόσβεσή της.</li>
-  <li style="margin-bottom:1rem; color:var(--text-dim);"><strong style="color:var(--text);">🔻 Φθαρμένο ή ανομοιόμορφο πέλμα.</strong><br>Λείες ζώνες στο κάτω μέρος, ή η μία πλευρά πολύ πιο φαγωμένη από την άλλη.</li>
-  <li style="margin-bottom:1rem; color:var(--text-dim);"><strong style="color:var(--text);">🔻 Νέοι πόνοι χωρίς λόγο.</strong><br>Ενοχλήσεις σε πέλματα, καλάμια, γόνατα, ισχία ή μέση που εμφανίστηκαν πρόσφατα, συχνά είναι το πρώτο καμπανάκι.</li>
-  <li style="margin-bottom:1rem; color:var(--text-dim);"><strong style="color:var(--text);">🔻 Φουσκάλες ή τριβές σε νέα σημεία.</strong><br>Αν αρχίζεις να «χτυπάς» εκεί που πριν δεν είχες θέμα, το παπούτσι έχασε τη στήριξή του.</li>
-  <li style="margin-bottom:1rem; color:var(--text-dim);"><strong style="color:var(--text);">🔻 Τσακίσεις &amp; «γέρνει».</strong><br>Βαθιές ρυτίδες στη σόλα, ή το παπούτσι δεν στέκεται ίσιο όταν το ακουμπάς σε επίπεδη επιφάνεια.</li>
+  <li style="margin-bottom:1rem; color:var(--text-dim);"><strong style="color:var(--text);">{% icon "alert-circle" %}Η μεσαία σόλα «πέθανε».</strong><br>Νιώθεις το πάτημα πιο σκληρό, με λιγότερη επαναφορά. Πίεσε τη σόλα με τον αντίχειρα, αν είναι συμπαγής και δεν «υποχωρεί», έχει χάσει την απόσβεσή της.</li>
+  <li style="margin-bottom:1rem; color:var(--text-dim);"><strong style="color:var(--text);">{% icon "alert-circle" %}Φθαρμένο ή ανομοιόμορφο πέλμα.</strong><br>Λείες ζώνες στο κάτω μέρος, ή η μία πλευρά πολύ πιο φαγωμένη από την άλλη.</li>
+  <li style="margin-bottom:1rem; color:var(--text-dim);"><strong style="color:var(--text);">{% icon "alert-circle" %}Νέοι πόνοι χωρίς λόγο.</strong><br>Ενοχλήσεις σε πέλματα, καλάμια, γόνατα, ισχία ή μέση που εμφανίστηκαν πρόσφατα, συχνά είναι το πρώτο καμπανάκι.</li>
+  <li style="margin-bottom:1rem; color:var(--text-dim);"><strong style="color:var(--text);">{% icon "alert-circle" %}Φουσκάλες ή τριβές σε νέα σημεία.</strong><br>Αν αρχίζεις να «χτυπάς» εκεί που πριν δεν είχες θέμα, το παπούτσι έχασε τη στήριξή του.</li>
+  <li style="margin-bottom:1rem; color:var(--text-dim);"><strong style="color:var(--text);">{% icon "alert-circle" %}Τσακίσεις &amp; «γέρνει».</strong><br>Βαθιές ρυτίδες στη σόλα, ή το παπούτσι δεν στέκεται ίσιο όταν το ακουμπάς σε επίπεδη επιφάνεια.</li>
 </ul>
 
-{% note %}💡 **Μην κρίνεις από το πάνω μέρος!** Το επάνω ύφασμα (upper) μπορεί να φαίνεται σαν καινούριο, ενώ η μεσαία σόλα από κάτω έχει «τελειώσει». Η φθορά που μετράει είναι αυτή που δεν φαίνεται.{% endnote %}
+{% note %}{% icon "bulb" %}**Μην κρίνεις από το πάνω μέρος!** Το επάνω ύφασμα (upper) μπορεί να φαίνεται σαν καινούριο, ενώ η μεσαία σόλα από κάτω έχει «τελειώσει». Η φθορά που μετράει είναι αυτή που δεν φαίνεται.{% endnote %}
 
 ### Tip, εναλλαγή ανάμεσα σε δύο ζευγάρια
 
 Ένα από τα καλύτερα κόλπα είναι η **εναλλαγή (rotation)**, να τρέχεις με δύο ζευγάρια εναλλάξ αντί για ένα. Μια μελέτη του 2015 σε δρομείς έδειξε ότι όσοι εναλλάσσουν παπούτσια είχαν **έως και 39% μικρότερο κίνδυνο τραυματισμού**. Ο λόγος; Κάθε παπούτσι φορτώνει λίγο διαφορετικά μυς και τένοντες, οπότε δεν «χτυπάει» πάντα τα ίδια σημεία. Επιπλέον, η σόλα προλαβαίνει να επανέλθει ανάμεσα στις προπονήσεις και τα παπούτσια κρατούν περισσότερο.
 
 <div class="note">
-  💡 <strong>Γιατί δουλεύει;</strong>
+  {% icon "bulb" %}<strong>Γιατί δουλεύει;</strong>
   <ul style="margin:0.6rem 0 0; padding-left:1.1rem;">
     <li>Διαφορετικό foam (υλικό μεσαίας σόλας)</li>
     <li>Διαφορετικό drop (υψομετρική διαφορά φτέρνας και δαχτύλων)</li>
@@ -126,10 +126,10 @@ headStyle: |
 ### Πώς να το παρακολουθείς εύκολα
 
 <ul style="list-style:none; padding:0; margin:1rem 0;">
-  <li style="margin-bottom:0.8rem; color:var(--text-dim);"><strong style="color:var(--text);">✅ Σημείωσε την ημερομηνία</strong> που τα ξεκίνησες, με μαρκαδόρο μέσα στη γλώσσα του παπουτσιού.</li>
-  <li style="margin-bottom:0.8rem; color:var(--text-dim);"><strong style="color:var(--text);">✅ Κατάγραψε τα χιλιόμετρα</strong> σε μια εφαρμογή (π.χ. Strava, που έχει «καρτέλα» παπουτσιών).</li>
-  <li style="margin-bottom:0.8rem; color:var(--text-dim);"><strong style="color:var(--text);">✅ Κράτα τα μόνο για τρέξιμο</strong>, μην τα φοράς για καθημερινό περπάτημα, φθείρονται πιο γρήγορα.</li>
-  <li style="margin-bottom:0.8rem; color:var(--text-dim);"><strong style="color:var(--text);">✅ Μην τα πετάς αμέσως,</strong> όταν «βγουν στη σύνταξη» από το τρέξιμο, κάνουν ακόμα μια χαρά για βόλτες.</li>
+  <li style="margin-bottom:0.8rem; color:var(--text-dim);"><strong style="color:var(--text);">{% icon "check" %}Σημείωσε την ημερομηνία</strong> που τα ξεκίνησες, με μαρκαδόρο μέσα στη γλώσσα του παπουτσιού.</li>
+  <li style="margin-bottom:0.8rem; color:var(--text-dim);"><strong style="color:var(--text);">{% icon "check" %}Κατάγραψε τα χιλιόμετρα</strong> σε μια εφαρμογή (π.χ. Strava, που έχει «καρτέλα» παπουτσιών).</li>
+  <li style="margin-bottom:0.8rem; color:var(--text-dim);"><strong style="color:var(--text);">{% icon "check" %}Κράτα τα μόνο για τρέξιμο</strong>, μην τα φοράς για καθημερινό περπάτημα, φθείρονται πιο γρήγορα.</li>
+  <li style="margin-bottom:0.8rem; color:var(--text-dim);"><strong style="color:var(--text);">{% icon "check" %}Μην τα πετάς αμέσως,</strong> όταν «βγουν στη σύνταξη» από το τρέξιμο, κάνουν ακόμα μια χαρά για βόλτες.</li>
 </ul>
 
 {% note %}**Αν πονάς,** ένας πόνος που δεν περνάει μετά από λίγες μέρες ξεκούρασης θέλει γιατρό ή φυσιοθεραπευτή, όχι καινούρια παπούτσια. Όσα γράφω εδώ βασίζονται στην εμπειρία μου και σε αξιόπιστες πηγές.{% endnote %}

@@ -86,7 +86,7 @@ The mistake many amateurs make is to run constantly at a moderate intensity, nei
   <figcaption class="ig-caption">The trap is the <strong>middle</strong>, train at the extremes, avoid the grey zone.</figcaption>
 </figure>
 
-{% note %}💡 **Practical rule.** If you can talk in full sentences during your easy run without gasping, you're doing it right. If you struggle to say two words, you're running too fast for an "easy" day.{% endnote %}
+{% note %}{% icon "bulb" %}**Practical rule.** If you can talk in full sentences during your easy run without gasping, you're doing it right. If you struggle to say two words, you're running too fast for an "easy" day.{% endnote %}
 
 ### Why the elites look "slow"
 
@@ -94,7 +94,7 @@ It may surprise you, but a marathoner who can run under 2 hours and 5 minutes wi
 
 They're not trying to prove anything in every session. They're trying to be better next week, next month, next year, exactly as [Kipchoge](post-kipchoge-en.html) and [Ingebrigtsen](post-ingebrigtsen-en.html) teach.
 
-{% note %}📌 **Did you know?** Eliud Kipchoge has mentioned that several of his easy runs are done at an intensity well below his race pace. Great athletes save their strength for race day.{% endnote %}
+{% note %}{% icon "pin" %}**Did you know?** Eliud Kipchoge has mentioned that several of his easy runs are done at an intensity well below his race pace. Great athletes save their strength for race day.{% endnote %}
 
 ### How do you improve it?
 

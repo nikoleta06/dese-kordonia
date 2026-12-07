@@ -2588,6 +2588,28 @@ a:focus-visible .pa-halo,
   margin: 2rem 0;
 }
 
+/* Εικονίδιο του site μέσα στο κείμενο ενός άρθρου ({% icon "…" %}), αντί για emoji */
+.article .ico {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+  margin-right: 0.35em;
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+.article .ico-check { color: #2ecc71; }
+.article .ico-x { color: #e24b4a; }
+/* Λίστα μέσα σε πλαίσιο {% note %} */
+.article .note .note-list { margin: 0.5em 0 0; padding-left: 1.2em; }
+.article .note .note-list li { margin: 0.35em 0; }
+/* Αριθμοί πηγών δίπλα στα ευρήματα ({% cite N %}) */
+.article .cite { font-size: 0.7em; line-height: 0; margin-left: 0.1em; white-space: nowrap; }
+.article .cite a { color: var(--accent); text-decoration: none; }
+.article .cite a:hover { text-decoration: underline; }
+.sources li { scroll-margin-top: 6rem; }
+.sources li:target { background: rgba(255, 152, 0, 0.12); border-radius: 4px; }
+
 .back-link {
   display: inline-block;
   margin-top: 2.5rem;

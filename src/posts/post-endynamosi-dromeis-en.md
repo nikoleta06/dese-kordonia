@@ -25,13 +25,13 @@ Most of us runners just want to run. Strength training feels like something that
 
 In the meta-analysis, the benefit for economy varied with the method and the test speed. If you're just starting, bodyweight exercises are a simple way to learn the movements and build strength gradually.
 
-{% note %}💡 **Good for your health too.** The World Health Organization recommends muscle-strengthening activities for **all major muscle groups** on at least 2 days a week for all adults, on top of aerobic exercise. The programme in this article focuses on the legs and core. To cover the full recommendation, add exercises for your back, chest and arms, such as push-ups and band rows.{% endnote %}
+{% note %}{% icon "bulb" %}**Good for your health too.** The World Health Organization recommends muscle-strengthening activities for **all major muscle groups** on at least 2 days a week for all adults, on top of aerobic exercise. The programme in this article focuses on the legs and core. To cover the full recommendation, add exercises for your back, chest and arms, such as push-ups and band rows.{% endnote %}
 
 ### What we know about injuries
 
 In studies across different sports, strength training programmes were linked to fewer injuries, while stretching showed no benefit. In endurance runners the picture is less clear. A 2024 review with 1,904 runners found no clear reduction in injuries overall with the exercise programmes it examined. Most of its studies were of low quality. In a separate analysis of the supervised studies, runners who followed the programmes had a lower risk of injury. The researchers suggested as a possible explanation that they did the exercises more consistently.
 
-So it remains open how much strength training helps prevent running injuries specifically.
+So it remains open how much strength training helps prevent running injuries specifically. For the most common injuries see the article on [running injuries](post-trafmatismoi-dromeon-en.html).
 
 ### Which exercises are worth it
 
@@ -39,7 +39,7 @@ You don't need a gym to start. Most exercises use your body weight, and later du
 
 <div class="table-wrap">
   <table class="plan-table plan-cols">
-    <caption>🏋️ Key exercises for runners</caption>
+    <caption>{% icon "dumbbell" %}Key exercises for runners</caption>
     <thead>
       <tr><th>Exercise</th><th>What it strengthens and why</th></tr>
     </thead>
@@ -60,7 +60,7 @@ Four exercises from the table, with your body weight. Warm up first for 5 minute
 
 <div class="table-wrap">
   <table class="plan-table plan-cols">
-    <caption>⏱️ First strength session</caption>
+    <caption>{% icon "timer" %}First strength session</caption>
     <thead>
       <tr><th>Exercise</th><th>Sets, reps or time</th></tr>
     </thead>
@@ -84,7 +84,7 @@ The review in runners concludes that **2 to 3 strength sessions a week**, with d
 
 <div class="table-wrap">
   <table class="plan-table plan-cols">
-    <caption>📅 Example week with 3 runs</caption>
+    <caption>{% icon "calendar" %}Example week with 3 runs</caption>
     <thead>
       <tr><th>Day</th><th>Session</th></tr>
     </thead>
@@ -102,7 +102,7 @@ The review in runners concludes that **2 to 3 strength sessions a week**, with d
 
 If you're just starting out with the [5K plan](programma-5k-en.html), start with one strength session a week, on a day without running.
 
-{% note %}⚠️ **Pain is not fatigue.** Some soreness over the next days is normal. Sharp pain in a joint or tendon is not. If you have an injury or a health condition, ask a doctor or physiotherapist first.{% endnote %}
+{% note %}{% icon "alert" %}**Pain is not fatigue.** Some soreness over the next days is normal. Sharp pain in a joint or tendon is not. If you have an injury or a health condition, ask a doctor or physiotherapist first.{% endnote %}
 
 <section class="faq">
   <h3>Strength training FAQ</h3>

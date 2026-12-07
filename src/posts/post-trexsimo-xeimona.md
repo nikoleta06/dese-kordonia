@@ -14,7 +14,7 @@ readMinutes: 7
 ---
 
 <div class="tldr">
-  <h4>📌 Με μία ματιά</h4>
+  <h4>{% icon "pin" %}Με μία ματιά</h4>
   <ul>
     <li>Ντύσου αρχικά σαν να έκανε <strong>περίπου 10 βαθμούς παραπάνω</strong>, και προσάρμοσε από εκεί.</li>
     <li><strong>Στρώσεις</strong>, όχι ένα χοντρό ρούχο. Και ποτέ βαμβάκι.</li>
@@ -42,7 +42,7 @@ readMinutes: 7
 
 <div class="table-wrap">
   <table class="plan-table">
-    <caption>🧥 Τι να φοράς για ένα χαλαρό τρέξιμο</caption>
+    <caption>{% icon "shirt" %}Τι να φοράς για ένα χαλαρό τρέξιμο</caption>
     <thead>
       <tr><th>Θερμοκρασία</th><th>Πάνω</th><th>Κάτω &amp; αξεσουάρ</th></tr>
     </thead>

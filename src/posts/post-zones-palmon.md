@@ -34,7 +34,7 @@ readMinutes: 6
 
 <div class="table-wrap">
   <table class="plan-table">
-    <caption>📊 Οι 5 ζώνες, αίσθηση &amp; χρησιμότητα</caption>
+    <caption>{% icon "chart" %}Οι 5 ζώνες, αίσθηση &amp; χρησιμότητα</caption>
     <thead>
       <tr><th>Ζώνη</th><th>% Μέγιστων Παλμών</th><th>Πώς νιώθεις</th><th>Πότε τη χρησιμοποιείς</th></tr>
     </thead>
@@ -48,10 +48,10 @@ readMinutes: 6
   </table>
 </div>
 
-{% note %}💡 **Πιο ακριβές αποτέλεσμα.** Αν ξέρεις τους παλμούς ηρεμίας σου (μετρημένοι το πρωί, πριν σηκωθείς), χρησιμοποίησε τη μέθοδο **Karvonen** αντί για απλό ποσοστό των μέγιστων παλμών, λαμβάνει υπόψη το δικό σου επίπεδο φυσικής κατάστασης. Οι ζώνες μπορεί να διαφέρουν ελαφρώς ανάλογα με το ρολόι ή τη μέθοδο υπολογισμού που χρησιμοποιείς.{% endnote %}
+{% note %}{% icon "bulb" %}**Πιο ακριβές αποτέλεσμα.** Αν ξέρεις τους παλμούς ηρεμίας σου (μετρημένοι το πρωί, πριν σηκωθείς), χρησιμοποίησε τη μέθοδο **Karvonen** αντί για απλό ποσοστό των μέγιστων παλμών, λαμβάνει υπόψη το δικό σου επίπεδο φυσικής κατάστασης. Οι ζώνες μπορεί να διαφέρουν ελαφρώς ανάλογα με το ρολόι ή τη μέθοδο υπολογισμού που χρησιμοποιείς.{% endnote %}
 
 <div class="note" style="border-left-color:#4aa3ff;">
-  💙 <strong>Θέλεις τις δικές σου ζώνες;</strong><br>
+  {% icon "heart" %}<strong>Θέλεις τις δικές σου ζώνες;</strong><br>
   Χρησιμοποίησε τον δωρεάν <a href="zones-palmon.html" style="color:var(--accent);">Υπολογιστή Ζωνών Καρδιακών Παλμών</a>.
 </div>
 
@@ -63,34 +63,34 @@ readMinutes: 6
   <div class="ig-vs" style="grid-template-columns:repeat(3, 1fr);">
     <div class="ig-card" style="text-align:left;">
       <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.7rem;">
-        <span aria-hidden="true">🟢</span>
+        <span aria-hidden="true">{% icon "dot", "#2ecc71" %}</span>
         <strong style="font-family:'Roboto Condensed',sans-serif;">Easy Run</strong>
       </div>
       <div style="display:flex; flex-direction:column; gap:0.35rem; color:var(--text-dim); font-size:0.88rem;">
-        <span>⏱ 35'</span>
-        <span>❤️ ~135 bpm</span>
+        <span>{% icon "timer" %}35'</span>
+        <span>{% icon "heart" %}~135 bpm</span>
         <span style="color:#2ecc71; font-weight:600;">Ζώνη 2</span>
       </div>
     </div>
     <div class="ig-card" style="text-align:left;">
       <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.7rem;">
-        <span aria-hidden="true">🟠</span>
+        <span aria-hidden="true">{% icon "dot", "#ff9800" %}</span>
         <strong style="font-family:'Roboto Condensed',sans-serif;">Tempo</strong>
       </div>
       <div style="display:flex; flex-direction:column; gap:0.35rem; color:var(--text-dim); font-size:0.88rem;">
-        <span>⏱ 20'</span>
-        <span>❤️ ~168 bpm</span>
+        <span>{% icon "timer" %}20'</span>
+        <span>{% icon "heart" %}~168 bpm</span>
         <span style="color:#ff9800; font-weight:600;">Ζώνη 4</span>
       </div>
     </div>
     <div class="ig-card" style="text-align:left;">
       <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.7rem;">
-        <span aria-hidden="true">🔴</span>
+        <span aria-hidden="true">{% icon "dot", "#e24b4a" %}</span>
         <strong style="font-family:'Roboto Condensed',sans-serif;">Intervals</strong>
       </div>
       <div style="display:flex; flex-direction:column; gap:0.35rem; color:var(--text-dim); font-size:0.88rem;">
-        <span>⏱ 5 × 800m</span>
-        <span>❤️ 178+ bpm</span>
+        <span>{% icon "timer" %}5 × 800m</span>
+        <span>{% icon "heart" %}178+ bpm</span>
         <span style="color:#e24b4a; font-weight:600;">Ζώνη 5</span>
       </div>
     </div>
@@ -104,7 +104,7 @@ readMinutes: 6
 
 Δεν χρειάζεται να μοιράζεις ίσα τον χρόνο σου στις 5 ζώνες. Οι περισσότεροι δρομείς, ακόμα και οι ελίτ, περνούν το μεγαλύτερο μέρος της προπόνησής τους σε **χαμηλή ένταση**, κρατώντας λίγο, στοχευμένο χρόνο για τα σκληρά κομμάτια. Είναι η ίδια λογική με την πολωμένη προπόνηση 80/20.
 
-👉 **Διάβασε επίσης,** [Γιατί οι ελίτ δρομείς τρέχουν αργά στις easy προπονήσεις](post-easy-running.html).
+{% icon "arrow-right" %}**Διάβασε επίσης,** [Γιατί οι ελίτ δρομείς τρέχουν αργά στις easy προπονήσεις](post-easy-running.html).
 
 <figure class="ig">
   <div class="ig-pyramid">
@@ -116,8 +116,8 @@ readMinutes: 6
 </figure>
 
 <div class="note ig-myth">
-  <span class="ig-myth-l">❌ <strong>Μύθος.</strong> Όσο πιο δυνατά τρέχω κάθε φορά, τόσο πιο γρήγορα βελτιώνομαι.</span>
-  <span class="ig-myth-l">✅ <strong>Αλήθεια.</strong> Χωρίς αρκετό χρόνο σε χαμηλές ζώνες δεν χτίζεται αντοχή, και οι σκληρές προπονήσεις χάνουν την ποιότητά τους από συσσωρευμένη κόπωση.</span>
+  <span class="ig-myth-l">{% icon "x" %}<strong>Μύθος.</strong> Όσο πιο δυνατά τρέχω κάθε φορά, τόσο πιο γρήγορα βελτιώνομαι.</span>
+  <span class="ig-myth-l">{% icon "check" %}<strong>Αλήθεια.</strong> Χωρίς αρκετό χρόνο σε χαμηλές ζώνες δεν χτίζεται αντοχή, και οι σκληρές προπονήσεις χάνουν την ποιότητά τους από συσσωρευμένη κόπωση.</span>
 </div>
 
 Οι ζώνες παλμών δεν υπάρχουν για να σε περιορίζουν. Υπάρχουν για να σου δείχνουν πότε πρέπει να πας αργά και πότε πραγματικά αξίζει να πιέσεις. Όταν κάθε προπόνηση έχει τον σωστό σκοπό, η πρόοδος έρχεται πιο σταθερά, και με λιγότερους τραυματισμούς.
