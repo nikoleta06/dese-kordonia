@@ -1,0 +1,86 @@
+---
+permalink: "newsletter-confirm.html"
+noindex: true
+lang: "el"
+title: "Επιβεβαίωση newsletter | Δέσε Κορδόνια"
+description: "Επιβεβαίωση της εγγραφής στο newsletter του Δέσε Κορδόνια."
+---
+
+{% extends "base.njk" %}
+
+{#- Εδώ καταλήγει ο σύνδεσμος του email επιβεβαίωσης (newsletter.njk). Το POST στο
+    /api/newsletter/confirm γίνεται από τη σελίδα και όχι από τον σύνδεσμο, ώστε ένα
+    πρόγραμμα που ελέγχει τα links των email να μη γράφει κανέναν μόνο του. -#}
+
+{% block head_extra0 %}{% endblock %}
+
+{% block head_extra %}
+  <meta name="robots" content="noindex">
+
+  <link rel="canonical" href="https://desekordonia.com/newsletter-confirm.html">
+  <link rel="alternate" hreflang="el" href="https://desekordonia.com/newsletter-confirm.html">
+  <link rel="alternate" hreflang="en" href="https://desekordonia.com/newsletter-confirm-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://desekordonia.com/newsletter-confirm.html">
+{% endblock %}
+
+{% block head_extra2 %}{% endblock %}
+
+{% block content %}
+  <main class="login-main">
+    <h1 class="section-title" id="title">Επιβεβαίωση εγγραφής</h1>
+    <div class="calc login-card">
+      <p id="status">Έλεγχος του συνδέσμου...</p>
+      <div class="nl-done" id="done" hidden>
+        <p>Από εδώ και πέρα τα νέα άρθρα θα έρχονται στο email σου, λίγες φορές τον μήνα. Σε κάθε email υπάρχει σύνδεσμος για απεγγραφή.</p>
+        <p>Μέχρι τότε, δες από πού να ξεκινήσεις.</p>
+        <div class="nl-done-actions">
+          <a class="btn" href="blog.html">Διάβασε τα άρθρα</a>
+          <a class="btn-ghost" href="programma-5k.html">Πρόγραμμα 5K</a>
+        </div>
+      </div>
+      <a class="btn" id="retry" href="newsletter.html" hidden>Γράψου ξανά</a>
+    </div>
+  </main>
+{% endblock %}
+
+{% block body_extra %}{% endblock %}
+
+{% block scripts_extra %}
+  <script>
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const API = (location.hostname === 'localhost') ? 'http://localhost:4000' : 'https://api.desekordonia.com';
+
+      function fail(text) {
+        $('status').textContent = text;
+        $('retry').hidden = false;
+      }
+
+      async function run() {
+        const token = new URLSearchParams(location.search).get('token');
+        if (!token) return fail('Ο σύνδεσμος δεν είναι πλήρης. Αντίγραψέ τον ολόκληρο από το email ή γράψου ξανά.');
+        try {
+          const r = await fetch(API + '/api/newsletter/confirm', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token: token })
+          });
+          if (r.ok) {
+            if (window.dkTrack) window.dkTrack('newsletter-confirmed');
+            $('title').textContent = 'Είσαι μέσα!';
+            $('status').hidden = true;
+            $('done').hidden = false;
+            // Το token δεν μένει στη γραμμή διευθύνσεων ούτε στο ιστορικό
+            history.replaceState(null, '', location.pathname);
+            return;
+          }
+          fail('Ο σύνδεσμος έληξε ή δεν είναι έγκυρος. Γράψε ξανά το email σου και θα σου στείλουμε καινούργιο.');
+        } catch (e) {
+          fail('Δεν υπάρχει σύνδεση με τον server. Άνοιξε ξανά τον σύνδεσμο σε λίγο.');
+        }
+      }
+
+      run();
+    })();
+  </script>
+{% endblock %}

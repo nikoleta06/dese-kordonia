@@ -2,8 +2,8 @@
 permalink: "login.html"
 noindex: true
 lang: "el"
-title: "Newsletter, εγγραφή ή σύνδεση | Δέσε Κορδόνια"
-description: "Συνδέσου στο Δέσε Κορδόνια με το email σου (χωρίς κωδικό) και εγγράψου στο newsletter."
+title: "Σύνδεση | Δέσε Κορδόνια"
+description: "Συνδέσου στο Δέσε Κορδόνια με το email σου, χωρίς κωδικό, με Face ID ή με Google."
 ---
 
 {% extends "base.njk" %}
@@ -23,15 +23,15 @@ description: "Συνδέσου στο Δέσε Κορδόνια με το email 
 
 {% block content %}
   <main class="login-main">
-    <h1 class="section-title">Γράψου στο newsletter</h1>
+    <h1 class="section-title">Σύνδεση</h1>
     <p class="lead">
-      Γράψε το email σου και θα σου στείλουμε σύνδεσμο για να γραφτείς
-      στο newsletter, χωρίς κωδικό.
+      Γράψε το email σου και θα σου στείλουμε σύνδεσμο για να μπεις, χωρίς κωδικό.
+      Θέλεις μόνο τα νέα άρθρα στο email σου; <a href="newsletter.html">Γράψου στο newsletter</a>, χωρίς λογαριασμό.
     </p>
 
     <div class="calc login-card">
       <div class="login-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
       </div>
 
       <div class="field">
@@ -111,11 +111,6 @@ description: "Συνδέσου στο Δέσε Κορδόνια με το email 
       </p>
     </div>
 
-    <ul class="login-perks">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Λαμβάνεις το newsletter με νέα άρθρα και συμβουλές για το τρέξιμο</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg> Φτιάχνεις το προφίλ σου με το όνομά σου και λίγα λόγια για σένα</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.27"/></svg> Μπορείς να διαγραφείς από το newsletter όποτε θέλεις, με ένα κλικ</li>
-    </ul>
   </main>
 {% endblock %}
 

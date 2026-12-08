@@ -1,6 +1,6 @@
 {#- Πρόσκληση για το newsletter στο τέλος των άρθρων (post.njk) και των εργαλείων.
-    Ίδια ροή με την κάρτα της αρχικής (home.njk): ο σύνδεσμος πάει στη σελίδα login, όπου
-    γράφεις το email σου και παίρνεις σύνδεσμο εγγραφής, χωρίς κωδικό.
+    Ίδια ροή με την κάρτα της αρχικής (home.njk): ο σύνδεσμος πάει στη σελίδα newsletter, όπου
+    γράφεις μόνο το email σου, χωρίς λογαριασμό (δες docs/adr/0014).
     Πριν το include: {% set nlContext = "tool" %} για τα εργαλεία· αλλιώς κείμενο για άρθρο.
     Όποιος είναι ήδη γραμμένος δεν το βλέπει: το js/main.js το κρύβει μετά το /api/auth/me.
     Πάτημα στο κουμπί = event «newsletter-cta» στο GoatCounter (δες SETUP-ANALYTICS.md). -#}
@@ -16,6 +16,6 @@
               {% if en %}Liked this article? Get the next ones by email, a few times a month. Unsubscribe with one click.{% else %}Σου άρεσε το άρθρο; Πάρε τα επόμενα στο email σου, λίγες φορές τον μήνα. Απεγγραφή με ένα κλικ.{% endif %}
             {%- endif -%}
           </p>
-          <a class="btn" href="login{% if en %}-en{% endif %}.html" data-nl-cta-link>{% if en %}Subscribe to the newsletter{% else %}Γράψου στο newsletter{% endif %}</a>
+          <a class="btn" href="newsletter{% if en %}-en{% endif %}.html" data-nl-cta-link>{% if en %}Subscribe to the newsletter{% else %}Γράψου στο newsletter{% endif %}</a>
         </div>
       </aside>

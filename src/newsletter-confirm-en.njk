@@ -1,0 +1,84 @@
+---
+permalink: "newsletter-confirm-en.html"
+noindex: true
+lang: "en"
+title: "Confirm newsletter | Δέσε Κορδόνια"
+description: "Confirm your subscription to the Δέσε Κορδόνια newsletter."
+---
+
+{% extends "base.njk" %}
+
+{#- English version of newsletter-confirm.njk. -#}
+
+{% block head_extra0 %}{% endblock %}
+
+{% block head_extra %}
+  <meta name="robots" content="noindex">
+
+  <link rel="canonical" href="https://desekordonia.com/newsletter-confirm-en.html">
+  <link rel="alternate" hreflang="el" href="https://desekordonia.com/newsletter-confirm.html">
+  <link rel="alternate" hreflang="en" href="https://desekordonia.com/newsletter-confirm-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://desekordonia.com/newsletter-confirm.html">
+{% endblock %}
+
+{% block head_extra2 %}{% endblock %}
+
+{% block content %}
+  <main class="login-main">
+    <h1 class="section-title" id="title">Confirm subscription</h1>
+    <div class="calc login-card">
+      <p id="status">Checking the link...</p>
+      <div class="nl-done" id="done" hidden>
+        <p>From now on new articles will arrive in your inbox, a few times a month. Every email has an unsubscribe link.</p>
+        <p>In the meantime, here's where to start.</p>
+        <div class="nl-done-actions">
+          <a class="btn" href="blog-en.html">Read the articles</a>
+          <a class="btn-ghost" href="programma-5k-en.html">5K plan</a>
+        </div>
+      </div>
+      <a class="btn" id="retry" href="newsletter-en.html" hidden>Subscribe again</a>
+    </div>
+  </main>
+{% endblock %}
+
+{% block body_extra %}{% endblock %}
+
+{% block scripts_extra %}
+  <script>
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const API = (location.hostname === 'localhost') ? 'http://localhost:4000' : 'https://api.desekordonia.com';
+
+      function fail(text) {
+        $('status').textContent = text;
+        $('retry').hidden = false;
+      }
+
+      async function run() {
+        const token = new URLSearchParams(location.search).get('token');
+        if (!token) return fail('The link is incomplete. Copy the whole link from the email, or subscribe again.');
+        try {
+          const r = await fetch(API + '/api/newsletter/confirm', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token: token })
+          });
+          if (r.ok) {
+            if (window.dkTrack) window.dkTrack('newsletter-confirmed');
+            $('title').textContent = "You're in!";
+            $('status').hidden = true;
+            $('done').hidden = false;
+            // Keep the token out of the address bar and the history
+            history.replaceState(null, '', location.pathname);
+            return;
+          }
+          fail('The link has expired or is not valid. Enter your email again and we will send you a new one.');
+        } catch (e) {
+          fail('Could not reach the server. Open the link again in a moment.');
+        }
+      }
+
+      run();
+    })();
+  </script>
+{% endblock %}

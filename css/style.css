@@ -5004,6 +5004,55 @@ button.rc-cell:hover {
   font-weight: 600;
 }
 
+/* ===== Newsletter χωρίς λογαριασμό (newsletter.njk, newsletter-confirm.njk) ===== */
+.nl-msg:empty {
+  display: none;
+}
+
+.nl-msg {
+  margin: 0.9rem 0 0;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.nl-msg-error {
+  color: #ff8a80;
+}
+
+html[data-theme="light"] .nl-msg-error {
+  color: #c62828;
+}
+
+.nl-member {
+  text-align: center;
+  color: var(--text-dim);
+  margin: 0 auto 3rem;
+}
+
+.login-main .lead a,
+.nl-member a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.nl-done p {
+  margin: 0 0 0.6rem;
+}
+
+.nl-done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.nl-done-actions .btn-ghost {
+  display: inline-block;
+  padding: 0.85rem 2rem;
+  text-decoration: none;
+}
+
 /* ===== Σύνδεση με κωδικό ===== */
 .btn-ghost-block {
   display: flex;
