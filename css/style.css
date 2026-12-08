@@ -463,9 +463,32 @@ header nav {
 }
 
 a.bento-card:hover,
-a.bento-card:focus-visible {
+a.bento-card:focus-visible,
+.bento-card.is-linked:hover,
+.bento-card.is-linked:has(.b-more:focus-visible) {
   border-color: var(--accent);
   transform: translateY(-2px);
+}
+
+/* Κάρτα που δεν είναι <a> (έχει μέσα <select>), αλλά πατιέται ολόκληρη: ο σύνδεσμος
+   .b-more την καλύπτει με ::after. Ό,τι άλλο πατιέται μέσα της μπαίνει από πάνω (z-index). */
+.bento-card.is-linked {
+  position: relative;
+}
+
+.bento-card.is-linked .b-more {
+  text-decoration: none;
+}
+
+.bento-card.is-linked .b-more::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.bento-card.is-linked .b-more:focus-visible {
+  outline: none;
 }
 
 .b-kicker {
@@ -530,6 +553,54 @@ a.bento-card:focus-visible {
     linear-gradient(135deg, rgba(255, 87, 34, 0.16), rgba(255, 160, 0, 0.05)),
     var(--surface);
   border-color: rgba(255, 87, 34, 0.35);
+}
+
+/* Λίστα πόλεων μέσα στην κάρτα καιρού */
+.hw-city {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  align-self: flex-start;
+}
+
+.hw-city[hidden] {
+  display: none;
+}
+
+.hw-city label {
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.hw-city select {
+  min-height: 40px;
+  padding: 0.45rem 2.2rem 0.45rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--surface-2);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff7043' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 16px;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  appearance: none;
+}
+
+.hw-city select:hover,
+.hw-city select:focus-visible {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.hw-stats dl > div[hidden] {
+  display: none;
 }
 
 .hw-stats {
@@ -3393,7 +3464,8 @@ a:focus-visible .pa-halo,
 
 .rc-weekdays span {
   color: var(--text-dim);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
   text-align: center;
   text-transform: capitalize;
 }
@@ -3417,8 +3489,9 @@ a:focus-visible .pa-halo,
   background: none;
 }
 
+/* Περασμένες μέρες: πιο σβηστές, αλλά ακόμα αναγνώσιμες (στο 0.45 χάνονταν στο σκούρο θέμα) */
 .rc-past {
-  opacity: 0.45;
+  opacity: 0.6;
 }
 
 button.rc-cell {
@@ -3430,7 +3503,12 @@ button.rc-cell:hover {
 }
 
 .rc-num {
-  font-size: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.rc-past .rc-num {
   color: var(--text-dim);
 }
 
@@ -3465,9 +3543,11 @@ button.rc-cell:hover {
   padding: 1px 4px;
   border-left: 3px solid var(--t);
   border-radius: 3px;
-  background: color-mix(in srgb, var(--t) 22%, transparent);
-  font-size: 0.7rem;
-  line-height: 1.3;
+  background: color-mix(in srgb, var(--t) 30%, transparent);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.35;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -3477,8 +3557,14 @@ button.rc-cell:hover {
   opacity: 0.6;
 }
 
+/* Η μέρα είναι ήδη σβηστή: όχι δεύτερο σβήσιμο από πάνω */
+.rc-past .rc-ev-past {
+  opacity: 1;
+}
+
 .rc-more {
-  font-size: 0.68rem;
+  font-size: 0.74rem;
+  font-weight: 600;
   color: var(--text-dim);
 }
 
@@ -3648,8 +3734,8 @@ button.rc-cell:hover {
   }
 
   .rc-ev {
-    width: 7px;
-    height: 7px;
+    width: 8px;
+    height: 8px;
     padding: 0;
     border: none;
     border-radius: 50%;
@@ -3661,7 +3747,7 @@ button.rc-cell:hover {
   }
 
   .rc-more {
-    font-size: 0.62rem;
+    font-size: 0.68rem;
   }
 }
 

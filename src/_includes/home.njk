@@ -35,24 +35,31 @@
       </a>
 
       {#- Καιρός: χωρίς JavaScript μένει κάρτα που οδηγεί στο εργαλείο· το js/home.js τη γεμίζει
-          με την πρόγνωση για την πόλη που έχει διαλέξει ο επισκέπτης (ή την Αθήνα). #}
-      <a class="bento-card b-weather" href="kairos-rythmos{{ sfx }}.html" id="homeWeather">
+          με την πρόγνωση για την πόλη που έχει διαλέξει ο επισκέπτης (ή την Αθήνα).
+          Είναι <div> και όχι <a>, γιατί έχει μέσα τη λίστα πόλεων (ένα <select> δεν μπαίνει μέσα
+          σε σύνδεσμο). Όλη η κάρτα μένει πατήσιμη: ο σύνδεσμος «Άνοιξε το εργαλείο» την καλύπτει
+          με ::after (.is-linked), και η λίστα πόλεων κάθεται από πάνω. #}
+      <div class="bento-card b-weather is-linked" id="homeWeather">
         <p class="b-kicker">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
           {% if en %}Running weather today{% else %}Ο καιρός για τρέξιμο σήμερα{% endif %}
         </p>
         <h2 class="b-title" id="hwTitle">{% if en %}How much should you slow down today?{% else %}Πόσο να κόψεις τον ρυθμό σήμερα;{% endif %}</h2>
         <p class="b-text" id="hwText">{% if en %}Enter your pace and your city, and see how heat and humidity change it, and the coolest hour to run.{% else %}Βάλε τον ρυθμό σου και την πόλη σου, και δες πόσο τον αλλάζουν η ζέστη και η υγρασία, και ποια είναι η πιο δροσερή ώρα για τρέξιμο.{% endif %}</p>
+        <div class="hw-city" id="hwCityBox" hidden>
+          <label for="hwCity">{% if en %}City{% else %}Πόλη{% endif %}</label>
+          <select id="hwCity"></select>
+        </div>
         <div class="hw-stats" id="hwStats" hidden>
           <span class="wp-level" id="hwLevel"></span>
           <dl>
             <div><dt>{% if en %}Estimated adjustment{% else %}Εκτιμώμενη προσαρμογή{% endif %}</dt><dd id="hwPace"></dd></div>
-            <div><dt id="hwBestLabel">{% if en %}Coolest hour{% else %}Πιο δροσερή ώρα{% endif %}</dt><dd id="hwBest"></dd></div>
+            <div id="hwBestBox"><dt id="hwBestLabel">{% if en %}Coolest hour{% else %}Πιο δροσερή ώρα{% endif %}</dt><dd id="hwBest"></dd></div>
           </dl>
           <p class="hw-note">{% if en %}A practical estimate from temperature and humidity, not an exact measurement.{% else %}Πρακτική εκτίμηση από θερμοκρασία και υγρασία, όχι ακριβής μέτρηση.{% endif %}</p>
         </div>
-        <span class="b-more">{% if en %}Open the tool{% else %}Άνοιξε το εργαλείο{% endif %} →</span>
-      </a>
+        <a class="b-more" href="kairos-rythmos{{ sfx }}.html">{% if en %}Open the tool{% else %}Άνοιξε το εργαλείο{% endif %} →</a>
+      </div>
 
       {#- Το πιο πρόσφατο άρθρο, με ετικέτα «Νέο» για 30 μέρες #}
       <a class="bento-card b-latest" href="{{ latest.slug }}{{ sfx }}.html">
