@@ -18,6 +18,25 @@ function distancesKm(race) {
     .map((n) => (n === 42.2 ? 42.195 : n === 21.1 || n === 21 ? 21.0975 : n));
 }
 
+// Ομάδες απόστασης για το φίλτρο «Απόσταση» της σελίδας αγώνων, από το specs.en, για κάθε τύπο
+// αγώνα. Λίστα («21.1 / 10 / 5 km»): κάθε απόσταση στην ομάδα της. Εύρος («5–80 km», ορεινοί):
+// μόνο η μικρότερη και η μεγαλύτερη απόσταση, γιατί δεν ξέρουμε ποιες ενδιάμεσες υπάρχουν.
+// «& shorter»: μόνο η απόσταση που γράφεται, για τον ίδιο λόγο.
+const DISTANCE_GROUPS = [
+  ["short", 0, 7],
+  ["ten", 7, 15],
+  ["half", 15, 30],
+  ["marathon", 30, 45],
+  ["ultra", 45, Infinity],
+];
+
+function distanceGroups(race) {
+  const m = /^([\d.\s/&–-]+?)\s*km/.exec(race.specs.en);
+  if (!m) return [];
+  const km = m[1].split(/[/&–-]/).map((s) => parseFloat(s)).filter((n) => n > 0);
+  return DISTANCE_GROUPS.filter(([, lo, hi]) => km.some((n) => n > lo && n <= hi)).map(([key]) => key);
+}
+
 // Η διαφορά (σε ms) της ώρας μιας ζώνης από την UTC, σε μια δεδομένη στιγμή
 function tzOffset(utcMs, tz) {
   const parts = Object.fromEntries(
@@ -156,4 +175,4 @@ function calendarLinks(race, lang) {
   };
 }
 
-module.exports = { distancesKm, startUtc, isUpcoming, pageUrl, raceIcs, calendarLinks, fold, DEFAULT_TZ };
+module.exports = { distancesKm, distanceGroups, DISTANCE_GROUPS, startUtc, isUpcoming, pageUrl, raceIcs, calendarLinks, fold, DEFAULT_TZ };

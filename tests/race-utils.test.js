@@ -97,3 +97,19 @@ test('σύνδεσμοι ημερολογίου χωρίς ώρα: ολοήμε�
   assert.equal(o.searchParams.get('enddt'), '2026-11-30');
   assert.equal(o.searchParams.get('allday'), 'true');
 });
+
+test('distanceGroups: λίστα, εύρος, «& shorter» και κάθε αγώνας σε τουλάχιστον μία ομάδα', () => {
+  const { distanceGroups, DISTANCE_GROUPS } = require(path.join(__dirname, '..', 'scripts', 'race-utils.js'));
+  const races = require(path.join(__dirname, '..', 'src', '_data', 'races.js'));
+  const g = (en) => distanceGroups({ specs: { en } });
+  assert.deepEqual(g('21.1 / 10 / 5 km · Road'), ['short', 'ten', 'half']);
+  assert.deepEqual(g('21.1 & 5 km · Road'), ['short', 'half']);
+  assert.deepEqual(g('42.2 km & shorter · Road'), ['marathon']);
+  assert.deepEqual(g('5–80 km · Mountain'), ['short', 'ultra']);
+  assert.deepEqual(g('246 km · Ultramarathon'), ['ultra']);
+  assert.deepEqual(g('182 km (100 miles) · Mountain ultra'), ['ultra']);
+  for (const r of races.list) {
+    assert.ok(distanceGroups(r).length > 0, `${r.id}: καμία ομάδα απόστασης από το specs.en`);
+  }
+  assert.deepEqual(DISTANCE_GROUPS.map(([k]) => k), Object.keys(races.distanceLabels));
+});

@@ -198,6 +198,8 @@ module.exports = function (eleventyConfig) {
   // Σελίδες αγώνων και αρχεία .ics (src/agonas*.njk, src/race-ics.njk): δες scripts/race-utils.js
   const raceUtils = require("./scripts/race-utils.js");
   eleventyConfig.addFilter("raceKm", raceUtils.distancesKm);
+  // Ομάδες απόστασης για το φίλτρο της σελίδας αγώνων (data-dist)
+  eleventyConfig.addFilter("raceDistGroups", raceUtils.distanceGroups);
   eleventyConfig.addFilter("raceStartUtc", (race) => {
     const d = raceUtils.startUtc(race);
     return d ? d.toISOString().replace(".000Z", "Z") : "";
