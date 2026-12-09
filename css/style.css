@@ -185,6 +185,32 @@ header nav {
   }
 }
 
+/* Φαρδιά οθόνη: το header απλώνεται πέρα από το πλάτος του περιεχομένου, ώστε τα εικονίδια
+   να έχουν ορατή ετικέτα από κάτω (αξιολόγηση επισκέπτη, θέμα 2). Ως 1279px μένουν μόνο
+   εικονίδια με tooltip, γιατί δεν χωρούν. */
+@media (min-width: 1280px) {
+  .nav-inner {
+    max-width: 1240px;
+  }
+  header .menu .search-link,
+  header .menu .saved-link,
+  header .menu .home-link {
+    flex-direction: column;
+    gap: 0.15rem;
+    padding-top: 0.3rem;
+    padding-bottom: 0.25rem;
+    border-radius: 12px;
+  }
+  header .menu .search-link .search-text,
+  header .menu .saved-link .saved-text,
+  header .menu .home-link .home-text {
+    display: inline;
+    font-size: 0.68rem;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+}
+
 /* Σύνδεσμοι «Αρχική» / «Αποθηκευμένα» / «Αναζήτηση» ως εικονίδιο (desktop: μόνο εικονίδιο) */
 .menu .search-link,
 .menu .saved-link,
@@ -279,14 +305,6 @@ header nav {
   white-space: nowrap;
 }
 
-.lang-bar {
-  max-width: var(--max);
-  margin: 0 auto;
-  display: flex;
-  justify-content: flex-end;
-  padding: 0.45rem 1.5rem 0;
-}
-
 .lang-toggle {
   display: inline-block;
   border: 1px solid var(--accent);
@@ -300,6 +318,34 @@ header nav {
   border-radius: 999px;
   text-decoration: none;
   transition: background-color 0.2s, color 0.2s;
+}
+
+/* Στο κινητό/tablet: δίπλα στο «χάμπουργκερ», δεξιά */
+@media (max-width: 1100px) {
+  .lang-toggle {
+    order: 1;
+    margin-left: auto;
+  }
+}
+
+/* Κινητό: λογότυπο, EN και «χάμπουργκερ» πρέπει να χωρούν σε μία γραμμή */
+@media (max-width: 480px) {
+  .nav-inner {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    column-gap: 0.6rem;
+  }
+}
+
+@media (max-width: 374px) {
+  .nav-inner {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+  .brand {
+    gap: 0.5rem;
+    font-size: 1.15rem;
+  }
 }
 
 .lang-toggle:hover {
