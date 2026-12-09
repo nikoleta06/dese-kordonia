@@ -2,6 +2,8 @@ module.exports = {
   home: { key: "home", file: "index", el: "Αρχική", en: "Home" },
   main: [
     { key: "blog", file: "blog", el: "Blog", en: "Blog" },
+    // Η συγκεντρωτική σελίδα για easy, ζώνες, VO₂max, cadence κ.λπ. (πριν ήταν μόνο στο footer)
+    { key: "epistimi", file: "epistimi-trexsimatos", el: "Επιστήμη", en: "Science" },
     { key: "agones", file: "agones", el: "Αγώνες", en: "Races" },
   ],
   secondary: [
