@@ -53,8 +53,9 @@
 
   /* ---------- Σελίδα ---------- */
 
-  // root: το <section> του ημερολογίου· cards: οι κάρτες· isShown(card): τα φίλτρα της σελίδας
-  function mount(root, cards, isShown) {
+  // root: το <section> του ημερολογίου· cards: οι κάρτες· isShown(card): τα φίλτρα της σελίδας·
+  // beforeShowCard (προαιρετικό): πριν πάει στην κάρτα, π.χ. για να εμφανίσει η σελίδα τη λίστα
+  function mount(root, cards, isShown, beforeShowCard) {
     const EN = document.documentElement.lang === 'en';
     const lang = EN ? 'en' : 'el';
     const LOCALE = EN ? 'en-GB' : 'el-GR';
@@ -127,6 +128,7 @@
 
     // Κάρτα: κύλιση και σύντομη επισήμανση
     function showCard(card) {
+      if (beforeShowCard) beforeShowCard(card);
       card.scrollIntoView({ behavior: 'smooth', block: 'center' });
       card.classList.remove('rc-flash');
       void card.offsetWidth; // για να ξαναπαίξει η επισήμανση

@@ -16,6 +16,10 @@
 // ζώνη ώρας, π.χ. "Europe/Rome"· χωρίς αυτήν, ώρα Ελλάδας (χρειάζεται μόνο μαζί με start).
 // Όταν αλλάζει η ημερομηνία, ξαναελέγχεις και την ώρα (ή τη σβήνεις).
 //
+// area (μόνο για region "gr"): η περιοχή της Ελλάδας για το φίλτρο «Περιοχή» της σελίδας αγώνων,
+// ένα από τα κλειδιά του areaLabels. Για αγώνα από πόλη σε πόλη, η περιοχή του σημείου στον χάρτη (lat/lng).
+// Οι ομάδες απόστασης του φίλτρου «Απόσταση» βγαίνουν μόνες τους από το specs.en (scripts/race-utils.js).
+//
 // seoName (προαιρετικό): συντομότερο όνομα για τον <title> της σελίδας του αγώνα, όταν το
 // name είναι μεγάλο και η Google θα το έκοβε (ο τίτλος θέλει έως ~60 χαρακτήρες).
 
@@ -24,6 +28,26 @@ module.exports = {
     road: { el: "Δρόμου", en: "Road" },
     mountain: { el: "Ορεινός", en: "Mountain" },
     ultra: { el: "Υπερμαραθώνιος", en: "Ultra" },
+  },
+
+  // Περιοχές της Ελλάδας για το φίλτρο της σελίδας αγώνων (με τη σειρά που φαίνονται)
+  areaLabels: {
+    attica: { el: "Αττική", en: "Attica" },
+    peloponnese: { el: "Πελοπόννησος", en: "Peloponnese" },
+    central: { el: "Στερεά Ελλάδα & Θεσσαλία", en: "Central Greece & Thessaly" },
+    epirus: { el: "Ήπειρος", en: "Epirus" },
+    north: { el: "Μακεδονία & Θράκη", en: "Macedonia & Thrace" },
+    crete: { el: "Κρήτη", en: "Crete" },
+    islands: { el: "Νησιά", en: "Islands" },
+  },
+
+  // Ομάδες απόστασης για το φίλτρο της σελίδας αγώνων (δες distanceGroups στο scripts/race-utils.js)
+  distanceLabels: {
+    short: { el: "Έως 7 χλμ (π.χ. 5 χλμ)", en: "Up to 7 km (e.g. 5K)" },
+    ten: { el: "8–15 χλμ (π.χ. 10 χλμ)", en: "8–15 km (e.g. 10K)" },
+    half: { el: "16–30 χλμ (π.χ. ημιμαραθώνιος)", en: "16–30 km (e.g. half marathon)" },
+    marathon: { el: "31–45 χλμ (μαραθώνιος)", en: "31–45 km (marathon)" },
+    ultra: { el: "Πάνω από 45 χλμ", en: "Over 45 km" },
   },
 
   monthNames: {
@@ -37,7 +61,7 @@ module.exports = {
     // ── Ελλάδα ──────────────────────────────────────────────────────────
     {
       id: "athens-authentic-marathon",
-      type: "road", region: "gr", month: 11, date: "2026-11-08", start: "08:30",
+      type: "road", region: "gr", area: "attica", month: 11, date: "2026-11-08", start: "08:30",
       lat: "38.155", lng: "23.965",
       name: { el: "Αυθεντικός Μαραθώνιος Αθήνας", en: "Athens Authentic Marathon" },
       specs: { el: "42,2 χλμ · Άσφαλτος", en: "42.2 km · Road" },
@@ -89,7 +113,7 @@ module.exports = {
     },
     {
       id: "athens-half-marathon",
-      type: "road", region: "gr", month: 3, date: "2026-03-08",
+      type: "road", region: "gr", area: "attica", month: 3, date: "2026-03-08",
       lat: "37.9755", lng: "23.7348",
       name: { el: "Ημιμαραθώνιος Αθήνας", en: "Athens Half Marathon" },
       specs: { el: "21,1 & 5 χλμ · Άσφαλτος", en: "21.1 & 5 km · Road" },
@@ -101,7 +125,7 @@ module.exports = {
     },
     {
       id: "spartathlon",
-      type: "ultra", region: "gr", month: 9, date: "2027-09-25", dateEnd: "2027-09-26",
+      type: "ultra", region: "gr", area: "peloponnese", month: 9, date: "2027-09-25", dateEnd: "2027-09-26",
       lat: "37.075", lng: "22.43",
       name: { el: "Σπάρταθλον", en: "Spartathlon" },
       specs: { el: "246 χλμ · Υπερμαραθώνιος", en: "246 km · Ultramarathon" },
@@ -113,7 +137,7 @@ module.exports = {
     },
     {
       id: "rodopi-ultra-trail",
-      type: "ultra", region: "gr", month: 10, date: "2027-10-15", dateEnd: "2027-10-17",
+      type: "ultra", region: "gr", area: "north", month: 10, date: "2027-10-15", dateEnd: "2027-10-17",
       lat: "41.30", lng: "24.65",
       name: { el: "Rodopi Ultra Trail (ROUT)", en: "Rodopi Ultra Trail (ROUT)" },
       specs: { el: "182 χλμ (100 μίλια) · Ορεινός υπερμαραθώνιος", en: "182 km (100 miles) · Mountain ultra" },
@@ -125,7 +149,7 @@ module.exports = {
     },
     {
       id: "olympus-marathon",
-      type: "mountain", region: "gr", month: 6,
+      type: "mountain", region: "gr", area: "north", month: 6,
       lat: "40.088", lng: "22.50",
       name: { el: "Olympus Marathon", en: "Olympus Marathon" },
       specs: { el: "44 χλμ · Ορεινός", en: "44 km · Mountain" },
@@ -137,7 +161,7 @@ module.exports = {
     },
     {
       id: "zagori-mountain-running",
-      type: "mountain", region: "gr", month: 7, date: "2027-07-16", dateEnd: "2027-07-18",
+      type: "mountain", region: "gr", area: "epirus", month: 7, date: "2027-07-16", dateEnd: "2027-07-18",
       lat: "39.88", lng: "20.75",
       name: { el: "Zagori Mountain Running", en: "Zagori Mountain Running" },
       specs: { el: "5–80 χλμ · Ορεινός", en: "5–80 km · Mountain" },
@@ -149,7 +173,7 @@ module.exports = {
     },
     {
       id: "metsovo-ursa-trail",
-      type: "mountain", region: "gr", month: 5, date: "2027-05-28", dateEnd: "2027-05-30",
+      type: "mountain", region: "gr", area: "epirus", month: 5, date: "2027-05-28", dateEnd: "2027-05-30",
       lat: "39.770", lng: "21.183",
       name: { el: "Metsovo Ursa Trail", en: "Metsovo Ursa Trail" },
       specs: { el: "4,6–100 χλμ · Ορεινός", en: "4.6–100 km · Mountain" },
@@ -161,7 +185,7 @@ module.exports = {
     },
     {
       id: "thessaloniki-marathon",
-      type: "road", region: "gr", month: 4, date: "2026-04-26",
+      type: "road", region: "gr", area: "north", month: 4, date: "2026-04-26",
       lat: "40.626", lng: "22.948",
       name: { el: "Μαραθώνιος Θεσσαλονίκης «Μέγας Αλέξανδρος»", en: "Thessaloniki Marathon \"Alexander the Great\"" },
       seoName: { el: "Μαραθώνιος Θεσσαλονίκης", en: "Thessaloniki Marathon" },
@@ -174,7 +198,7 @@ module.exports = {
     },
     {
       id: "thessaloniki-night-half-marathon",
-      type: "road", region: "gr", month: 10, date: "2026-10-17",
+      type: "road", region: "gr", area: "north", month: 10, date: "2026-10-17",
       lat: "40.6326", lng: "22.9409",
       name: { el: "Διεθνής Νυχτερινός Ημιμαραθώνιος Θεσσαλονίκης", en: "Thessaloniki International Night Half Marathon" },
       seoName: { el: "Νυχτερινός Ημιμαραθώνιος Θεσσαλονίκης", en: "Thessaloniki Night Half Marathon" },
@@ -187,7 +211,7 @@ module.exports = {
     },
     {
       id: "ioannina-lake-run",
-      type: "road", region: "gr", month: 9, date: "2027-09-18", dateEnd: "2027-09-19",
+      type: "road", region: "gr", area: "epirus", month: 9, date: "2027-09-18", dateEnd: "2027-09-19",
       lat: "39.667", lng: "20.85",
       name: { el: "Γύρος Λίμνης Ιωαννίνων (Ioannina Lake Run)", en: "Ioannina Lake Run" },
       seoName: { el: "Γύρος Λίμνης Ιωαννίνων", en: "Ioannina Lake Run" },
@@ -200,7 +224,7 @@ module.exports = {
     },
     {
       id: "rhodes-marathon",
-      type: "road", region: "gr", month: 4, date: "2027-04-18",
+      type: "road", region: "gr", area: "islands", month: 4, date: "2027-04-18",
       lat: "36.43", lng: "28.22",
       name: { el: "Διεθνής Μαραθώνιος Ρόδου", en: "Rhodes International Marathon" },
       seoName: { el: "Μαραθώνιος Ρόδου", en: "Rhodes Marathon" },
@@ -213,7 +237,7 @@ module.exports = {
     },
     {
       id: "messinia-challenge",
-      type: "road", region: "gr", month: 5, date: "2027-05-14", dateEnd: "2027-05-16",
+      type: "road", region: "gr", area: "peloponnese", month: 5, date: "2027-05-14", dateEnd: "2027-05-16",
       lat: "36.92", lng: "21.70",
       name: { el: "Messinia Challenge (πρώην Navarino Challenge)", en: "Messinia Challenge (formerly Navarino Challenge)" },
       seoName: { el: "Messinia Challenge", en: "Messinia Challenge" },
@@ -226,7 +250,7 @@ module.exports = {
     },
     {
       id: "crete-marathon",
-      type: "road", region: "gr", month: 4, date: "2027-04-11",
+      type: "road", region: "gr", area: "crete", month: 4, date: "2027-04-11",
       lat: "35.514", lng: "24.018",
       name: { el: "Crete Marathon (Χανιά)", en: "Crete Marathon (Chania)" },
       specs: { el: "42,2 / 10 / 5 χλμ · Άσφαλτος", en: "42.2 / 10 / 5 km · Road" },
@@ -238,7 +262,7 @@ module.exports = {
     },
     {
       id: "spetses-mini-marathon",
-      type: "road", region: "gr", month: 10, date: "2026-10-02", dateEnd: "2026-10-04",
+      type: "road", region: "gr", area: "islands", month: 10, date: "2026-10-02", dateEnd: "2026-10-04",
       lat: "37.2635", lng: "23.159",
       name: { el: "Spetses Mini Marathon", en: "Spetses Mini Marathon" },
       specs: { el: "25 / 10 / 5 χλμ · Άσφαλτος", en: "25 / 10 / 5 km · Road" },
@@ -250,7 +274,7 @@ module.exports = {
     },
     {
       id: "byzantine-race-megara",
-      type: "road", region: "gr", month: 1, date: "2027-01-24",
+      type: "road", region: "gr", area: "attica", month: 1, date: "2027-01-24",
       lat: "38.000", lng: "23.340",
       name: { el: "Βυζαντινός Αγώνας Δρόμου", en: "Byzantine Race" },
       specs: { el: "49,6 χλμ · Άσφαλτος", en: "49.6 km · Road" },
@@ -262,7 +286,7 @@ module.exports = {
     },
     {
       id: "nafplio-marathon",
-      type: "road", region: "gr", month: 3, date: "2026-03-29",
+      type: "road", region: "gr", area: "peloponnese", month: 3, date: "2026-03-29",
       lat: "37.567", lng: "22.807",
       name: { el: "Μαραθώνιος Ναυπλίου", en: "Nafplio Marathon" },
       specs: { el: "42,2 χλμ · Άσφαλτος", en: "42.2 km · Road" },
@@ -274,7 +298,7 @@ module.exports = {
     },
     {
       id: "dolichos-delphi-olympia",
-      type: "ultra", region: "gr", month: 4, date: "2027-04-16", dateEnd: "2027-04-18",
+      type: "ultra", region: "gr", area: "central", month: 4, date: "2027-04-16", dateEnd: "2027-04-18",
       lat: "38.482", lng: "22.501",
       name: { el: "Δόλιχος Δρόμος «Δελφοί–Ολυμπία»", en: "Dolichos Delphi–Olympia Ultra Race" },
       seoName: { el: "Δόλιχος Δελφοί–Ολυμπία", en: "Dolichos Delphi–Olympia" },
@@ -287,7 +311,7 @@ module.exports = {
     },
     {
       id: "corfu-mountain-trail",
-      type: "mountain", region: "gr", month: 5, date: "2027-05-08", dateEnd: "2027-05-09",
+      type: "mountain", region: "gr", area: "islands", month: 5, date: "2027-05-08", dateEnd: "2027-05-09",
       lat: "39.624", lng: "19.922",
       name: { el: "Corfu Mountain Trail", en: "Corfu Mountain Trail" },
       specs: { el: "12–103 χλμ · Ορεινός", en: "12–103 km · Mountain" },
@@ -299,7 +323,7 @@ module.exports = {
     },
     {
       id: "olympia-marathon",
-      type: "road", region: "gr", month: 11, date: "2026-11-28", dateEnd: "2026-11-29",
+      type: "road", region: "gr", area: "peloponnese", month: 11, date: "2026-11-28", dateEnd: "2026-11-29",
       lat: "37.6383", lng: "21.6303",
       name: { el: "Μαραθώνιος Ολυμπίας", en: "Olympia Marathon" },
       specs: { el: "42,2 / 21 / 10 / 3 χλμ · Άσφαλτος", en: "42.2 / 21 / 10 / 3 km · Road" },
@@ -311,7 +335,7 @@ module.exports = {
     },
     {
       id: "faethon-skyrace",
-      type: "mountain", region: "gr", month: 7, date: "2026-07-12",
+      type: "mountain", region: "gr", area: "central", month: 7, date: "2026-07-12",
       lat: "40.094", lng: "22.251",
       name: { el: "Faethon Skyrace «Απόστολος Τσουρέκας»", en: "Faethon Skyrace" },
       seoName: { el: "Faethon Skyrace", en: "Faethon Skyrace" },

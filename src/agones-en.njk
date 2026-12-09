@@ -50,10 +50,6 @@ activeNav: "agones"
     /* Filters */
     .race-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 0; }
     .race-filters + .race-filters { margin-top: 0.6rem; }
-    /* "Map ↓": for visitors who want the map straight away, below the calendar */
-    .rf-jump { margin: 0.8rem 0 0; font-size: 0.9rem; }
-    .rf-jump a { color: var(--text-dim); }
-    .rf-jump a:hover { color: var(--accent); }
     #race-map { scroll-margin-top: 90px; }
     .rf-btn { padding: 0.5rem 1rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text-dim); cursor: pointer; font-family: inherit; font-size: 0.9rem; transition: color .2s, background-color .2s, border-color .2s; }
     .rf-btn:hover { border-color: var(--accent); color: var(--text); }
@@ -94,16 +90,41 @@ activeNav: "agones"
     <h1 class="section-title">Running Races in Greece &amp; Europe</h1>
     <p class="lead">
       From the historic Athens Marathon and mountain races in the Greek highlands to Europe's
-      major marathons and half marathons. Filter by region and type, click a marker or press
-      "Show on map" on a card to focus on a race. The calendar shows which races take place on
-      each day. Cards are in chronological order, upcoming races first.
+      major marathons and half marathons. Choose a region, distance and month to find your race.
+      Races are in chronological order, upcoming ones first, and you can also see them on a
+      calendar or a map.
     </p>
 
-    <div class="race-filters" role="group" aria-label="Region filter">
-      <button class="rf-btn active" data-region="all" type="button">All countries</button>
-      <button class="rf-btn" data-region="gr" type="button">Greece</button>
-      <button class="rf-btn" data-region="eu" type="button">Europe</button>
-    </div>
+    <form class="race-search" id="raceSearch" role="search" aria-label="Find a race" hidden>
+      <div class="rs-field">
+        <label for="rsArea">Region</label>
+        <select id="rsArea">
+          <option value="all">All</option>
+          <optgroup label="Greece">
+            <option value="gr">All of Greece</option>
+            {%- for key, label in races.areaLabels %}
+            <option value="{{ key }}">{{ label.en }}</option>
+            {%- endfor %}
+          </optgroup>
+          <option value="eu">Europe</option>
+        </select>
+      </div>
+      <div class="rs-field">
+        <label for="rsDist">Distance</label>
+        <select id="rsDist">
+          <option value="all">All</option>
+          {%- for key, label in races.distanceLabels %}
+          <option value="{{ key }}">{{ label.en }}</option>
+          {%- endfor %}
+        </select>
+      </div>
+      <div class="rs-field">
+        <label for="rsMonth">Month</label>
+        <select id="rsMonth">
+          <option value="all">All</option>
+        </select>
+      </div>
+    </form>
     <div class="race-filters" role="group" aria-label="Type filter">
       <button class="rf-btn active" data-filter="all" type="button">All</button>
       <button class="rf-btn" data-filter="road" type="button">Road</button>
@@ -111,8 +132,40 @@ activeNav: "agones"
       <button class="rf-btn" data-filter="ultra" type="button">Ultra</button>
     </div>
 
-    <p class="rf-jump"><a href="#race-map" aria-label="Jump to the map">Map ↓</a></p>
+    <div class="rs-bar" id="rsBar" hidden>
+      <p class="rs-count" id="rsCount" aria-live="polite"></p>
+      <button class="rs-reset" id="rsReset" type="button" hidden>Clear filters</button>
+      <div class="rs-views" role="group" aria-label="View">
+        <button class="rs-view active" data-view="list" type="button" aria-pressed="true">List</button>
+        <button class="rs-view" data-view="calendar" type="button" aria-pressed="false">Calendar</button>
+        <button class="rs-view" data-view="map" type="button" aria-pressed="false">Map</button>
+      </div>
+    </div>
+    <p class="rs-empty" id="rsEmpty" hidden>No race matches these filters. Try another month or distance.</p>
 
+    <div class="race-list post-grid" id="viewList">
+      {%- for race in races.list %}
+      <article class="post-card race-card" data-id="{{ race.id }}" data-type="{{ race.type }}"{% if race.region == "eu" %} data-region="eu"{% endif %}{% if race.area %} data-area="{{ race.area }}"{% endif %} data-dist="{{ race | raceDistGroups | join(' ') }}" data-month="{{ race.month }}"{% if race.date %} data-date="{{ race.date }}"{% endif %}{% if race.dateEnd %} data-date-end="{{ race.dateEnd }}"{% endif %} data-lat="{{ race.lat }}" data-lng="{{ race.lng }}">
+        <div class="post-body">
+          <p class="post-meta"><span class="race-type type-{{ race.type }}">{{ races.typeLabels[race.type].en }}</span> · <span class="race-when">{{ races.monthNames.en[race.month - 1] }}</span>{% if race.country %} · {{ race.country.en }}{% endif %}{% if race.area %} · {{ races.areaLabels[race.area].en }}{% endif %}</p>
+          <p class="race-status" hidden></p>
+          <h3><a href="agonas-{{ race.id }}-en.html">{{ race.name.en }}</a></h3>
+          <p class="race-specs">{{ race.specs.en }}</p>
+          <p>{{ race.desc.en }}</p>
+          {%- if race.note %}
+          <p class="race-note"><svg style="width:1em;height:1em;vertical-align:-0.15em;margin-right:0.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>{{ race.note.en }}</p>
+          {%- endif %}
+          <div class="race-actions">
+            <button class="show-on-map" type="button">Show on map</button>
+            <a class="race-page-link" href="agonas-{{ race.id }}-en.html">Pace, weather, calendar →</a>
+            <a class="read-more" href="{{ race.url.en }}" target="_blank" rel="noopener">Official site →</a>
+          </div>
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+
+    <div class="rs-panel" id="viewCalendar">
     <section class="rc" id="raceCal" aria-labelledby="rcHeading" hidden>
       <h2 class="rc-h" id="rcHeading">Race calendar</h2>
       <div class="rc-nav">
@@ -132,34 +185,18 @@ activeNav: "agones"
       <div class="rc-pending"></div>
       <div class="rc-day" aria-live="polite"></div>
     </section>
+    </div>
 
+
+    <div class="rs-panel" id="viewMap">
     <div id="race-map"></div>
     <div class="map-legend">
       <span><i class="leg-dot" style="background:#2f80ed"></i>Road</span>
       <span><i class="leg-dot" style="background:#2ecc71"></i>Mountain</span>
       <span><i class="leg-dot" style="background:#e24b4a"></i>Ultra</span>
     </div>
-
-    <div class="race-list post-grid">
-      {%- for race in races.list %}
-      <article class="post-card race-card" data-id="{{ race.id }}" data-type="{{ race.type }}"{% if race.region == "eu" %} data-region="eu"{% endif %} data-month="{{ race.month }}"{% if race.date %} data-date="{{ race.date }}"{% endif %}{% if race.dateEnd %} data-date-end="{{ race.dateEnd }}"{% endif %} data-lat="{{ race.lat }}" data-lng="{{ race.lng }}">
-        <div class="post-body">
-          <p class="post-meta"><span class="race-type type-{{ race.type }}">{{ races.typeLabels[race.type].en }}</span> · <span class="race-when">{{ races.monthNames.en[race.month - 1] }}</span>{% if race.country %} · {{ race.country.en }}{% endif %}</p>
-          <h3><a href="agonas-{{ race.id }}-en.html">{{ race.name.en }}</a></h3>
-          <p class="race-specs">{{ race.specs.en }}</p>
-          <p>{{ race.desc.en }}</p>
-          {%- if race.note %}
-          <p class="race-note"><svg style="width:1em;height:1em;vertical-align:-0.15em;margin-right:0.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>{{ race.note.en }}</p>
-          {%- endif %}
-          <div class="race-actions">
-            <button class="show-on-map" type="button">Show on map</button>
-            <a class="race-page-link" href="agonas-{{ race.id }}-en.html">Pace, weather, calendar →</a>
-            <a class="read-more" href="{{ race.url.en }}" target="_blank" rel="noopener">Official site →</a>
-          </div>
-        </div>
-      </article>
-      {%- endfor %}
     </div>
+
 
     <p class="plan-note" style="margin-top:1.5rem;">
       <svg style="width:1em;height:1em;vertical-align:-0.15em;margin-right:0.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Dates and registration change every year. The links take you to the official/up-to-date
@@ -216,15 +253,27 @@ activeNav: "agones"
       // Chronological order: upcoming races first (by the date, or month, of the next edition)
       var raceList = document.querySelector('.race-list');
       // Με ημερομηνία που δεν πέρασε: «8 Νοεμβρίου · σε 17 μέρες» στη θέση του μήνα· χωρίς ανακοινωμένη
-      // ημερομηνία: «Μάρτιος 2027 · η ημερομηνία δεν έχει ανακοινωθεί ακόμα (2026: 29 Μαρτίου)» (js/race-dates.js)
+      // ημερομηνία: «Μάρτιος 2027» και η ετικέτα «Αναμενόμενος μήνας (2026, 29 Μαρτίου)» (js/race-dates.js)
       var RD = window.DKRaceDates;
+      var T = {
+        confirmed: 'Confirmed date',
+        expected: 'Expected month',
+        count: function (n) { return n === 1 ? '1 race found' : n + ' races found'; }
+      };
       if (RD) {
         var today = RD.today();
         cards = RD.sort(raceList, '.race-card');
         cards.forEach(function (c) {
           var i = RD.info(c, today);
           var when = c.querySelector('.race-when');
-          if (!i.upcoming) { when.textContent = RD.pendingText(i, 'en'); return; }
+          // Confirmed date or only the expected month, and the month for the filter (data-next)
+          var status = c.querySelector('.race-status');
+          var last = i.upcoming ? '' : RD.lastText(i, 'en');
+          status.textContent = i.upcoming ? T.confirmed : T.expected + (last ? ' (' + last + ')' : '');
+          status.className = 'race-status ' + (i.upcoming ? 'is-confirmed' : 'is-expected');
+          status.hidden = false;
+          c.dataset.next = i.upcoming ? i.start.getFullYear() + '-' + (i.start.getMonth() + 1) : i.year + '-' + i.month;
+          if (!i.upcoming) { when.textContent = RD.monthText(i, 'en', 'long'); return; }
           var left = RD.countdown(i, 'en');
           when.textContent = RD.dateText(i, 'en', 'long') + (left ? ' · ' + left : '');
         });
@@ -238,6 +287,8 @@ activeNav: "agones"
         var specs = (card.querySelector('.race-specs') || {}).textContent || '';
         // Η ημερομηνία όπως φαίνεται στην κάρτα («8 Νοεμβρίου · σε 14 μέρες» ή μόνο ο μήνας)
         var when = (card.querySelector('.race-when') || {}).textContent || '';
+        var statusEl = card.querySelector('.race-status.is-expected');
+        if (statusEl) when += ' · ' + statusEl.textContent;
         var linkEl = card.querySelector('.read-more');
         var linkHtml = linkEl ? '<a href="' + linkEl.href + '" target="_blank" rel="noopener">' + linkEl.textContent + '</a>' : '';
         var pageEl = card.querySelector('.race-page-link');
@@ -255,65 +306,130 @@ activeNav: "agones"
 
         var btn = card.querySelector('.show-on-map');
         if (btn) btn.addEventListener('click', function () {
+          showView('map', true);
           map.flyTo([lat, lng], 11, { duration: 0.8 });
           marker.openPopup();
           document.getElementById('race-map').scrollIntoView({ behavior: 'smooth', block: 'center' });
         });
       });
 
-      // Combined filtering: region (Greece/Europe) + race type
-      var regionBtns = Array.prototype.slice.call(document.querySelectorAll('.rf-btn[data-region]'));
+      // Search: region, distance and month (lists) together with the type (buttons). Applies to the
+      // list, the calendar and the map. The lists only work with JavaScript, like the map.
       var typeBtns = Array.prototype.slice.call(document.querySelectorAll('.rf-btn[data-filter]'));
-      var curRegion = 'all', curType = 'all';
+      var selArea = document.getElementById('rsArea');
+      var selDist = document.getElementById('rsDist');
+      var selMonth = document.getElementById('rsMonth');
+      var countEl = document.getElementById('rsCount');
+      var emptyEl = document.getElementById('rsEmpty');
+      var resetBtn = document.getElementById('rsReset');
+      var curType = 'all';
 
-      function applyFilters(fly) {
-        var pts = [];
-        entries.forEach(function (e) {
-          var show = (curRegion === 'all' || e.region === curRegion) &&
-                     (curType === 'all' || e.type === curType);
-          e.card.style.display = show ? '' : 'none';
-          if (show) { e.marker.addTo(map); pts.push([e.lat, e.lng]); }
-          else { map.removeLayer(e.marker); }
-        });
-        if (cal) cal.render();
-        if (fly && pts.length) {
-          map.flyToBounds(L.latLngBounds(pts).pad(0.15), { duration: 0.8, maxZoom: 7 });
+      // Month: the next 12 months, with the year (a race belongs to the month of its next edition, data-next)
+      if (RD) {
+        var first = RD.today();
+        for (var k = 0; k < 12; k++) {
+          var md = new Date(first.getFullYear(), first.getMonth() + k, 1);
+          var label = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' }).format(md);
+          selMonth.add(new Option(label.charAt(0).toUpperCase() + label.slice(1), md.getFullYear() + '-' + (md.getMonth() + 1)));
         }
       }
 
-      regionBtns.forEach(function (b) {
-        b.addEventListener('click', function () {
-          regionBtns.forEach(function (x) { x.classList.remove('active'); });
-          b.classList.add('active');
-          curRegion = b.dataset.region;
-          applyFilters(true);
+      function matches(card) {
+        var area = selArea.value, region = card.dataset.region || 'gr';
+        if (area === 'gr' || area === 'eu') { if (region !== area) return false; }
+        else if (area !== 'all' && card.dataset.area !== area) return false;
+        if (selDist.value !== 'all' && (' ' + card.dataset.dist + ' ').indexOf(' ' + selDist.value + ' ') < 0) return false;
+        if (selMonth.value !== 'all' && card.dataset.next !== selMonth.value) return false;
+        return curType === 'all' || (card.dataset.type || 'road') === curType;
+      }
+
+      function visiblePoints() {
+        return entries.filter(function (e) { return e.card.style.display !== 'none'; })
+          .map(function (e) { return [e.lat, e.lng]; });
+      }
+      function fitVisible(fly) {
+        var pts = visiblePoints();
+        if (!pts.length) return;
+        var bounds = L.latLngBounds(pts).pad(0.15);
+        if (fly) map.flyToBounds(bounds, { duration: 0.8, maxZoom: 7 });
+        else map.fitBounds(bounds, { maxZoom: 7 });
+      }
+
+      function applyFilters() {
+        var n = 0;
+        cards.forEach(function (card) {
+          var show = matches(card);
+          card.style.display = show ? '' : 'none';
+          if (show) n++;
         });
-      });
+        entries.forEach(function (e) {
+          if (e.card.style.display !== 'none') e.marker.addTo(map); else map.removeLayer(e.marker);
+        });
+        countEl.textContent = T.count(n);
+        emptyEl.hidden = n > 0;
+        resetBtn.hidden = selArea.value === 'all' && selDist.value === 'all' && selMonth.value === 'all' && curType === 'all';
+        if (cal) cal.render();
+        if (view === 'map') fitVisible(true);
+      }
+
+      [selArea, selDist, selMonth].forEach(function (sel) { sel.addEventListener('change', applyFilters); });
       typeBtns.forEach(function (b) {
         b.addEventListener('click', function () {
           typeBtns.forEach(function (x) { x.classList.remove('active'); });
           b.classList.add('active');
           curType = b.dataset.filter;
-          applyFilters(true);
+          applyFilters();
         });
       });
+      resetBtn.addEventListener('click', function () {
+        selArea.value = selDist.value = selMonth.value = 'all';
+        typeBtns.forEach(function (x) { x.classList.toggle('active', x.dataset.filter === 'all'); });
+        curType = 'all';
+        applyFilters();
+      });
 
-      // Race calendar (js/race-calendar.js), with the same filters as the map and the cards
+      // Views: the list first, and a calendar or map for those who want them. The map gets its
+      // proper size (invalidateSize) when shown, since it has no dimensions while hidden.
+      var panels = {
+        list: document.getElementById('viewList'),
+        calendar: document.getElementById('viewCalendar'),
+        map: document.getElementById('viewMap')
+      };
+      var viewBtns = Array.prototype.slice.call(document.querySelectorAll('.rs-view'));
+      var view = 'list';
+      function showView(name, keepMap) {
+        var wasMap = view === 'map';
+        view = name;
+        viewBtns.forEach(function (b) {
+          var on = b.dataset.view === name;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        Object.keys(panels).forEach(function (k) { panels[k].hidden = k !== name; });
+        if (name === 'map' && !wasMap) {
+          map.invalidateSize();
+          if (!keepMap) fitVisible(false);
+        }
+      }
+      viewBtns.forEach(function (b) {
+        b.addEventListener('click', function () { showView(b.dataset.view); });
+      });
+
+      // Race calendar (js/race-calendar.js), with the same filters; "See the card" goes back to the list
       var calRoot = document.getElementById('raceCal');
       var cal = window.DKRaceCalendar && RD && calRoot
-        ? window.DKRaceCalendar.mount(calRoot, cards, function (card) {
-            return (curRegion === 'all' || (card.dataset.region || 'gr') === curRegion) &&
-                   (curType === 'all' || (card.dataset.type || 'road') === curType);
-          })
+        ? window.DKRaceCalendar.mount(calRoot, cards, matches, function () { showView('list'); })
         : null;
 
-      // Initial view: fit all races (Greece + Europe) in frame
-      if (entries.length) {
-        map.fitBounds(L.latLngBounds(entries.map(function (e) { return [e.lat, e.lng]; })).pad(0.1));
-      }
-      // agones-en.html#<id> (from a race page): focus on that race
+      document.getElementById('raceSearch').hidden = false;
+      document.getElementById('rsBar').hidden = false;
+      showView('list');
+      applyFilters();
+
+      // agones-en.html#<id> (from a race page): the map, focused on that race
       var target = location.hash && entries.filter(function (e) { return '#' + e.card.dataset.id === location.hash; })[0];
       if (target) {
+        showView('map', true);
         map.setView([target.lat, target.lng], 11);
         target.marker.openPopup();
         document.getElementById('race-map').scrollIntoView({ block: 'center' });

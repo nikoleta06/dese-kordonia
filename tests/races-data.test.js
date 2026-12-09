@@ -66,3 +66,13 @@ test('υπενθύμιση: αγώνες χωρίς επόμενη ημερομ�
   t.diagnostic(msg);
   if (process.env.GITHUB_ACTIONS) console.log(`::warning file=src/_data/races.js::${msg}`);
 });
+
+test('κάθε αγώνας στην Ελλάδα έχει περιοχή (area) από το areaLabels, και μόνο αυτοί', () => {
+  for (const r of races.list) {
+    if (r.region === 'gr') assert.ok(races.areaLabels[r.area], `${r.id}: λείπει ή είναι άγνωστο το area "${r.area}"`);
+    else assert.equal(r.area, undefined, `${r.id}: area μόνο για αγώνες στην Ελλάδα`);
+  }
+  for (const [key, label] of Object.entries(races.areaLabels)) {
+    assert.ok(label.el && label.en, `areaLabels.${key}: λείπει γλώσσα`);
+  }
+});
