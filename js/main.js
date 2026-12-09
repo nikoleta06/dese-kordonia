@@ -511,7 +511,6 @@ document.addEventListener('DOMContentLoaded', function () {
     saveBtn.type = 'button';
     saveBtn.className = 'save-btn';
     saveBtn.innerHTML = ICON_BOOKMARK + '<span class="save-label"></span>';
-    const saveLabelEl = saveBtn.querySelector('.save-label');
 
     actions.appendChild(likeWrap);
     actions.appendChild(saveBtn);
@@ -522,6 +521,23 @@ document.addEventListener('DOMContentLoaded', function () {
     if (anchor) article.insertBefore(actions, anchor);
     else article.appendChild(actions);
 
+    // Δεύτερο, μικρότερο κουμπί αποθήκευσης δίπλα στη γραμμή ημερομηνίας, κοντά στον τίτλο,
+    // ώστε να μη χρειάζεται να φτάσεις στο τέλος (αξιολόγηση επισκέπτη, θέμα 7). Ίδια κατάσταση με το κάτω.
+    const meta = article.querySelector('.article-meta');
+    let topSave = null;
+    if (meta) {
+      topSave = document.createElement('button');
+      topSave.type = 'button';
+      topSave.className = 'save-btn save-btn-top';
+      topSave.innerHTML = ICON_BOOKMARK + '<span class="save-label"></span>';
+      const row = document.createElement('div');
+      row.className = 'article-meta-row';
+      meta.parentNode.insertBefore(row, meta);
+      row.appendChild(meta);
+      row.appendChild(topSave);
+    }
+    const saveBtns = topSave ? [saveBtn, topSave] : [saveBtn];
+
     function renderLike() {
       countEl.innerHTML = countText(count); // πλήρες κείμενο δίπλα στο εικονίδιο (CTA όταν είναι 0)
       likeBtn.classList.toggle('liked', liked);
@@ -529,9 +545,11 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     function renderSave() {
       const s = dkRead('dk_saved', []).some((it) => it.slug === slug && it.lang === lang);
-      saveBtn.classList.toggle('saved', s);
-      saveLabelEl.textContent = s ? (en ? 'Saved' : 'Αποθηκεύτηκε') : (en ? 'Save' : 'Αποθήκευση');
-      saveBtn.setAttribute('aria-pressed', s ? 'true' : 'false');
+      saveBtns.forEach((b) => {
+        b.classList.toggle('saved', s);
+        b.querySelector('.save-label').textContent = s ? (en ? 'Saved' : 'Αποθηκεύτηκε') : (en ? 'Save' : 'Αποθήκευση');
+        b.setAttribute('aria-pressed', s ? 'true' : 'false');
+      });
     }
     renderLike();
     renderSave();
@@ -563,7 +581,7 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     });
 
-    saveBtn.addEventListener('click', function () {
+    function toggleSave() {
       const list = dkRead('dk_saved', []);
       const idx = list.findIndex((it) => it.slug === slug && it.lang === lang);
       if (idx >= 0) {
@@ -576,7 +594,8 @@ document.addEventListener('DOMContentLoaded', function () {
       }
       dkWrite('dk_saved', list);
       renderSave();
-    });
+    }
+    saveBtns.forEach((b) => b.addEventListener('click', toggleSave));
   })();
 
   /* ===== Σελίδα «Αποθηκευμένα» ===== */

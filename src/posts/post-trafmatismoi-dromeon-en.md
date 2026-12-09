@@ -8,6 +8,11 @@ cardText: "Shin, Achilles, heel and knee. How to recognise them and what the res
 cat: tips
 published: "2026-12-07"
 readMinutes: 8
+jumps:
+  - { id: symptomata, label: "Symptoms" }
+  - { id: giatros, label: "When to get checked" }
+  - { id: erevna, label: "What the research says" }
+  - { id: proponisi, label: "What helps in training" }
 ---
 
 Does your heel hurt on the first steps in the morning, or your knee when you walk down stairs? Where and when the pain appears can help you describe it better.
@@ -18,7 +23,7 @@ Most running injuries don't come from an accident. They build up slowly, from ov
 
 {% note %}{% icon "alert" %}**This article does not replace a doctor.** It helps you understand what may be happening and when you need help. Diagnosis and treatment come from a doctor or physiotherapist.{% endnote %}
 
-### Four common injuries and how they show up
+### Four common injuries and how they show up {id=symptomata}
 
 A systematic review of eight studies with 3,500 runners found that the most common injuries are shin pain (medial tibial stress syndrome), Achilles tendinopathy and plantar fasciitis. In ultramarathon runners, pain around the kneecap, known as "runner's knee", is also common. The studies looked at different groups of runners, so the order isn't the same for everyone{% cite 3 %}.
 
@@ -38,7 +43,7 @@ A systematic review of eight studies with 3,500 runners found that the most comm
 
 These are the usual patterns, not a diagnosis. The same pain can have another cause, so if it doesn't go away, it needs to be examined.
 
-### What is linked to a higher risk
+### What is linked to a higher risk {id=erevna}
 
 Here the research is more modest than you might expect.
 
@@ -47,7 +52,7 @@ Here the research is more modest than you might expect.
 
 {% note %}{% icon "pin" %}**The 10% rule.** It says not to increase your mileage by more than 10% a week. In a randomised trial with novice runners, a 13-week programme using this rule and an 8-week programme had similar injury rates (20.8% and 20.3%){% cite 5 %}. A 2025 study of 5,205 runners looked at the single session instead of the week. Overuse injuries were more common when one run was more than 10% longer than the longest run of the previous 30 days{% cite 6 %}. It's an observational finding and needs confirming before it becomes a general rule.{% endnote %}
 
-### What you can do in training
+### What you can do in training {id=proponisi}
 
 **Strength training, with realistic expectations.** In studies across different sports, strength training programmes were linked to fewer injuries, while stretching showed no benefit{% cite 7 %}. In endurance runners the picture is different. A 2024 review with 1,904 runners found that exercise programmes overall showed no clear reduction in injuries. The positive finding for supervised exercise came from an additional analysis of three studies{% cite 8 %}. Strength training makes you a stronger runner, it just isn't a guarantee against injury. How to start is explained in the article on [strength training for runners](post-endynamosi-dromeis-en.html).
 
@@ -57,7 +62,7 @@ Here the research is more modest than you might expect.
 
 **Shoes in good condition.** The Cochrane review found that the evidence on whether specific types of shoe reduce injuries is mostly of low or very low certainty{% cite 9 %}. The signs of wear and when to replace them are covered in the article on [running shoes](post-allagi-papoutsion-en.html).
 
-### When to see a doctor
+### When to see a doctor {id=giatros}
 
 Book an appointment if the pain gets worse, keeps coming back, limits your daily life or persists even after you cut back on the activity that causes it{% cite 10 %}.
 
