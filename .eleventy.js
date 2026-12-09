@@ -330,6 +330,23 @@ module.exports = function (eleventyConfig) {
     console.log(`[pagefind] ${page_count} σελίδες στο ευρετήριο αναζήτησης`);
   });
 
+  // «### Τίτλος {id=…}» (όχι «{#», που στο Nunjucks ανοίγει σχόλιο) στα άρθρα → <h3 id="id">, για τις συντομεύσεις (front matter «jumps»)
+  eleventyConfig.amendLibrary("md", (mdLib) => {
+    mdLib.core.ruler.push("heading_ids", (state) => {
+      const t = state.tokens;
+      for (let i = 0; i < t.length - 1; i++) {
+        if (t[i].type !== "heading_open") continue;
+        const inline = t[i + 1];
+        const m = inline.content.match(/\s*\{id=([a-z0-9-]+)\}\s*$/);
+        if (!m) continue;
+        t[i].attrSet("id", m[1]);
+        inline.content = inline.content.slice(0, m.index);
+        const last = inline.children && inline.children[inline.children.length - 1];
+        if (last && last.type === "text") last.content = last.content.replace(/\s*\{id=[a-z0-9-]+\}\s*$/, "");
+      }
+    });
+  });
+
   return {
     dir: {
       input: "src",

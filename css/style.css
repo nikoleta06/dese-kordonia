@@ -6047,6 +6047,81 @@ footer .accent {
   fill: currentColor;
 }
 
+/* Γραμμή ημερομηνίας + μικρό κουμπί αποθήκευσης κοντά στον τίτλο (js/main.js) */
+.article .article-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.article .article-meta-row .article-meta {
+  margin-bottom: 0;
+}
+
+.save-btn.save-btn-top {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+}
+
+.save-btn.save-btn-top svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Συντομεύσεις στις ενότητες ενός άρθρου (front matter «jumps», src/_includes/post.njk) */
+.article-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+}
+
+.article-jumps-label {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  margin-right: 0.2rem;
+}
+
+.article-jumps a {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.9rem;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.article-jumps a:hover,
+.article-jumps a:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Κινητό: η ετικέτα σε δική της γραμμή και πιο μικρά κουμπιά, ώστε να μπαίνουν δύο ανά γραμμή */
+@media (max-width: 600px) {
+  .article-jumps {
+    gap: 0.4rem;
+  }
+  .article-jumps-label {
+    flex-basis: 100%;
+  }
+  .article-jumps a {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Οι ενότητες που ανοίγουν από συντομεύσεις να μη κρύβονται κάτω από το sticky header */
+.article h2[id],
+.article h3[id] {
+  scroll-margin-top: 140px;
+}
+
 /* ===== Saved articles page ===== */
 .saved-card .post-body {
   padding: 1.4rem;
