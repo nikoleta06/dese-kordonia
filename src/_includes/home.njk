@@ -14,11 +14,36 @@
         <a class="btn" href="programma-5k{{ sfx }}.html">{% if en %}Start the 5K plan{% else %}Ξεκίνα το πρόγραμμα 5K{% endif %}</a>
         <a class="btn-outline" href="blog{{ sfx }}.html">{% if en %}Read the articles{% else %}Διάβασε τα άρθρα{% endif %}</a>
       </div>
-      <button class="why-link" id="whyOpen" type="button">{% if en %}Why do you run?{% else %}Γιατί τρέχεις;{% endif %}</button>
     </div>
   </section>
 
   <main class="home">
+    {#- Τρεις διαδρομές για όποιον μπαίνει πρώτη φορά: αρχάριος, όποιος θέλει να καταλάβει
+        την προπόνησή του, όποιος ψάχνει αγώνα (αξιολόγηση επισκέπτη 8/12/2026, docs/adr/0016) #}
+    <nav class="home-paths" aria-label="{% if en %}Where to start{% else %}Από πού να ξεκινήσεις{% endif %}">
+      <a class="home-path" href="programma-5k{{ sfx }}.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/></svg>
+        <span class="home-path-text">
+          <strong>{% if en %}I'm starting to run{% else %}Ξεκινάω να τρέχω{% endif %}</strong>
+          <small>{% if en %}A 5K plan, week by week{% else %}Πρόγραμμα 5K, εβδομάδα με εβδομάδα{% endif %}</small>
+        </span>
+      </a>
+      <a class="home-path" href="epistimi-trexsimatos{{ sfx }}.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
+        <span class="home-path-text">
+          <strong>{% if en %}I want to understand my training{% else %}Θέλω να καταλάβω την προπόνησή μου{% endif %}</strong>
+          <small>{% if en %}Easy running, zones, VO₂max, cadence{% else %}Χαλαρό τρέξιμο, ζώνες, VO₂max, cadence{% endif %}</small>
+        </span>
+      </a>
+      <a class="home-path" href="agones{{ sfx }}.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg>
+        <span class="home-path-text">
+          <strong>{% if en %}I'm looking for a race{% else %}Ψάχνω αγώνα{% endif %}</strong>
+          <small>{% if en %}By region, distance and month{% else %}Ανά περιοχή, απόσταση και μήνα{% endif %}</small>
+        </span>
+      </a>
+    </nav>
+
     <div class="bento">
 
       {#- Πού έμεινες στο πρόγραμμα 5K: κρυφή, το js/plan-5k.js τη δείχνει μόνο σε όποιον έχει ξεκινήσει #}
@@ -149,7 +174,11 @@
         <div>
           <h2 class="b-title">{% if en %}How I started running{% else %}Πώς ξεκίνησα το τρέξιμο{% endif %}</h2>
           <p class="b-text">{% if en %}I first ran two months after my university entrance exams, to keep my brother company on his training run. Today I run 15 km non-stop and I'm training for the marathon.{% else %}Έτρεξα πρώτη φορά δύο μήνες μετά τις πανελλαδικές, για να κάνω παρέα στον αδερφό μου στην προπόνησή του. Σήμερα τρέχω 15 χλμ. ασταμάτητα και προπονούμαι για τον μαραθώνιο.{% endif %}</p>
-          <a class="b-more" href="about{{ sfx }}.html">{% if en %}Read the whole story{% else %}Διάβασε όλη την ιστορία{% endif %} →</a>
+          <div class="home-about-links">
+            <a class="b-more" href="about{{ sfx }}.html">{% if en %}Read the whole story{% else %}Διάβασε όλη την ιστορία{% endif %} →</a>
+            {#- Εδώ και όχι στο hero: δίπλα στην προσωπική ιστορία, χωρίς να ανταγωνίζεται τα κουμπιά #}
+            <button class="why-link" id="whyOpen" type="button">{% if en %}And you, why do you run?{% else %}Κι εσύ, γιατί τρέχεις;{% endif %}</button>
+          </div>
         </div>
       </div>
       <div class="bento-card home-newsletter">
