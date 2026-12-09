@@ -152,7 +152,8 @@ document.addEventListener('DOMContentLoaded', function () {
       a.href = href;
       a.setAttribute('aria-label', label);
       a.setAttribute('title', label);
-      a.querySelector('.saved-text').textContent = label;
+      // Η ορατή ετικέτα κάτω από το εικονίδιο είναι πιο σύντομη όταν είσαι συνδεδεμένη
+      a.querySelector('.saved-text').textContent = loggedIn ? (DK_PAGE_EN ? 'Account' : 'Λογαριασμός') : label;
       a.classList.toggle('active', DK_FILE === href);
     }
 
@@ -257,22 +258,22 @@ document.addEventListener('DOMContentLoaded', function () {
     if (preset) preset.click();
   }
 
-  /* --- Language toggle (EL / EN) --- */
+  /* --- Language toggle (EL / EN) ---
+     Στην ίδια σειρά με το μενού, μετά τα βοηθητικά εικονίδια (στο desktop), και δίπλα στο
+     «χάμπουργκερ» στο κινητό. Πριν ήταν μόνο του σε δική του γραμμή πάνω δεξιά. */
   (function () {
-    const header = document.querySelector('header');
-    if (!header) return;
+    const navInner = document.querySelector('.nav-inner');
+    if (!navInner) return;
     const file = location.pathname.split('/').pop() || 'index.html';
     const isEn = file.includes('-en.html');
     const target = isEn ? file.replace('-en.html', '.html') : file.replace('.html', '-en.html');
-    const bar = document.createElement('div');
-    bar.className = 'lang-bar';
     const a = document.createElement('a');
     a.href = target;
     a.className = 'lang-toggle';
     a.textContent = isEn ? 'ΕΛ' : 'EN';
     a.setAttribute('aria-label', isEn ? 'Ελληνικά' : 'English');
-    bar.appendChild(a);
-    header.insertBefore(bar, header.firstChild);
+    a.setAttribute('lang', isEn ? 'el' : 'en');
+    navInner.appendChild(a);
   })();
 
   /* --- Κουμπιά κοινοποίησης σε άρθρα και σελίδες αγώνων ---
