@@ -1,6 +1,6 @@
 // Cloudflare Workers (static assets): εδώ σερβίρεται το desekordonia.com.
 // Το build γίνεται στο GitHub Actions (npx eleventy → _site/) και το deploy με
-// «npx wrangler deploy» — δες .github/workflows/pages.yml.
+// «npx wrangler deploy» — δες .github/workflows/deploy.yml.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "dese-kordonia",
