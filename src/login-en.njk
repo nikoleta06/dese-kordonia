@@ -33,6 +33,14 @@ description: "Sign in to Δέσε Κορδόνια with your email, no password 
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
       </div>
 
+      {#- Newsletter μόνο με επιλογή (ADR 0019): ξεκινά χωρίς τσεκ, και περνά στον σύνδεσμο
+          σύνδεσης και στη Google. Πάνω από το email, γιατί το παραθυράκι της Google ανοίγει
+          από κάτω του και θα το έκρυβε. #}
+      <div class="login-nl">
+        <label><input type="checkbox" id="wantsNewsletter"> Also send me the newsletter with new articles</label>
+        <p>Optional. Change it any time from your account.</p>
+      </div>
+
       <div class="field">
         <label for="email">Email</label>
         <div class="input-wrap">
@@ -162,7 +170,7 @@ description: "Sign in to Δέσε Κορδόνια with your email, no password 
           const r = await fetch(API + '/api/auth/request-link', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email: email, language: 'en' })
+            body: JSON.stringify({ email: email, language: 'en', newsletter: $('wantsNewsletter').checked })
           });
           if (r.ok) {
             if (window.dkTrack) window.dkTrack('signin-link-sent');
@@ -270,6 +278,7 @@ description: "Sign in to Δέσε Κορδόνια with your email, no password 
         button: $('googleBtn'),
         error: $('googleError'),
         language: 'en',
+        newsletter: () => $('wantsNewsletter').checked,
         messages: {
           taken: 'This email is already signed up here. Type it above and tap "Send me a link".',
           failed: "Google sign-in didn't work. Type your email above and tap \"Send me a link\"."

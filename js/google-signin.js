@@ -28,7 +28,7 @@
 
   window.DKGoogle = {
     // opts: input (το πεδίο email), panel (το παραθυράκι, hidden), button (πού μπαίνει το κουμπί),
-    // error (όπου γράφεται το μήνυμα λάθους), language ('el' | 'en'), messages { taken, failed }
+    // error (όπου γράφεται το μήνυμα λάθους), language ('el' | 'en'), newsletter (προαιρετικό, συνάρτηση που λέει αν τσεκαρίστηκε το «θέλω και το newsletter»), messages { taken, failed }
     attach(opts) {
       if (!CLIENT_ID) return;
       // Φορτώνει από πριν, ώστε το κουμπί να είναι έτοιμο τη στιγμή που ανοίγει το παραθυράκι.
@@ -73,7 +73,7 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
-        body: JSON.stringify({ credential: credential, language: opts.language })
+        body: JSON.stringify({ credential: credential, language: opts.language, newsletter: !!(opts.newsletter && opts.newsletter()) })
       });
       if (r.ok) {
         if (window.dkTrack) window.dkTrack('signin-google');

@@ -34,6 +34,14 @@ description: "Συνδέσου στο Δέσε Κορδόνια με το email 
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
       </div>
 
+      {#- Newsletter μόνο με επιλογή (ADR 0019): ξεκινά χωρίς τσεκ, και περνά στον σύνδεσμο
+          σύνδεσης και στη Google. Πάνω από το email, γιατί το παραθυράκι της Google ανοίγει
+          από κάτω του και θα το έκρυβε. #}
+      <div class="login-nl">
+        <label><input type="checkbox" id="wantsNewsletter"> Θέλω να λαμβάνω και το newsletter με τα νέα άρθρα</label>
+        <p>Προαιρετικό. Αλλάζει όποτε θέλεις από τον λογαριασμό σου.</p>
+      </div>
+
       <div class="field">
         <label for="email">Email</label>
         <div class="input-wrap">
@@ -162,7 +170,7 @@ description: "Συνδέσου στο Δέσε Κορδόνια με το email 
           const r = await fetch(API + '/api/auth/request-link', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email: email, language: 'el' })
+            body: JSON.stringify({ email: email, language: 'el', newsletter: $('wantsNewsletter').checked })
           });
           if (r.ok) {
             if (window.dkTrack) window.dkTrack('signin-link-sent');
@@ -274,6 +282,7 @@ description: "Συνδέσου στο Δέσε Κορδόνια με το email 
         button: $('googleBtn'),
         error: $('googleError'),
         language: 'el',
+        newsletter: () => $('wantsNewsletter').checked,
         messages: {
           taken: 'Αυτό το email είναι ήδη γραμμένο εδώ. Γράψε το από πάνω και πάτα «Στείλε μου σύνδεσμο».',
           failed: 'Η σύνδεση με Google δεν έγινε. Γράψε το email σου από πάνω και πάτα «Στείλε μου σύνδεσμο».'

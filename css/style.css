@@ -6644,3 +6644,32 @@ footer .accent {
   text-transform: uppercase;
   opacity: 0.85;
 }
+
+/* Σελίδα σύνδεσης: «Θέλω και το newsletter», χωρίς τσεκ αρχικά (ADR 0019) */
+.login-nl {
+  margin: 0 0 1.1rem;
+  text-align: left;
+}
+
+.login-nl label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.calc .login-nl input[type="checkbox"] {
+  width: auto;
+  flex: 0 0 auto;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  accent-color: var(--accent);
+}
+
+.login-nl p {
+  margin: 0.25rem 0 0 1.6rem;
+  color: var(--text-dim);
+  font-size: 0.82rem;
+}
