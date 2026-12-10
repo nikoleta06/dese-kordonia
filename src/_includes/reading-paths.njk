@@ -1,0 +1,24 @@
+{#- Οι σειρές ανάγνωσης στη σελίδα της Επιστήμης (src/_data/readingPaths.js), κοινές για τις δύο γλώσσες -#}
+{%- set en = lang == "en" %}
+{%- set sfx = "-en" if en else "" %}
+    <section class="reading-paths" aria-labelledby="pathsTitle">
+      <h2 class="reading-paths-title" id="pathsTitle">{% if en %}Read in order{% else %}Διάβασε με τη σειρά{% endif %}</h2>
+      <p class="reading-paths-lead">{% if en %}Start from a question. Each series takes you through the articles one by one and ends with a tool for your own numbers.{% else %}Ξεκίνα από μια ερώτηση. Κάθε σειρά σε περνά από τα άρθρα ένα ένα και τελειώνει σε ένα εργαλείο για τα δικά σου νούμερα.{% endif %}</p>
+      <div class="reading-paths-grid">
+        {%- for path in readingPaths %}
+        <div class="reading-path" id="seira-{{ path.id }}">
+          <h3>{{ path.q[lang] }}</h3>
+          <ol>
+            {%- for s in path.steps %}
+            {%- if s.post %}
+            {%- set p = postsData.posts | postBySlug(s.post) %}
+            <li><a href="{{ s.post }}{{ sfx }}.html">{{ p[lang] }}</a></li>
+            {%- else %}
+            <li class="is-tool"><a href="{{ s.tool }}{{ sfx }}.html">{{ s[lang] }} →</a></li>
+            {%- endif %}
+            {%- endfor %}
+          </ol>
+        </div>
+        {%- endfor %}
+      </div>
+    </section>

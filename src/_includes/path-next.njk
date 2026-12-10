@@ -1,0 +1,23 @@
+{#- Στο τέλος ενός άρθρου που ανήκει σε σειρά ανάγνωσης (src/_data/readingPaths.js): σε ποιο βήμα
+    είσαι και ποιο είναι το επόμενο. Τα άρθρα εκτός σειράς δεν δείχνουν τίποτα. -#}
+{%- set en = lang == "en" %}
+{%- set sfx = "-en" if en else "" %}
+{%- for path in readingPaths %}
+{%- for s in path.steps %}
+{%- if s.post == slug %}
+{%- set next = path.steps[loop.index] %}
+      <aside class="path-next">
+        <p class="path-next-kicker">{% if en %}Series{% else %}Σειρά{% endif %} · {% if en %}step {{ loop.index }} of {{ path.steps | length }}{% else %}βήμα {{ loop.index }} από {{ path.steps | length }}{% endif %}</p>
+        <p class="path-next-q"><a href="epistimi-trexsimatos{{ sfx }}.html#seira-{{ path.id }}">{{ path.q[lang] }}</a></p>
+        {%- if next %}
+        {%- if next.post %}
+        {%- set np = postsData.posts | postBySlug(next.post) %}
+        <a class="btn path-next-btn" href="{{ next.post }}{{ sfx }}.html"><span class="path-next-small">{% if en %}Next{% else %}Επόμενο{% endif %}</span><span>{{ np[lang] }} →</span></a>
+        {%- else %}
+        <a class="btn path-next-btn" href="{{ next.tool }}{{ sfx }}.html"><span class="path-next-small">{% if en %}Last step{% else %}Τελευταίο βήμα{% endif %}</span><span>{{ next[lang] }} →</span></a>
+        {%- endif %}
+        {%- endif %}
+      </aside>
+{%- endif %}
+{%- endfor %}
+{%- endfor %}
