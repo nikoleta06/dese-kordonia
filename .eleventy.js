@@ -293,6 +293,7 @@ module.exports = function (eleventyConfig) {
 
   // Το γραφικό ενός άρθρου στις κάρτες: {% postArt p %} (δες scripts/post-art.js)
   eleventyConfig.addShortcode("postArt", require("./scripts/post-art.js").postArt);
+  eleventyConfig.addFilter("artAfterIntro", require("./scripts/post-art.js").artAfterIntro);
 
   // {% icon "pin" %} → ένα εικονίδιο του site μέσα στο κείμενο (αντί για emoji), από το ICONS του post-art.js.
   // {% icon "dot", "#2ecc71" %} → γεμάτη κουκκίδα σε ένα χρώμα (π.χ. το χρώμα μιας ζώνης).

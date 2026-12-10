@@ -79,9 +79,10 @@
       </nav>
       {%- endif %}
 
-      {% postArt postsData.posts | postBySlug(slug) %}
+      {#- Το γραφικό μπαίνει μετά την πρώτη παράγραφο (scripts/post-art.js, artAfterIntro) #}
+      {%- set art %}{% postArt postsData.posts | postBySlug(slug) %}{% endset %}
 
-{{ content | safe }}
+{{ content | artAfterIntro(art) | safe }}
 
       {% include "tool-cta.njk" %}
 

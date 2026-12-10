@@ -91,4 +91,16 @@ function postArt(post) {
   );
 }
 
-module.exports = { postArt, ICONS };
+// Μέσα στο άρθρο το γραφικό μπαίνει μετά την πρώτη παράγραφο, ώστε πρώτα να διαβάζεις την
+// εισαγωγή. Το ίδιο γραφικό το έχεις ήδη δει στην κάρτα (αρχική, blog), οπότε δεν χρειάζεται να
+// πιάνει την πρώτη οθόνη (αξιολόγηση επισκέπτη 8/12/2026, θέμα 4). Αν το άρθρο δεν ξεκινά με
+// παράγραφο (π.χ. με περίληψη «tldr» ή απόφθεγμα, που κάνουν ήδη την εισαγωγή), το γραφικό
+// μένει πάνω πάνω, όπως πριν.
+function artAfterIntro(content, art) {
+  const html = String(content || "");
+  const lead = html.match(/^\s*<p>[\s\S]*?<\/p>/);
+  if (!lead) return art + html;
+  return lead[0] + "\n" + art + html.slice(lead[0].length);
+}
+
+module.exports = { postArt, artAfterIntro, ICONS };

@@ -55,7 +55,7 @@ readMinutes: 5
 | `summary` | Περιγραφή για κοινοποίηση και RSS |
 | `cardTitle` | Σύντομος τίτλος στις κάρτες (blog, αρχική, «Διάβασε επίσης») |
 | `cardText` | Το κείμενο κάτω από τον τίτλο στην κάρτα του blog (αν λείπει, μπαίνει το `summary`) |
-| `artIcon` | Μόνο στο ελληνικό αρχείο: το εικονίδιο στο γραφικό του άρθρου, στις κάρτες και στην αρχή του άρθρου. Ένα από: `sunrise`, `snowflake`, `heart-pulse`, `timer`, `medal`, `gauge`, `footprints`, `wind`, `mountain`, `flask`, `sprout`, `infinity`, `pie`, `apple`, `flag`, `brain`, `star`, `heart`, `bulb`. Νέα εικονίδια μπαίνουν στο `scripts/post-art.js` |
+| `artIcon` | Μόνο στο ελληνικό αρχείο: το εικονίδιο στο γραφικό του άρθρου, στις κάρτες και μέσα στο άρθρο, μετά την πρώτη παράγραφο (αν το άρθρο ξεκινά με περίληψη ή απόφθεγμα, πάνω πάνω). Ένα από: `sunrise`, `snowflake`, `heart-pulse`, `timer`, `medal`, `gauge`, `footprints`, `wind`, `mountain`, `flask`, `sprout`, `infinity`, `pie`, `apple`, `flag`, `brain`, `star`, `heart`, `bulb`. Νέα εικονίδια μπαίνουν στο `scripts/post-art.js` |
 | `cat` | Κατηγορία: `champions`, `science`, `tips` ή `stories` (καθορίζει το χρώμα του γραφικού) |
 | `published` | Ημερομηνία δημοσίευσης, `"ΕΕΕΕ-ΜΜ-ΗΗ"` |
 | `updated` | Τελευταία ουσιαστική αλλαγή (πηγαίνει στη Google και στο sitemap) |
