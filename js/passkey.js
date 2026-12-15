@@ -6,26 +6,14 @@
    μεσολαβήσει αίτημα στον server ανάμεσα στο πάτημα και την κλήση του
    WebAuthn. Οπότε φέρνουμε τις επιλογές από πριν και στο πάτημα ξεκινά αμέσως. */
 (function () {
-  const API = (location.hostname === 'localhost') ? 'http://localhost:4000' : 'https://api.desekordonia.com';
   const SWA = window.SimpleWebAuthnBrowser;
   // Το challenge στον server ισχύει 5 λεπτά· ανανεώνουμε λίγο νωρίτερα.
   const FRESH_MS = 4 * 60 * 1000;
 
   const prepared = { login: null, register: null };
 
-  async function post(path, body) {
-    const r = await fetch(API + '/api/auth/passkey' + path, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      credentials: 'include',
-      body: body ? JSON.stringify(body) : undefined
-    });
-    if (!r.ok) {
-      const err = new Error('HTTP ' + r.status);
-      err.status = r.status;
-      throw err;
-    }
-    return r.json();
+  function post(path, body) {
+    return window.dkApi('/api/auth/passkey' + path, { method: 'POST', body: body });
   }
 
   async function prepare(kind) {
@@ -72,18 +60,12 @@
       await post('/register/verify', response);
     },
 
-    list: async function () {
-      const r = await fetch(API + '/api/auth/passkey', { credentials: 'include' });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
+    list: function () {
+      return window.dkApi('/api/auth/passkey');
     },
 
     remove: async function (id) {
-      const r = await fetch(API + '/api/auth/passkey/' + encodeURIComponent(id), {
-        method: 'DELETE',
-        credentials: 'include'
-      });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
+      await window.dkApi('/api/auth/passkey/' + encodeURIComponent(id), { method: 'DELETE' });
     },
 
     // Ο χρήστης έκλεισε το παράθυρο του Face ID ή η συσκευή δεν έχει passkey.
