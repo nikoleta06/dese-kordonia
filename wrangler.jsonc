@@ -5,7 +5,10 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "dese-kordonia",
   "compatibility_date": "2026-10-01",
+  // Τρέχει μόνο όταν ένα αρχείο λείπει (404), για να μη μένει το 404 στην cache. Δες worker/index.mjs
+  "main": "worker/index.mjs",
   "assets": {
+    "binding": "ASSETS",
     "directory": "./_site",
     // Τα URLs μένουν ακριβώς όπως είναι (post-vo2max.html), όπως τα canonical, το
     // sitemap και οι σύνδεσμοι — χωρίς αυτόματες ανακατευθύνσεις σε «καθαρά» URLs.
